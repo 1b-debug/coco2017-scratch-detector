@@ -1,4 +1,4 @@
-"""Train paired scratch detectors with an equal budget of optimizer updates."""
+"""Train paired detectors with an equal budget of optimizer updates."""
 
 from argparse import ArgumentParser
 import hashlib
@@ -44,10 +44,18 @@ def main():
     parser.add_argument('--workers', type=int, default=2)
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--interrupt-after-epoch', type=int)
+    parser.add_argument('--name', help='Use a separate run directory')
+    parser.add_argument('--imgsz', type=int, help='Override training image size')
+    parser.add_argument('--seed', type=int, help='Override batch and augmentation seed')
+    parser.add_argument('--initial-weights', type=Path, help='Initialize a fresh optimizer from a local checkpoint')
+    parser.add_argument('--select-final', action='store_true', help='Export the checkpoint at the fixed final step')
     args = parser.parse_args()
     recipe = json.loads(args.config.read_text(encoding='utf-8'))
     plan = recipe['optimization']
-    seed = recipe['seed']
+    seed = recipe['seed'] if args.seed is None else args.seed
+    imgsz = plan['imgsz'] if args.imgsz is None else args.imgsz
+    if imgsz < 32 or imgsz % 32:
+        parser.error('Training image size must be a positive multiple of 32')
     pilot = args.run == 'pilot'
     run_spec = {'images': 80, 'epochs': 3} if pilot else recipe['runs'][args.run]
     epochs = run_spec['epochs']
@@ -65,7 +73,9 @@ def main():
     if args.interrupt_after_epoch is not None and not 0 < args.interrupt_after_epoch < epochs:
         parser.error('The interruption must be after a non-final epoch')
 
-    name = f'scale-{args.run}'
+    name = args.name or f'scale-{args.run}'
+    if Path(name).name != name or name in ('.', '..'):
+        parser.error('Run name must be a single directory name')
     run = args.output.resolve() / name
     resumable = run / 'weights/resume.pt'
     selection = run / 'weights/selected.pt'
@@ -102,6 +112,12 @@ def main():
         'images': run_spec['images'],
         'target_updates': total,
     }
+    if args.imgsz is not None:
+        inputs['training_image_size'] = imgsz
+    if args.initial_weights:
+        inputs['initial_checkpoint_sha256'] = sha256(args.initial_weights)
+    if args.select_final:
+        inputs['checkpoint_selection'] = 'fixed final update'
 
     best_ap = -1.0
     if args.resume:
@@ -118,8 +134,8 @@ def main():
         model = YOLO(str(resumable))
     else:
         torch.manual_seed(seed)
-        model = YOLO(ARCHITECTURE)
-        if model.ckpt or model.ckpt_path is not None:
+        model = YOLO(str(args.initial_weights) if args.initial_weights else ARCHITECTURE)
+        if not args.initial_weights and (model.ckpt or model.ckpt_path is not None):
             raise RuntimeError('Expected a model created from its architecture YAML')
         completed_epochs = 0
 
@@ -154,8 +170,8 @@ def main():
                 digest.update(tensor.detach().cpu().numpy().tobytes())
             provenance_path.write_text(json.dumps({
                 'architecture': ARCHITECTURE,
-                'initialization': 'random',
-                'pretrained': False,
+                'initialization': 'local checkpoint' if args.initial_weights else 'random',
+                'pretrained': bool(args.initial_weights),
                 'initial_state_sha256': digest.hexdigest(),
                 'inputs': inputs,
                 'device': torch.cuda.get_device_name(device) if gpu else 'CPU',
@@ -185,7 +201,7 @@ def main():
             raise RuntimeError(f'Unexpected optimizer update count after epoch {epoch}: {updates}')
         if validate:
             ap = float(trainer.metrics['metrics/mAP50-95(B)'])
-            if ap > best_ap:
+            if (updates == total if args.select_final else ap > best_ap):
                 atomic_copy(trainer.last, selection)
                 best_ap = ap
         else:
@@ -211,8 +227,8 @@ def main():
         else:
             model.train(
                 data=str(data_yaml), project=str(run.parent), name=name, exist_ok=True,
-                pretrained=False, seed=seed, deterministic=True, device=args.device, amp=False,
-                epochs=epochs, imgsz=plan['imgsz'], batch=batch, nbs=batch, workers=args.workers,
+                pretrained=bool(args.initial_weights), seed=seed, deterministic=True, device=args.device, amp=False,
+                epochs=epochs, imgsz=imgsz, batch=batch, nbs=batch, workers=args.workers,
                 optimizer=plan['optimizer'], lr0=plan['learning_rate'], lrf=plan['final_lr_fraction'],
                 weight_decay=plan['weight_decay'], warmup_epochs=0, mosaic=plan['mosaic'],
                 close_mosaic=close_mosaic_epochs,
@@ -225,7 +241,7 @@ def main():
     if updates != total or not selection.is_file():
         raise RuntimeError('Training finished without meeting the update and validation requirements')
     onnx_path = Path(YOLO(str(selection)).export(
-        format='onnx', dynamic=True, opset=17, simplify=False, device='cpu', imgsz=plan['imgsz'],
+        format='onnx', dynamic=True, opset=17, simplify=False, device='cpu', imgsz=imgsz,
     ))
     record('complete', dev_ap=best_ap, checkpoint_sha256=sha256(selection), onnx_sha256=sha256(onnx_path))
     return 0

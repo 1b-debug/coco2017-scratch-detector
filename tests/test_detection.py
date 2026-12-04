@@ -39,6 +39,17 @@ class DetectionTest(unittest.TestCase):
         self.assertLess(rates[2], rates[1])
         self.assertAlmostEqual(rates[-1], 0.0018 * 0.05)
 
+    def test_two_input_resolutions_restore_the_same_source_box(self):
+        original = np.zeros((120, 240, 3), dtype=np.uint8)
+        for size in (384, 640):
+            with self.subTest(size=size):
+                _, scale, left, top = letterbox(original, size)
+                output = np.asarray([[[52 * scale + left], [50 * scale + top], [28 * scale],
+                                      [30 * scale], [0.9], [0.1]]], dtype=np.float32)
+                boxes = decode(output, original.shape, scale, left, top)
+                coco = encode_boxes(1, boxes, {0: 1, 1: 6})
+                np.testing.assert_allclose(coco[0]['bbox'], [38, 35, 28, 30], atol=1e-4)
+
     def test_geometry_and_per_class_coco_ap(self):
         blank = np.zeros((24, 48, 3), dtype=np.uint8)
         _, scale, left, top = letterbox(blank, 96)

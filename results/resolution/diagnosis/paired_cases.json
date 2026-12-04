@@ -1,0 +1,248 @@
+{
+  "minimum_display_score": 0.1,
+  "match_iou": 0.5,
+  "examples": {
+    "missed_small_at_both_sizes": {
+      "image_id": 84170,
+      "annotation_id": 1772957,
+      "category": "car",
+      "area": 1000.5421499999998,
+      "ground_truth_bbox": [
+        0.73,
+        244.53,
+        45.11,
+        44.06
+      ],
+      "detections": {
+        "384": {
+          "same_class": {
+            "bbox": [
+              135.33050537109375,
+              261.183349609375,
+              93.71827697753906,
+              67.26422119140625
+            ],
+            "category": "car",
+            "score": 0.5762733817100525,
+            "iou": 0.0,
+            "overlaps_matching_annotation": true
+          },
+          "other_class": {
+            "bbox": [
+              224.44223022460938,
+              120.33628845214844,
+              201.03912353515625,
+              236.8098907470703
+            ],
+            "category": "bus",
+            "score": 0.8836647272109985,
+            "iou": 0.0,
+            "overlaps_matching_annotation": true
+          }
+        },
+        "640": {
+          "same_class": {
+            "bbox": [
+              131.43270874023438,
+              263.455078125,
+              93.95497131347656,
+              67.06134033203125
+            ],
+            "category": "car",
+            "score": 0.7195485830307007,
+            "iou": 0.0,
+            "overlaps_matching_annotation": true
+          },
+          "other_class": {
+            "bbox": [
+              112.48446655273438,
+              117.61534118652344,
+              309.245361328125,
+              233.98890686035156
+            ],
+            "category": "truck",
+            "score": 0.3094686269760132,
+            "iou": 0.0,
+            "overlaps_matching_annotation": false
+          }
+        }
+      }
+    },
+    "recovered_small": {
+      "image_id": 338219,
+      "annotation_id": 1696605,
+      "category": "person",
+      "area": 169.99355,
+      "ground_truth_bbox": [
+        117.42,
+        151.0,
+        13.49,
+        17.11
+      ],
+      "detections": {
+        "384": {
+          "same_class": {
+            "bbox": [
+              159.73634338378906,
+              10.32903003692627,
+              102.00971984863281,
+              116.68494701385498
+            ],
+            "category": "person",
+            "score": 0.6265544891357422,
+            "iou": 0.0,
+            "overlaps_matching_annotation": true
+          },
+          "other_class": {
+            "bbox": [
+              37.13338088989258,
+              71.27201843261719,
+              495.6568412780762,
+              468.5857696533203
+            ],
+            "category": "motorcycle",
+            "score": 0.7288559079170227,
+            "iou": 0.0009937834474796662,
+            "overlaps_matching_annotation": true
+          }
+        },
+        "640": {
+          "same_class": {
+            "bbox": [
+              117.75440979003906,
+              151.06069946289062,
+              13.314987182617188,
+              17.038406372070312
+            ],
+            "category": "person",
+            "score": 0.2860357165336609,
+            "iou": 0.9598360486673614,
+            "overlaps_matching_annotation": true
+          },
+          "other_class": {
+            "bbox": [
+              108.99058532714844,
+              136.11727905273438,
+              69.32496643066406,
+              35.634368896484375
+            ],
+            "category": "truck",
+            "score": 0.24035504460334778,
+            "iou": 0.09343362949420175,
+            "overlaps_matching_annotation": false
+          }
+        }
+      }
+    },
+    "box_offset_at_640": {
+      "image_id": 47585,
+      "annotation_id": 532873,
+      "category": "person",
+      "area": 2191.762299999999,
+      "ground_truth_bbox": [
+        347.2,
+        188.85,
+        34.94,
+        221.29
+      ],
+      "detections": {
+        "384": {
+          "same_class": {
+            "bbox": [
+              351.4817199707031,
+              194.22239685058594,
+              68.97296142578125,
+              227.36012268066406
+            ],
+            "category": "person",
+            "score": 0.710470974445343,
+            "iou": 0.3941703781586569,
+            "overlaps_matching_annotation": true
+          },
+          "other_class": null
+        },
+        "640": {
+          "same_class": {
+            "bbox": [
+              351.91473388671875,
+              185.0811767578125,
+              70.60369873046875,
+              239.86151123046875
+            ],
+            "category": "person",
+            "score": 0.8224495649337769,
+            "iou": 0.3720318123696809,
+            "overlaps_matching_annotation": true
+          },
+          "other_class": null
+        }
+      }
+    },
+    "wrong_class_at_640": {
+      "image_id": 292997,
+      "annotation_id": 1776639,
+      "category": "car",
+      "area": 24395.24685,
+      "ground_truth_bbox": [
+        0.0,
+        212.26,
+        190.17,
+        170.86
+      ],
+      "detections": {
+        "384": {
+          "same_class": {
+            "bbox": [
+              0.0,
+              221.2325897216797,
+              189.7198944091797,
+              163.6787872314453
+            ],
+            "category": "car",
+            "score": 0.19131594896316528,
+            "iou": 0.9354585797530911,
+            "overlaps_matching_annotation": true
+          },
+          "other_class": {
+            "bbox": [
+              0.0,
+              212.4955596923828,
+              190.34423828125,
+              172.3852081298828
+            ],
+            "category": "truck",
+            "score": 0.7586987018585205,
+            "iou": 0.9875316181573331,
+            "overlaps_matching_annotation": false
+          }
+        },
+        "640": {
+          "same_class": {
+            "bbox": [
+              11.412002563476562,
+              207.20071411132812,
+              25.42310333251953,
+              8.81005859375
+            ],
+            "category": "car",
+            "score": 0.11418741941452026,
+            "iou": 0.0029231501337428495,
+            "overlaps_matching_annotation": false
+          },
+          "other_class": {
+            "bbox": [
+              0.0,
+              208.761962890625,
+              190.47909545898438,
+              177.51730346679688
+            ],
+            "category": "truck",
+            "score": 0.5290488004684448,
+            "iou": 0.9609358503876048,
+            "overlaps_matching_annotation": false
+          }
+        }
+      }
+    }
+  }
+}

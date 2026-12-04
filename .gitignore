@@ -17,3 +17,4 @@ results/scratch/examples/
 results/scratch/predictions_*.json
 results/scratch/learning.png
 results/scale/predictions/
+results/resolution/**/predictions/

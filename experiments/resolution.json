@@ -1,0 +1,23 @@
+{
+  "seed": 2026,
+  "repeat_seed": 2027,
+  "training_sizes": [384, 640],
+  "fixed_inference_size": 640,
+  "initial_checkpoint": "runs/scale-small/weights/selected.pt",
+  "source_checkpoint_sha256": "86637e5e1e16ce22bb63db87b0e7cc724f679a03300bee6166193929b957a9d8",
+  "optimization": {
+    "imgsz": 384,
+    "batch": 16,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0005,
+    "final_lr_fraction": 0.05,
+    "warmup_updates": 150,
+    "weight_decay": 0.0005,
+    "mosaic": 0,
+    "close_mosaic_fraction": 0,
+    "validate_every_updates": 750,
+    "expected_updates": 4500
+  },
+  "runs": {"small": {"images": 2400, "epochs": 30}},
+  "checkpoint_selection": "fixed final update; neither development nor evaluation selects the checkpoint"
+}

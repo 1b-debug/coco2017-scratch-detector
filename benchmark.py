@@ -13,7 +13,7 @@ import onnxruntime as ort
 from pycocotools.coco import COCO
 from pycocotools.cocoeval import COCOeval
 
-from detector import CONFIDENCE, MAX_DETECTIONS, NMS_IOU, Detector
+from detector import CONFIDENCE, MAX_DETECTIONS, NMS_IOU, Detector, xyxy_to_xywh
 from examples import export_examples
 
 
@@ -27,7 +27,7 @@ def encode_boxes(image_id, boxes, category_ids):
         {
             "image_id": image_id,
             "category_id": category_ids[int(class_index)],
-            "bbox": [x1, y1, x2 - x1, y2 - y1],
+            "bbox": list(xyxy_to_xywh(x1, y1, x2, y2)),
             "score": score,
         }
         for x1, y1, x2, y2, score, class_index in boxes

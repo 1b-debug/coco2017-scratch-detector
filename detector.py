@@ -12,6 +12,11 @@ NMS_IOU = 0.7
 MAX_DETECTIONS = 300
 
 
+def xyxy_to_xywh(x1, y1, x2, y2):
+    """Map original-image corners to the top-left/width/height convention used by COCO and MOT."""
+    return x1, y1, x2 - x1, y2 - y1
+
+
 def letterbox(image, size):
     height, width = image.shape[:2]
     scale = size / max(height, width)
