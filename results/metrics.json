@@ -1,0 +1,42 @@
+{
+  "dataset": "COCO 2017 validation",
+  "images": 5000,
+  "image_ids": "all",
+  "model": "yolo11n.onnx",
+  "weights_sha256": "f02c60f72684d992f82cec62ce394ffb237dd7590f781b4736a7f0e9715cf23e",
+  "execution_provider": "DmlExecutionProvider",
+  "python": "3.11.7",
+  "onnxruntime": "1.24.4",
+  "opencv": "5.1.0",
+  "confidence": 0.001,
+  "nms_iou": 0.7,
+  "max_detections": 300,
+  "precision": "FP32",
+  "warmup_per_size": 12,
+  "runs": [
+    {
+      "input_size": 640,
+      "AP": 0.3873194124742441,
+      "AP50": 0.5424016118686392,
+      "AP75": 0.4214431102990599,
+      "AP_small": 0.1953366222278309,
+      "AP_medium": 0.4246005467616377,
+      "AP_large": 0.5612194575215222,
+      "median_ms": 15.515550000145595,
+      "p95_ms": 23.862059999987654,
+      "detections": 657894
+    },
+    {
+      "input_size": 960,
+      "AP": 0.3807124768270711,
+      "AP50": 0.5573847448536003,
+      "AP75": 0.4072297399925521,
+      "AP_small": 0.25550384656332487,
+      "AP_medium": 0.4418854845691721,
+      "AP_large": 0.47708051111629524,
+      "median_ms": 30.672199999798977,
+      "p95_ms": 47.41536000015003,
+      "detections": 754219
+    }
+  ]
+}

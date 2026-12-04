@@ -1,0 +1,42 @@
+{
+  "dataset": "COCO 2017 validation",
+  "images": 5000,
+  "classes": {
+    "person": 1,
+    "bicycle": 2,
+    "car": 3,
+    "motorcycle": 4,
+    "bus": 6,
+    "truck": 8
+  },
+  "input_size": 384,
+  "execution_provider": "DmlExecutionProvider",
+  "runs": {
+    "Official": {
+      "AP": 0.3413172299581523,
+      "AP50": 0.509426480840685,
+      "AP75": 0.35282139796687423,
+      "AP_small": 0.07198190380736713,
+      "AP_medium": 0.3225690107256633,
+      "AP_large": 0.6565985636097481,
+      "median_ms": 6.82295000024169,
+      "weights_sha256": "f02c60f72684d992f82cec62ce394ffb237dd7590f781b4736a7f0e9715cf23e"
+    },
+    "Scratch": {
+      "AP": 0.0570194173748483,
+      "AP50": 0.11702775431903877,
+      "AP75": 0.05010027337605443,
+      "AP_small": 0.010774195002820366,
+      "AP_medium": 0.05485242271043938,
+      "AP_large": 0.1037557447816676,
+      "median_ms": 7.994950000465906,
+      "weights_sha256": "b6c7b5385cd367c6c777154b0fb08b55d6bd8a0be959a1c94658f7f3c6c5818e"
+    }
+  },
+  "example_counts": {
+    "recovered": 3,
+    "lost": 3,
+    "missed": 3,
+    "matched": 3
+  }
+}

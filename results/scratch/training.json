@@ -1,0 +1,29 @@
+{
+  "architecture": "yolo11n.yaml",
+  "initialization": "random",
+  "pretrained": false,
+  "seed": 2026,
+  "initial_state_sha256": "c315372aa1fcaf027269bf9272531c02d7f317646d5bf1dbaeaeb048cd91b454",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "training": {
+    "epochs": 18,
+    "imgsz": 384,
+    "batch": 16,
+    "optimizer": "AdamW",
+    "lr0": 0.003,
+    "lrf": 0.05,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 2,
+    "mosaic": 0.8,
+    "close_mosaic": 3,
+    "deterministic": true,
+    "amp": false,
+    "workers": 2,
+    "pretrained": false
+  },
+  "actual_epochs": 18,
+  "checkpoint_sha256": {
+    "best.pt": "ac8dfc83fe6b3a2424b902679489641d8c0ceb89997bdc2db1b56ce399af8262",
+    "last.pt": "5af17ed72bd09b4f8822b501f11bea8827d8328f809b2da72f67b0db6eae8c58"
+  }
+}
