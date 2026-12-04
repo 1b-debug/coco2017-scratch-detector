@@ -4,6 +4,7 @@ from argparse import ArgumentParser
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 from random import Random
 from shutil import copyfile
@@ -16,7 +17,14 @@ CLASS_NAMES = ('person', 'bicycle', 'car', 'motorcycle', 'bus', 'truck')
 SOURCES = ('https://s3.amazonaws.com/images.cocodataset.org', 'http://images.cocodataset.org')
 
 
-def choose_images(dataset, count, seed, quota):
+def complete_image(payload):
+    if payload.startswith(b'\xff\xd8'):
+        return payload.endswith(b'\xff\xd9')
+    # Some official train2017 paths end in .jpg but contain a PNG bitstream.
+    return payload.startswith(b'\x89PNG\r\n\x1a\n') and payload.endswith(b'\x00\x00\x00\x00IEND\xaeB`\x82')
+
+
+def choose_images(dataset, count, seed, quota, required_ids=()):
     coco_ids = {row['name']: row['id'] for row in dataset['categories']}
     class_by_id = {coco_ids[name]: index for index, name in enumerate(CLASS_NAMES)}
     images = {row['id']: row for row in dataset['images']}
@@ -39,7 +47,9 @@ def choose_images(dataset, count, seed, quota):
         candidates[label].add(image_id)
 
     rng = Random(seed)
-    selected = set()
+    selected = set(required_ids)
+    if len(selected) > count or not selected.issubset(labels):
+        raise ValueError('Required image IDs must have usable labels and fit in the requested subset')
     for class_id in sorted(candidates, key=lambda key: (len(candidates[key]), key)):
         pool = sorted(candidates[class_id] - selected)
         selected.update(rng.sample(pool, min(quota, len(pool), count - len(selected))))
@@ -47,7 +57,7 @@ def choose_images(dataset, count, seed, quota):
     return [(images[key], labels[key]) for key in sorted(selected)]
 
 
-def populate(items, work, images, split, source_split, workers):
+def populate(items, work, images, split, source_split, workers, reuse_dir=None):
     image_dir, label_dir = work / 'images' / split, work / 'labels' / split
     image_dir.mkdir(parents=True, exist_ok=True)
     label_dir.mkdir(parents=True, exist_ok=True)
@@ -58,17 +68,22 @@ def populate(items, work, images, split, source_split, workers):
         target = image_dir / name
         if not target.exists():
             local = images / source_split / name
+            if reuse_dir is not None and (reuse_dir / name).is_file():
+                local = reuse_dir / name
             temporary = target.with_suffix('.part')
             if local.is_file():
-                copyfile(local, temporary)
+                try:
+                    os.link(local, temporary)
+                except OSError:
+                    copyfile(local, temporary)
             else:
                 for attempt in range(6):
                     try:
                         url = f'{SOURCES[attempt % len(SOURCES)]}/{source_split}/{name}'
                         with urlopen(url, timeout=25) as reply:
                             payload = reply.read()
-                        if not (payload.startswith(b'\xff\xd8') and payload.endswith(b'\xff\xd9')):
-                            raise ValueError(f'Invalid or incomplete JPEG at {url}')
+                        if not complete_image(payload):
+                            raise ValueError(f'Invalid or incomplete image at {url}')
                         temporary.write_bytes(payload)
                         break
                     except (OSError, ValueError):

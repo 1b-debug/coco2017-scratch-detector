@@ -1,0 +1,24 @@
+{
+  "seed": 2026,
+  "optimization": {
+    "imgsz": 384,
+    "batch": 16,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0018,
+    "final_lr_fraction": 0.05,
+    "warmup_updates": 400,
+    "weight_decay": 0.0005,
+    "mosaic": 0.8,
+    "close_mosaic_fraction": 0.2,
+    "validate_every_updates": 750,
+    "expected_updates": 18000
+  },
+  "runs": {
+    "small": {"images": 2400, "epochs": 120},
+    "large": {"images": 12000, "epochs": 24}
+  },
+  "checkpoint_selection": "maximum development AP50-95, same update cadence",
+  "development_images": 500,
+  "evaluation_images": 4500,
+  "evaluation_note": "Evaluation images exclude development images; they appeared in the earlier val2017 report."
+}

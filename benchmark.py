@@ -68,7 +68,7 @@ def infer(models, images, image_dir, sizes, category_ids):
     return predictions, latencies
 
 
-def evaluate(coco, prediction_path, image_ids, category_ids=None):
+def evaluate(coco, prediction_path, image_ids, category_ids=None, *, per_class=False):
     with prediction_path.open(encoding="utf-8") as stream:
         records = json.load(stream)
     if records:
@@ -86,7 +86,15 @@ def evaluate(coco, prediction_path, image_ids, category_ids=None):
     evaluation.accumulate()
     evaluation.summarize()
     metric_names = ("AP", "AP50", "AP75", "AP_small", "AP_medium", "AP_large")
-    return dict(zip(metric_names, map(float, evaluation.stats[:6])))
+    scores = dict(zip(metric_names, map(float, evaluation.stats[:6])))
+    if per_class:
+        scores['AP_by_class'] = {}
+        for index, identifier in enumerate(evaluation.params.catIds):
+            # Aggregated precision indexed by IoU, recall, category, area and detection cap.
+            precision = evaluation.eval['precision'][:, :, index, 0, -1]
+            valid = precision[precision >= 0]
+            scores['AP_by_class'][coco.cats[identifier]['name']] = float(valid.mean()) if valid.size else None
+    return scores
 
 
 def write_json(path, data, *, indent=None):
