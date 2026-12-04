@@ -1,0 +1,40 @@
+{
+  "dataset": "COCO val2017",
+  "images": 4500,
+  "classes": {
+    "person": 1,
+    "bicycle": 2,
+    "car": 3,
+    "motorcycle": 4,
+    "bus": 6,
+    "truck": 8
+  },
+  "resolution": 384,
+  "image_ids_sha256": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+  "annotations_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+  "detector_score_floor": 0.001,
+  "nms_iou": 0.7,
+  "detector_max_detections": 300,
+  "cocoeval_max_detections": 100,
+  "model": "small",
+  "weights_source": "Random initialization, 2,400 images",
+  "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+  "execution_provider": "CPUExecutionProvider",
+  "median_inference_ms": 26.877299999796378,
+  "scores": {
+    "AP": 0.12914006981798895,
+    "AP50": 0.2214895230650142,
+    "AP75": 0.13132398014604044,
+    "AP_small": 0.030393247603152512,
+    "AP_medium": 0.1257313775248925,
+    "AP_large": 0.22768352733429556,
+    "AP_by_class": {
+      "person": 0.24808934874168362,
+      "bicycle": 0.017425373541748307,
+      "car": 0.10158972723419055,
+      "motorcycle": 0.0937947273657043,
+      "bus": 0.2655944380713397,
+      "truck": 0.04834680395326729
+    }
+  }
+}

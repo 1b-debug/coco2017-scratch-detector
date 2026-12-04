@@ -1,0 +1,155 @@
+{
+  "training": {
+    "small": {
+      "architecture": "yolo11n.yaml",
+      "initialization": "random",
+      "pretrained": false,
+      "initial_state_sha256": "c315372aa1fcaf027269bf9272531c02d7f317646d5bf1dbaeaeb048cd91b454",
+      "inputs": {
+        "recipe_sha256": "927830303718510fa60ce9d06d9c694c28aca4b9d33100ea9feb9c80c0c6511f",
+        "lists_sha256": {
+          "train_small.txt": "51b91d61a310f3e7738a1b46bc3198475fe57e7fae7fbd518a0abf0dcd4b3bb6",
+          "dev.txt": "9e0842689204440fd2f3ac5457d28ee55d31c7b3363e093236bc1df0bd8b7318"
+        },
+        "ultralytics": "8.4.60",
+        "torch": "2.8.0+cu126",
+        "seed": 2026,
+        "batch": 16,
+        "images": 2400,
+        "target_updates": 18000
+      },
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "actual_epochs": 120,
+      "optimizer_updates": 18000,
+      "selected_epoch": 120,
+      "selected_update": 18000,
+      "selected_development_ap": 0.16502,
+      "train_and_validation_seconds": 3196.1,
+      "peak_allocated_cuda_mib": 1546.5,
+      "resumed_epochs": [],
+      "checkpoint_sha256": "86637e5e1e16ce22bb63db87b0e7cc724f679a03300bee6166193929b957a9d8",
+      "onnx_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1"
+    },
+    "large": {
+      "architecture": "yolo11n.yaml",
+      "initialization": "random",
+      "pretrained": false,
+      "initial_state_sha256": "c315372aa1fcaf027269bf9272531c02d7f317646d5bf1dbaeaeb048cd91b454",
+      "inputs": {
+        "recipe_sha256": "927830303718510fa60ce9d06d9c694c28aca4b9d33100ea9feb9c80c0c6511f",
+        "lists_sha256": {
+          "train_large.txt": "e30ee074e7b9f5ad6bcc627871df8e6107f7d2ab6eb6b47335356de7f4ed69d2",
+          "dev.txt": "9e0842689204440fd2f3ac5457d28ee55d31c7b3363e093236bc1df0bd8b7318"
+        },
+        "ultralytics": "8.4.60",
+        "torch": "2.8.0+cu126",
+        "seed": 2026,
+        "batch": 16,
+        "images": 12000,
+        "target_updates": 18000
+      },
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "actual_epochs": 24,
+      "optimizer_updates": 18000,
+      "selected_epoch": 24,
+      "selected_update": 18000,
+      "selected_development_ap": 0.14255,
+      "train_and_validation_seconds": 3164.894,
+      "peak_allocated_cuda_mib": 1508.4,
+      "resumed_epochs": [],
+      "checkpoint_sha256": "963349f669b232d0e6307a0c946495a9abff7d90f398029c9ccff6ddfd1d5ed7",
+      "onnx_sha256": "18b98e0f50392b0f56fc3b4ec5eea811f8b14e430c29c182df245371b8a75e2a"
+    }
+  },
+  "metrics": {
+    "small": {
+      "AP": 0.12914006981798895,
+      "AP50": 0.2214895230650142,
+      "AP75": 0.13132398014604044,
+      "AP_small": 0.030393247603152512,
+      "AP_medium": 0.1257313775248925,
+      "AP_large": 0.22768352733429556,
+      "AP_by_class": {
+        "person": 0.24808934874168362,
+        "bicycle": 0.017425373541748307,
+        "car": 0.10158972723419055,
+        "motorcycle": 0.0937947273657043,
+        "bus": 0.2655944380713397,
+        "truck": 0.04834680395326729
+      }
+    },
+    "large": {
+      "AP": 0.1253680617053583,
+      "AP50": 0.21540112461196761,
+      "AP75": 0.12446617028711408,
+      "AP_small": 0.024376279709698148,
+      "AP_medium": 0.11734081149189975,
+      "AP_large": 0.22852767590519246,
+      "AP_by_class": {
+        "person": 0.2619772414207121,
+        "bicycle": 0.016209891034089388,
+        "car": 0.09184405464980175,
+        "motorcycle": 0.08063169951622136,
+        "bus": 0.25630060820776523,
+        "truck": 0.045244875403559905
+      }
+    },
+    "round1": {
+      "AP": 0.05238657281790355,
+      "AP50": 0.10878316827804384,
+      "AP75": 0.04524989519395105,
+      "AP_small": 0.011667353895253677,
+      "AP_medium": 0.050865841773344564,
+      "AP_large": 0.090774541679404,
+      "AP_by_class": {
+        "person": 0.12608066040329388,
+        "bicycle": 0.0009783864662021315,
+        "car": 0.038694705921727565,
+        "motorcycle": 0.03559033891932428,
+        "bus": 0.10357003283386515,
+        "truck": 0.00940531236300828
+      }
+    },
+    "official": {
+      "AP": 0.3383294964898937,
+      "AP50": 0.5040781877376969,
+      "AP75": 0.34633036968028447,
+      "AP_small": 0.06703403845611647,
+      "AP_medium": 0.31333430057259004,
+      "AP_large": 0.6419778036787886,
+      "AP_by_class": {
+        "person": 0.44597273400511106,
+        "bicycle": 0.19561822599608392,
+        "car": 0.2607177201445387,
+        "motorcycle": 0.3553662445090796,
+        "bus": 0.5609244692525229,
+        "truck": 0.21137758503202572
+      }
+    }
+  },
+  "evaluation": {
+    "image_ids_sha256": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+    "annotations_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+    "resolution": 384,
+    "classes": {
+      "person": 1,
+      "bicycle": 2,
+      "car": 3,
+      "motorcycle": 4,
+      "bus": 6,
+      "truck": 8
+    },
+    "execution_provider": "CPUExecutionProvider",
+    "detector_score_floor": 0.001,
+    "nms_iou": 0.7,
+    "detector_max_detections": 300,
+    "cocoeval_max_detections": 100,
+    "images": 4500
+  },
+  "evaluation_note": "Evaluation images exclude development images; they appeared in the earlier val2017 report.",
+  "split_manifest_sha256": "718ca05afe00cbf3882f818407a5b55413e7ea007a2a344ef33dbda0b6918d20",
+  "round1_split_manifest_sha256": {
+    "lf": "7ce663e0ad8f1c8e0ec42bbdfebb50a725387bf14e0cdb3f4fc669e1adccef9f",
+    "crlf": "5b2c94f4d40ba4f88f7a08afc908834b6eda6e31645cf9eb9781af65e21e467c"
+  }
+}

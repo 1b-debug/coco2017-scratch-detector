@@ -1,0 +1,7 @@
+{"event": "start", "updates": 0, "epoch": 0, "optimizer_step": 0}
+{"event": "epoch", "updates": 5, "epoch": 1, "dev_ap": 0.0, "selected_ap": 0.0, "elapsed_seconds": 9.85, "learning_rate": 0.0016854517202356952, "peak_allocated_mib": 1430.5}
+{"event": "planned_interruption", "updates": 5, "checkpoint_sha256": "4fc6ac6a943923c99a7776ac0b563a738c693fb9c1fc0a2d0b0aa5f7d485ea33"}
+{"event": "resume", "updates": 5, "epoch": 1, "optimizer_step": 5}
+{"event": "epoch", "updates": 10, "epoch": 2, "dev_ap": 0.0, "selected_ap": 0.0, "elapsed_seconds": 7.775, "learning_rate": 0.0007237097164373446, "peak_allocated_mib": 1430.5}
+{"event": "epoch", "updates": 15, "epoch": 3, "dev_ap": 0.0, "selected_ap": 0.0, "elapsed_seconds": 6.551, "learning_rate": 9e-05, "peak_allocated_mib": 1433.5}
+{"event": "complete", "updates": 15, "dev_ap": 0.0, "checkpoint_sha256": "4fc6ac6a943923c99a7776ac0b563a738c693fb9c1fc0a2d0b0aa5f7d485ea33", "onnx_sha256": "a7b257216c15e13f92020bc2638765ebb0531bdd0360e2c47497333654c9d369"}

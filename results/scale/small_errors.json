@@ -1,0 +1,160 @@
+{
+  "score_floor": 0.1,
+  "match_iou": 0.5,
+  "localization_iou_floor": 0.1,
+  "rare_class_by_train_annotation_count": "bus",
+  "counts": {
+    "person": {
+      "missed": 2493,
+      "matched": 4902,
+      "localization": 1506,
+      "misclassified": 27
+    },
+    "bicycle": {
+      "missed": 104,
+      "localization": 17,
+      "matched": 31,
+      "misclassified": 18
+    },
+    "car": {
+      "matched": 452,
+      "missed": 659,
+      "misclassified": 41,
+      "localization": 243
+    },
+    "motorcycle": {
+      "misclassified": 14,
+      "matched": 91,
+      "localization": 47,
+      "missed": 83
+    },
+    "bus": {
+      "matched": 86,
+      "misclassified": 16,
+      "missed": 73,
+      "localization": 7
+    },
+    "truck": {
+      "missed": 153,
+      "misclassified": 51,
+      "localization": 15,
+      "matched": 77
+    }
+  },
+  "examples": {
+    "missed": {
+      "kind": "missed",
+      "image_id": 260925,
+      "annotation_id": 144786,
+      "category": "car",
+      "area": 264019.9616,
+      "ground_truth_bbox": [
+        1.08,
+        28.65,
+        638.92,
+        445.4
+      ],
+      "image_size": [
+        640,
+        480
+      ],
+      "image_url": "http://images.cocodataset.org/val2017/000000260925.jpg",
+      "prediction": null,
+      "best_same_class_iou": 0,
+      "best_other_class_iou": 0
+    },
+    "localization": {
+      "kind": "localization",
+      "image_id": 248334,
+      "annotation_id": 237025,
+      "category": "person",
+      "area": 142.94550000000015,
+      "ground_truth_bbox": [
+        484.6,
+        183.32,
+        12.7,
+        27.87
+      ],
+      "image_size": [
+        500,
+        375
+      ],
+      "image_url": "http://images.cocodataset.org/val2017/000000248334.jpg",
+      "prediction": {
+        "category": "person",
+        "bbox": [
+          486.0129699707031,
+          183.9203643798828,
+          13.987030029296875,
+          40.714263916015625
+        ],
+        "score": 0.18674057722091675,
+        "iou": 0.49996666521430294
+      },
+      "best_same_class_iou": 0.49996666521430294,
+      "best_other_class_iou": 0.0046844870972976085
+    },
+    "misclassified": {
+      "kind": "misclassified",
+      "image_id": 284698,
+      "annotation_id": 2047655,
+      "category": "motorcycle",
+      "area": 44839.25134999999,
+      "ground_truth_bbox": [
+        1.3,
+        155.38,
+        233.16,
+        344.56
+      ],
+      "image_size": [
+        375,
+        500
+      ],
+      "image_url": "http://images.cocodataset.org/val2017/000000284698.jpg",
+      "prediction": {
+        "category": "person",
+        "bbox": [
+          0.6849368214607239,
+          162.4921875,
+          236.60552948713303,
+          337.5078125
+        ],
+        "score": 0.48511064052581787,
+        "iou": 0.9652189411120556
+      },
+      "best_same_class_iou": 0,
+      "best_other_class_iou": 0.9652189411120556
+    },
+    "rare_class": {
+      "kind": "misclassified",
+      "image_id": 296224,
+      "annotation_id": 162975,
+      "category": "bus",
+      "area": 166612.73734999998,
+      "ground_truth_bbox": [
+        53.33,
+        31.93,
+        530.07,
+        439.73
+      ],
+      "image_size": [
+        640,
+        480
+      ],
+      "image_url": "http://images.cocodataset.org/val2017/000000296224.jpg",
+      "prediction": {
+        "category": "truck",
+        "bbox": [
+          50.27053451538086,
+          43.551849365234375,
+          525.2018775939941,
+          424.90008544921875
+        ],
+        "score": 0.5944979190826416,
+        "iou": 0.9465445691456941
+      },
+      "best_same_class_iou": 0,
+      "best_other_class_iou": 0.9465445691456941
+    }
+  }
+}
