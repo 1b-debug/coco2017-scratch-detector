@@ -24,6 +24,11 @@ def checks(run, config, manifest_path, manifest, recipe):
     for filename, mode in (('train_small.txt', 'small'), ('dev.txt', 'development')):
         verify_list(manifest_path.parent / filename, set(manifest[mode]['image_ids']), inputs['lists_sha256'][filename])
     events = audit_events(run / 'audit.jsonl')
+    starts = [row for row in events if row['event'] in ('start', 'resume')]
+    loader_seeds = {row.get('loader_seed') for row in starts}
+    loader_seeds.discard(None)  # Earlier runs predate loader seed logging.
+    if len(loader_seeds) > 1:
+        raise ValueError(f'{run.name} changed loader seeds after a restart')
     final = events[-1]
     epochs = {value['epoch']: value for value in events if value['event'] == 'epoch'}
     losses = {}
@@ -40,6 +45,7 @@ def checks(run, config, manifest_path, manifest, recipe):
         raise ValueError(f'{run.name} missed a scheduled validation')
     return {
         **init, 'actual_epochs': len(epochs), 'optimizer_updates': final['updates'],
+        'loader_seed': next(iter(loader_seeds), None),
         'selected_checkpoint_sha256': final['checkpoint_sha256'], 'onnx_sha256': final['onnx_sha256'],
         'train_and_validation_seconds': sum(row['elapsed_seconds'] for row in events if row['event'] == 'epoch'),
         'peak_allocated_cuda_mib': max(row['peak_allocated_mib'] for row in epochs.values()),
@@ -104,6 +110,8 @@ def main():
     source = set()
     size_key = str(recipe['fixed_inference_size'])
     curves = []
+    losses_by_size = {}
+    repeat_loader_seeds = set()
     for seed in (recipe['seed'], recipe['repeat_seed']):
         for size in recipe['training_sizes']:
             label = f'resolution-{size}-{seed}'
@@ -112,6 +120,16 @@ def main():
             summary, curve = checks(run, args.config, args.manifest, manifest, recipe)
             if (summary['inputs']['seed'], summary['inputs']['training_image_size']) != (seed, size):
                 raise ValueError(f'{label} used a different seed or resolution')
+            repeated = seed == recipe['repeat_seed']
+            if summary['inputs'].get('loader_seed_offset', 0) != int(repeated):
+                raise ValueError(f'{label} used an unexpected training loader seed offset')
+            training_losses = [loss for _, loss, _ in curve]
+            if repeated:
+                if summary['loader_seed'] is None or losses_by_size[size] == training_losses:
+                    raise ValueError(f'{label} needs a distinct recorded training random stream')
+                repeat_loader_seeds.add(summary['loader_seed'])
+            else:
+                losses_by_size[size] = training_losses
             source.add(summary['initial_state_sha256'])
             record = {'training': summary}
             for split, ids in split_ids.items():
@@ -127,6 +145,8 @@ def main():
             copyfile(run / 'results.csv', destination / 'epochs.csv')
     if len(source) != 1:
         raise ValueError('The two training sizes and two seeds must begin from identical model tensors')
+    if len(repeat_loader_seeds) != 1:
+        raise ValueError('Both repeated runs must use the same loader seed')
     (args.output / 'summary.json').write_text(json.dumps(report, indent=2, allow_nan=False) + '\n', encoding='utf-8')
     plots(args.output, curves, report)
 

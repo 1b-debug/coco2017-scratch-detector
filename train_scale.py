@@ -46,7 +46,9 @@ def main():
     parser.add_argument('--interrupt-after-epoch', type=int)
     parser.add_argument('--name', help='Use a separate run directory')
     parser.add_argument('--imgsz', type=int, help='Override training image size')
-    parser.add_argument('--seed', type=int, help='Override batch and augmentation seed')
+    parser.add_argument('--seed', type=int, help='Override the trainer seed')
+    parser.add_argument('--loader-seed-offset', type=int, default=0,
+                        help='Offset the stock training loader seed for sample order and augmentation workers')
     parser.add_argument('--initial-weights', type=Path, help='Initialize a fresh optimizer from a local checkpoint')
     parser.add_argument('--select-final', action='store_true', help='Export the checkpoint at the fixed final step')
     args = parser.parse_args()
@@ -118,6 +120,25 @@ def main():
         inputs['initial_checkpoint_sha256'] = sha256(args.initial_weights)
     if args.select_final:
         inputs['checkpoint_selection'] = 'fixed final update'
+    if args.loader_seed_offset:
+        inputs['loader_seed_offset'] = args.loader_seed_offset
+
+    trainer_class = None
+    if args.loader_seed_offset:
+        from ultralytics.models.yolo.detect import DetectionTrainer
+
+        class SeededDetectionTrainer(DetectionTrainer):
+            def get_dataloader(self, dataset_path, batch_size=16, rank=0, mode='train'):
+                loader = super().get_dataloader(dataset_path, batch_size, rank, mode)
+                if mode == 'train':
+                    # Ultralytics creates this iterator with a fixed seed independent of --seed.
+                    if loader.sampler.generator is not loader.generator:
+                        raise RuntimeError('Expected the sampler and workers to share the loader generator')
+                    loader.generator.manual_seed(loader.generator.initial_seed() + args.loader_seed_offset)
+                    loader.reset()
+                return loader
+
+        trainer_class = SeededDetectionTrainer
 
     best_ap = -1.0
     if args.resume:
@@ -178,7 +199,8 @@ def main():
             }, indent=2) + '\n', encoding='utf-8')
         trainer.optimizer.register_step_post_hook(count_step)
         start_time = time.perf_counter()
-        record('resume' if args.resume else 'start', epoch=completed_epochs, optimizer_step=restored)
+        record('resume' if args.resume else 'start', epoch=completed_epochs, optimizer_step=restored,
+               loader_seed=trainer.train_loader.generator.initial_seed())
 
     def count_step(optimizer, optimizer_args, optimizer_kwargs):
         nonlocal updates
@@ -223,10 +245,10 @@ def main():
     model.add_callback('on_model_save', save)
     try:
         if args.resume:
-            model.train(resume=True, device=args.device, workers=args.workers)
+            model.train(trainer=trainer_class, resume=True, device=args.device, workers=args.workers)
         else:
             model.train(
-                data=str(data_yaml), project=str(run.parent), name=name, exist_ok=True,
+                trainer=trainer_class, data=str(data_yaml), project=str(run.parent), name=name, exist_ok=True,
                 pretrained=bool(args.initial_weights), seed=seed, deterministic=True, device=args.device, amp=False,
                 epochs=epochs, imgsz=imgsz, batch=batch, nbs=batch, workers=args.workers,
                 optimizer=plan['optimizer'], lr0=plan['learning_rate'], lrf=plan['final_lr_fraction'],

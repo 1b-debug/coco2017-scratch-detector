@@ -1,0 +1,393 @@
+{
+  "protocol": {
+    "seed": 2026,
+    "repeat_seed": 2027,
+    "training_sizes": [
+      384,
+      640
+    ],
+    "fixed_inference_size": 640,
+    "initial_checkpoint": "runs/scale-small/weights/selected.pt",
+    "source_checkpoint_sha256": "86637e5e1e16ce22bb63db87b0e7cc724f679a03300bee6166193929b957a9d8",
+    "optimization": {
+      "imgsz": 384,
+      "batch": 16,
+      "optimizer": "AdamW",
+      "learning_rate": 0.0005,
+      "final_lr_fraction": 0.05,
+      "warmup_updates": 150,
+      "weight_decay": 0.0005,
+      "mosaic": 0,
+      "close_mosaic_fraction": 0,
+      "validate_every_updates": 750,
+      "expected_updates": 4500
+    },
+    "runs": {
+      "small": {
+        "images": 2400,
+        "epochs": 30
+      }
+    },
+    "checkpoint_selection": "fixed final update; neither development nor evaluation selects the checkpoint"
+  },
+  "split_sha256": {
+    "development": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+    "evaluation": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e"
+  },
+  "diagnosis": {
+    "split": "development",
+    "images": 500,
+    "image_ids_sha256": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+    "weights_sha256": "68cde95ba7c0ffae44ea5c6b2b114d87bb7d2c632a692dee3ea9b8f662773df1",
+    "annotations_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+    "category_ids": {
+      "person": 1,
+      "bicycle": 2,
+      "car": 3,
+      "motorcycle": 4,
+      "bus": 6,
+      "truck": 8
+    },
+    "provider": "CPUExecutionProvider",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "warmup_per_size": 12,
+    "timing_scope": "preprocess, ONNX forward, and decode/NMS; after image decoding; warmup excluded",
+    "confidence": 0.001,
+    "nms_iou": 0.7,
+    "model_max_detections": 300,
+    "sizes": {
+      "384": {
+        "metrics": {
+          "AP": 0.1651067046063179,
+          "AP50": 0.2906392634716165,
+          "AP75": 0.16865730593041256,
+          "AP_small": 0.03970391238759259,
+          "AP_medium": 0.15807295839449736,
+          "AP_large": 0.3200440206435835,
+          "AP_by_class": {
+            "person": 0.2595626948653544,
+            "bicycle": 0.04765219349114978,
+            "car": 0.13969796595880846,
+            "motorcycle": 0.1687135062492846,
+            "bus": 0.2891855227252625,
+            "truck": 0.08582834434804779
+          }
+        },
+        "median_ms": 32.35864999987825,
+        "p95_ms": 37.23226500051169
+      },
+      "640": {
+        "metrics": {
+          "AP": 0.15425802347265602,
+          "AP50": 0.2975889535384943,
+          "AP75": 0.13479312421635703,
+          "AP_small": 0.07257310163043475,
+          "AP_medium": 0.17038737498888942,
+          "AP_large": 0.2259439664112912,
+          "AP_by_class": {
+            "person": 0.27531939481475387,
+            "bicycle": 0.03588210063913709,
+            "car": 0.17483434178147025,
+            "motorcycle": 0.13415625916025206,
+            "bus": 0.2233068505803353,
+            "truck": 0.08204919385998741
+          }
+        },
+        "median_ms": 80.75244999963616,
+        "p95_ms": 94.96165000045946
+      }
+    }
+  },
+  "runs": {
+    "resolution-384-2026": {
+      "training": {
+        "architecture": "yolo11n.yaml",
+        "initialization": "local checkpoint",
+        "pretrained": true,
+        "initial_state_sha256": "a4ea354113ffb2298c33a73f4d95ba83ae1199a5a82c6819a39b23a8b8305f6a",
+        "inputs": {
+          "recipe_sha256": "586834b3b1de068cedb93317d9f44525e6a9c19a0b682bb212f252ca487cf1a7",
+          "lists_sha256": {
+            "train_small.txt": "51b91d61a310f3e7738a1b46bc3198475fe57e7fae7fbd518a0abf0dcd4b3bb6",
+            "dev.txt": "9e0842689204440fd2f3ac5457d28ee55d31c7b3363e093236bc1df0bd8b7318"
+          },
+          "ultralytics": "8.4.60",
+          "torch": "2.8.0+cu126",
+          "seed": 2026,
+          "batch": 16,
+          "images": 2400,
+          "target_updates": 4500,
+          "training_image_size": 384,
+          "initial_checkpoint_sha256": "86637e5e1e16ce22bb63db87b0e7cc724f679a03300bee6166193929b957a9d8",
+          "checkpoint_selection": "fixed final update"
+        },
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "actual_epochs": 30,
+        "optimizer_updates": 4500,
+        "loader_seed": null,
+        "selected_checkpoint_sha256": "09f2261fdb05eb4381e0b34a2baee452c72eb7bfc834967d8e2a6d2704e6c678",
+        "onnx_sha256": "469fbee7c20a19d08e83e84cfed3ab89005ca48a1d863d139a03be9e50c472d3",
+        "train_and_validation_seconds": 999.186,
+        "peak_allocated_cuda_mib": 1504.1
+      },
+      "development": {
+        "metrics": {
+          "AP": 0.15852137929527638,
+          "AP50": 0.3027282552815221,
+          "AP75": 0.1413844203958718,
+          "AP_small": 0.07124570490208024,
+          "AP_medium": 0.179239848905784,
+          "AP_large": 0.2331890108970035,
+          "AP_by_class": {
+            "person": 0.2810407685191929,
+            "bicycle": 0.05376755021901925,
+            "car": 0.18427200562532287,
+            "motorcycle": 0.13988479458616068,
+            "bus": 0.2217167499580161,
+            "truck": 0.07044640686394628
+          }
+        },
+        "median_ms": 85.5288999999857,
+        "p95_ms": 101.2836049999862
+      },
+      "evaluation": {
+        "metrics": {
+          "AP": 0.11249082594021655,
+          "AP50": 0.22379429928817343,
+          "AP75": 0.10008648346022601,
+          "AP_small": 0.07994213783819559,
+          "AP_medium": 0.14942609722745356,
+          "AP_large": 0.13414689729625287,
+          "AP_by_class": {
+            "person": 0.2570004843626391,
+            "bicycle": 0.012538825623799394,
+            "car": 0.13760361935714766,
+            "motorcycle": 0.045714171529070646,
+            "bus": 0.18175392565983273,
+            "truck": 0.04033392910880974
+          }
+        },
+        "median_ms": 75.28700000000299,
+        "p95_ms": 92.4079100000256
+      }
+    },
+    "resolution-640-2026": {
+      "training": {
+        "architecture": "yolo11n.yaml",
+        "initialization": "local checkpoint",
+        "pretrained": true,
+        "initial_state_sha256": "a4ea354113ffb2298c33a73f4d95ba83ae1199a5a82c6819a39b23a8b8305f6a",
+        "inputs": {
+          "recipe_sha256": "586834b3b1de068cedb93317d9f44525e6a9c19a0b682bb212f252ca487cf1a7",
+          "lists_sha256": {
+            "train_small.txt": "51b91d61a310f3e7738a1b46bc3198475fe57e7fae7fbd518a0abf0dcd4b3bb6",
+            "dev.txt": "9e0842689204440fd2f3ac5457d28ee55d31c7b3363e093236bc1df0bd8b7318"
+          },
+          "ultralytics": "8.4.60",
+          "torch": "2.8.0+cu126",
+          "seed": 2026,
+          "batch": 16,
+          "images": 2400,
+          "target_updates": 4500,
+          "training_image_size": 640,
+          "initial_checkpoint_sha256": "86637e5e1e16ce22bb63db87b0e7cc724f679a03300bee6166193929b957a9d8",
+          "checkpoint_selection": "fixed final update"
+        },
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "actual_epochs": 30,
+        "optimizer_updates": 4500,
+        "loader_seed": null,
+        "selected_checkpoint_sha256": "114cae411f4b90e2a1edfbdc57bbdd8e6e914f744e382b8ef514cd5b935cbf72",
+        "onnx_sha256": "b45b8108bcbd01f199d89f765fa9990a1a49a20fe1f0e86df06ba3521eecebde",
+        "train_and_validation_seconds": 1299.0349999999999,
+        "peak_allocated_cuda_mib": 3909.2
+      },
+      "development": {
+        "metrics": {
+          "AP": 0.19377548284580814,
+          "AP50": 0.3428279616242099,
+          "AP75": 0.2004672184170493,
+          "AP_small": 0.07770519143530424,
+          "AP_medium": 0.20994940872235762,
+          "AP_large": 0.30707838734544673,
+          "AP_by_class": {
+            "person": 0.31251389060386087,
+            "bicycle": 0.06404046113840504,
+            "car": 0.20844858039196382,
+            "motorcycle": 0.15331019044980668,
+            "bus": 0.30279497969063945,
+            "truck": 0.12154479480017288
+          }
+        },
+        "median_ms": 78.31390000001193,
+        "p95_ms": 93.30907499985412
+      },
+      "evaluation": {
+        "metrics": {
+          "AP": 0.14768742856403347,
+          "AP50": 0.2610841525527233,
+          "AP75": 0.1443749062458219,
+          "AP_small": 0.07358959021644705,
+          "AP_medium": 0.1660124171614777,
+          "AP_large": 0.20796435811271322,
+          "AP_by_class": {
+            "person": 0.294775116788035,
+            "bicycle": 0.026979751642472332,
+            "car": 0.15406319030164242,
+            "motorcycle": 0.10534053260332871,
+            "bus": 0.24350032388311837,
+            "truck": 0.06146565616560397
+          }
+        },
+        "median_ms": 72.46824999992896,
+        "p95_ms": 88.93729000002395
+      }
+    },
+    "resolution-384-2027": {
+      "training": {
+        "architecture": "yolo11n.yaml",
+        "initialization": "local checkpoint",
+        "pretrained": true,
+        "initial_state_sha256": "a4ea354113ffb2298c33a73f4d95ba83ae1199a5a82c6819a39b23a8b8305f6a",
+        "inputs": {
+          "recipe_sha256": "586834b3b1de068cedb93317d9f44525e6a9c19a0b682bb212f252ca487cf1a7",
+          "lists_sha256": {
+            "train_small.txt": "51b91d61a310f3e7738a1b46bc3198475fe57e7fae7fbd518a0abf0dcd4b3bb6",
+            "dev.txt": "9e0842689204440fd2f3ac5457d28ee55d31c7b3363e093236bc1df0bd8b7318"
+          },
+          "ultralytics": "8.4.60",
+          "torch": "2.8.0+cu126",
+          "seed": 2027,
+          "batch": 16,
+          "images": 2400,
+          "target_updates": 4500,
+          "training_image_size": 384,
+          "initial_checkpoint_sha256": "86637e5e1e16ce22bb63db87b0e7cc724f679a03300bee6166193929b957a9d8",
+          "checkpoint_selection": "fixed final update",
+          "loader_seed_offset": 1
+        },
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "actual_epochs": 30,
+        "optimizer_updates": 4500,
+        "loader_seed": 6148914691236517205,
+        "selected_checkpoint_sha256": "9b10a16d832476c1321c42eed28638f61f5c6f5f90aab3e67d6790dd7452dc18",
+        "onnx_sha256": "cca254d3d94f2d6446bccae0675b113dbb04ee8b5888431a191f3e3e314ea2a8",
+        "train_and_validation_seconds": 888.409,
+        "peak_allocated_cuda_mib": 1510.1
+      },
+      "development": {
+        "metrics": {
+          "AP": 0.15741177757488964,
+          "AP50": 0.2979436743246064,
+          "AP75": 0.14259728087575843,
+          "AP_small": 0.07288917280707202,
+          "AP_medium": 0.17954325639329852,
+          "AP_large": 0.23185036507829196,
+          "AP_by_class": {
+            "person": 0.27909658837617385,
+            "bicycle": 0.04659560157806791,
+            "car": 0.18210349438453735,
+            "motorcycle": 0.1393537021983375,
+            "bus": 0.22928712233784027,
+            "truck": 0.06803415657438085
+          }
+        },
+        "median_ms": 79.90285000005315,
+        "p95_ms": 93.99642000005315
+      },
+      "evaluation": {
+        "metrics": {
+          "AP": 0.11185880540011198,
+          "AP50": 0.22049893694778805,
+          "AP75": 0.10194602426186904,
+          "AP_small": 0.0753465347097306,
+          "AP_medium": 0.14825153132236354,
+          "AP_large": 0.13309657546510376,
+          "AP_by_class": {
+            "person": 0.25508083443933965,
+            "bicycle": 0.010620326736972606,
+            "car": 0.13707903503396915,
+            "motorcycle": 0.04315988027691239,
+            "bus": 0.18742691531050953,
+            "truck": 0.037785840602968475
+          }
+        },
+        "median_ms": 81.08434999985548,
+        "p95_ms": 92.32515500020781
+      }
+    },
+    "resolution-640-2027": {
+      "training": {
+        "architecture": "yolo11n.yaml",
+        "initialization": "local checkpoint",
+        "pretrained": true,
+        "initial_state_sha256": "a4ea354113ffb2298c33a73f4d95ba83ae1199a5a82c6819a39b23a8b8305f6a",
+        "inputs": {
+          "recipe_sha256": "586834b3b1de068cedb93317d9f44525e6a9c19a0b682bb212f252ca487cf1a7",
+          "lists_sha256": {
+            "train_small.txt": "51b91d61a310f3e7738a1b46bc3198475fe57e7fae7fbd518a0abf0dcd4b3bb6",
+            "dev.txt": "9e0842689204440fd2f3ac5457d28ee55d31c7b3363e093236bc1df0bd8b7318"
+          },
+          "ultralytics": "8.4.60",
+          "torch": "2.8.0+cu126",
+          "seed": 2027,
+          "batch": 16,
+          "images": 2400,
+          "target_updates": 4500,
+          "training_image_size": 640,
+          "initial_checkpoint_sha256": "86637e5e1e16ce22bb63db87b0e7cc724f679a03300bee6166193929b957a9d8",
+          "checkpoint_selection": "fixed final update",
+          "loader_seed_offset": 1
+        },
+        "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "actual_epochs": 30,
+        "optimizer_updates": 4500,
+        "loader_seed": 6148914691236517205,
+        "selected_checkpoint_sha256": "26926d5335a19fccab1313bb80cec67100cec88eb6ee7054515289c50b88afb3",
+        "onnx_sha256": "40a1f6a622d500497b25ad590c423790e69881d98550aafcd6872dab69ff7288",
+        "train_and_validation_seconds": 1199.324,
+        "peak_allocated_cuda_mib": 3889.1
+      },
+      "development": {
+        "metrics": {
+          "AP": 0.1933685105012253,
+          "AP50": 0.3395115373791172,
+          "AP75": 0.19423296404044715,
+          "AP_small": 0.0763860350122503,
+          "AP_medium": 0.21421189065732604,
+          "AP_large": 0.3044993385251032,
+          "AP_by_class": {
+            "person": 0.31058085279714925,
+            "bicycle": 0.06270983108071188,
+            "car": 0.20967735451083874,
+            "motorcycle": 0.1576547080197112,
+            "bus": 0.293874791034022,
+            "truck": 0.12571352556491874
+          }
+        },
+        "median_ms": 58.34430000004431,
+        "p95_ms": 76.24801500023749
+      },
+      "evaluation": {
+        "metrics": {
+          "AP": 0.14736644386508926,
+          "AP50": 0.26043786924418755,
+          "AP75": 0.1407710800218491,
+          "AP_small": 0.07812535731742788,
+          "AP_medium": 0.16608863232488535,
+          "AP_large": 0.20856522415278236,
+          "AP_by_class": {
+            "person": 0.2958141193123744,
+            "bicycle": 0.02258950654495953,
+            "car": 0.15602134150345792,
+            "motorcycle": 0.10393023986381794,
+            "bus": 0.24356648096903988,
+            "truck": 0.06227697499688572
+          }
+        },
+        "median_ms": 58.87760000041453,
+        "p95_ms": 75.84682499996235
+      }
+    }
+  }
+}

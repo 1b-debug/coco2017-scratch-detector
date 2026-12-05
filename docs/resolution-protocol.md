@@ -2,7 +2,9 @@
 
 先用第二轮 2,400 张图模型的同一份 ONNX，在 500 张开发图上比较 384 与 640 推理。开发图只用于诊断，4,500 张固定验证图用于本轮训练对照的统一评估，且曾纳入更早的全量验证结果。图像 ID、类别和 COCOeval 评测设置沿用第二轮。 [上一轮固定清单](../results/scale/split_manifest.json)
 
-训练仍用相同的 2,400 张 `train2017` 子集。四次都从第二轮自训 checkpoint 载入相同参数并新建 AdamW 优化器。训练分辨率为 384 或 640，分别用 2026、2027 控制数据顺序和增强，每组 4,500 次优化更新，batch 16，关闭 Mosaic。按固定预算取最终权重。每 750 步记录当前训练尺寸下的开发 AP，随后把所有模型统一用 640 输入重新跑开发集和固定评估集。后者才是训练尺寸效果的同口径对照。 [固定配置和源 checkpoint 哈希](../experiments/resolution.json)
+训练仍用相同的 2,400 张 `train2017` 子集。四次都从第二轮自训 checkpoint 载入相同参数并新建 AdamW 优化器。训练分辨率为 384 或 640，每组 4,500 次优化更新，batch 16，关闭 Mosaic。按固定预算取最终权重。每 750 步记录当前训练尺寸下的开发 AP，随后把所有模型统一用 640 输入评估 500 张开发图和 4,500 张固定评估图。 [固定配置和源 checkpoint 哈希](../experiments/resolution.json)
+
+2026 使用 Ultralytics 8.4.60 的默认训练加载器。该版本独立于训练器种子初始化加载器，首次把训练器种子改为 2027 后，384 组的 30 轮损失和验证指标完全重复。正式 2027 复查同时将加载器种子加 1，并在首个训练批次前重新创建迭代器，使训练图像顺序和增强 worker 的随机流随之变化。两个尺寸使用同一加载器设置。实际种子记录在审计日志。
 
 ## 开发集诊断
 
@@ -17,14 +19,16 @@
 
 ## 受控训练和评估
 
-下面的 PowerShell 循环以仓库根目录为起点。训练被意外中断时，保持该组的参数不变并在训练命令末尾添加 `--resume`。日志里的 `pretrained` 表示是否加载初始权重文件，这里用的是第二轮自训权重。
+下面的 PowerShell 循环以仓库根目录为起点。训练被意外中断时，保持该组的参数并添加 `--resume` 恢复模型、优化器和更新计数。加载器会重新初始化随机流，因此续跑的样本顺序可能与一次跑完不同。日志里的 `pretrained` 表示加载了初始权重文件，这里用的是第二轮自训权重。
 
 ```powershell
 $source = 'runs/scale-small/weights/selected.pt'
 foreach ($seed in 2026,2027) {
+  $loader = @()
+  if ($seed -eq 2027) { $loader = @('--loader-seed-offset', '1') }
   foreach ($size in 384,640) {
     $name = "resolution-$size-$seed"
-    .\.venv-train\Scripts\python.exe train_scale.py small --config experiments/resolution.json --name $name --imgsz $size --seed $seed --initial-weights $source --select-final
+    .\.venv-train\Scripts\python.exe train_scale.py small --config experiments/resolution.json --name $name --imgsz $size --seed $seed --initial-weights $source --select-final @loader
     foreach ($split in 'development','evaluation') {
       .\.venv\Scripts\python.exe evaluate_resolution.py --weights "runs/$name/weights/selected.onnx" --split $split --sizes 640 --output "results/resolution/$name/$split"
     }

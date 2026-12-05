@@ -1,0 +1,44 @@
+{
+  "split": "development",
+  "images": 500,
+  "image_ids_sha256": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+  "weights_sha256": "40a1f6a622d500497b25ad590c423790e69881d98550aafcd6872dab69ff7288",
+  "annotations_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+  "category_ids": {
+    "person": 1,
+    "bicycle": 2,
+    "car": 3,
+    "motorcycle": 4,
+    "bus": 6,
+    "truck": 8
+  },
+  "provider": "CPUExecutionProvider",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "warmup_per_size": 12,
+  "timing_scope": "preprocess, ONNX forward, and decode/NMS; after image decoding; warmup excluded",
+  "confidence": 0.001,
+  "nms_iou": 0.7,
+  "model_max_detections": 300,
+  "sizes": {
+    "640": {
+      "metrics": {
+        "AP": 0.1933685105012253,
+        "AP50": 0.3395115373791172,
+        "AP75": 0.19423296404044715,
+        "AP_small": 0.0763860350122503,
+        "AP_medium": 0.21421189065732604,
+        "AP_large": 0.3044993385251032,
+        "AP_by_class": {
+          "person": 0.31058085279714925,
+          "bicycle": 0.06270983108071188,
+          "car": 0.20967735451083874,
+          "motorcycle": 0.1576547080197112,
+          "bus": 0.293874791034022,
+          "truck": 0.12571352556491874
+        }
+      },
+      "median_ms": 58.34430000004431,
+      "p95_ms": 76.24801500023749
+    }
+  }
+}
