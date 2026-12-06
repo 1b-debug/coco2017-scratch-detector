@@ -1,0 +1,392 @@
+{
+  "expected_minimum_small_instance_increase": 0.15,
+  "training_pool_sha256": "7f774316bc91d699dc33e19aebbcba6bcd3480c81efac67f1ad92178599c51fe",
+  "tested_candidate_exposures": [
+    {
+      "weight": 1.5,
+      "expected_small_instance_increase": 0.21212121212121193,
+      "expected_small_image_fraction": 0.5757575757575758
+    },
+    {
+      "weight": 2.0,
+      "expected_small_instance_increase": 0.35593220338983045,
+      "expected_small_image_fraction": 0.6440677966101694
+    },
+    {
+      "weight": 3.0,
+      "expected_small_instance_increase": 0.5384615384615383,
+      "expected_small_image_fraction": 0.7307692307692307
+    }
+  ],
+  "decision": "lowest weight meeting the predeclared small-exposure increase; both pilot development and restart paths validated",
+  "frozen_weight": 1.5,
+  "legacy_short": {
+    "audit": [
+      {
+        "event": "start",
+        "updates": 0,
+        "epoch": 0,
+        "optimizer_step": 0,
+        "loader_seed": 6148914691236517204
+      },
+      {
+        "event": "epoch",
+        "updates": 150,
+        "epoch": 1,
+        "dev_ap": 0.15788,
+        "selected_ap": 0.15788,
+        "elapsed_seconds": 45.592,
+        "learning_rate": 2.5e-05,
+        "peak_allocated_mib": 3849.5
+      },
+      {
+        "event": "complete",
+        "updates": 150,
+        "dev_ap": 0.15788,
+        "checkpoint_sha256": "fbb2ffaf54b3d8b10c3888667304ca778766c50b0758258b79a7268c8418d728",
+        "onnx_sha256": "86a3ec869a1aed7a3941ccea3ab937fed00e283557d8ae89eeb0cca080b2ddb8"
+      }
+    ],
+    "development_640": {
+      "metrics": {
+        "AP": 0.16167817401849308,
+        "AP50": 0.30831758836817125,
+        "AP75": 0.14713529607891404,
+        "AP_small": 0.07139007724568039,
+        "AP_medium": 0.17807163037933582,
+        "AP_large": 0.24429883962733878,
+        "AP_by_class": {
+          "person": 0.28235598495568615,
+          "bicycle": 0.04392261100030478,
+          "car": 0.1800794665387241,
+          "motorcycle": 0.13599020106175705,
+          "bus": 0.2414409194066941,
+          "truck": 0.08627986114779233
+        }
+      },
+      "median_ms": 83.49289999978282,
+      "p95_ms": 99.45842499980698
+    },
+    "export_seconds": 1.8
+  },
+  "pilots": {
+    "uniform": {
+      "development": {
+        "AP": 0.1654389896458541,
+        "AP50": 0.3094537583795052,
+        "AP75": 0.1516217191701033,
+        "AP_small": 0.07371392805437436,
+        "AP_medium": 0.18692873507873142,
+        "AP_large": 0.25007417583352326,
+        "AP_by_class": {
+          "person": 0.2829303585469031,
+          "bicycle": 0.039267273325324856,
+          "car": 0.18695145962575357,
+          "motorcycle": 0.13706051048210835,
+          "bus": 0.24747742370599113,
+          "truck": 0.09894691218904357
+        }
+      },
+      "exposure": {
+        "draws": 4800,
+        "draw_sequence_sha256": "6647c2e9966a4432b300971f477ee8e4aba87bbc4e416c4111513443d29d7142",
+        "small_image_draws": 2260,
+        "unique_images": 2066,
+        "coverage": 0.8608333333333333,
+        "repeat_fraction": 0.5695833333333333,
+        "instances_by_class_and_size": [
+          [
+            8339,
+            6034,
+            4029
+          ],
+          [
+            558,
+            471,
+            151
+          ],
+          [
+            2783,
+            1387,
+            367
+          ],
+          [
+            314,
+            482,
+            413
+          ],
+          [
+            127,
+            275,
+            561
+          ],
+          [
+            371,
+            600,
+            380
+          ]
+        ],
+        "class_cooccurrence": [
+          [
+            4191,
+            392,
+            940,
+            452,
+            477,
+            511
+          ],
+          [
+            392,
+            480,
+            190,
+            91,
+            106,
+            99
+          ],
+          [
+            940,
+            190,
+            1288,
+            220,
+            362,
+            506
+          ],
+          [
+            452,
+            91,
+            220,
+            549,
+            76,
+            120
+          ],
+          [
+            477,
+            106,
+            362,
+            76,
+            631,
+            194
+          ],
+          [
+            511,
+            99,
+            506,
+            120,
+            194,
+            744
+          ]
+        ]
+      },
+      "checkpoint_sha256": "2cdce34761bfd6e879dbe2538611fb9ff12d2b39591a677e10ab56710b7830d0",
+      "onnx_sha256": "545024567c8be4b10cd218cd5691e434efb61e3ecaff85efc4430a1ba8bff28c",
+      "initial_state_sha256": "a4ea354113ffb2298c33a73f4d95ba83ae1199a5a82c6819a39b23a8b8305f6a",
+      "audit": [
+        {
+          "event": "start",
+          "updates": 0,
+          "epoch": 0,
+          "optimizer_step": 0,
+          "loader_seed": 2026
+        },
+        {
+          "event": "epoch",
+          "updates": 150,
+          "epoch": 1,
+          "dev_ap": 0.15067,
+          "selected_ap": null,
+          "elapsed_seconds": 62.402,
+          "learning_rate": 0.00033589153616405006,
+          "peak_allocated_mib": 3817.2
+        },
+        {
+          "event": "planned_interruption",
+          "updates": 150,
+          "checkpoint_sha256": "d8cde7066c2e0caec9fe5701f6e69e0e0c4d251b82b9882cf636c32c2d33d55d"
+        },
+        {
+          "event": "resume",
+          "updates": 150,
+          "epoch": 1,
+          "optimizer_step": 150,
+          "loader_seed": 1002029
+        },
+        {
+          "event": "epoch",
+          "updates": 300,
+          "epoch": 2,
+          "dev_ap": 0.15967,
+          "selected_ap": 0.15967,
+          "elapsed_seconds": 61.517,
+          "learning_rate": 2.5e-05,
+          "peak_allocated_mib": 3848.9
+        },
+        {
+          "event": "complete",
+          "updates": 300,
+          "dev_ap": 0.15967,
+          "checkpoint_sha256": "2cdce34761bfd6e879dbe2538611fb9ff12d2b39591a677e10ab56710b7830d0",
+          "onnx_sha256": "545024567c8be4b10cd218cd5691e434efb61e3ecaff85efc4430a1ba8bff28c"
+        }
+      ]
+    },
+    "small": {
+      "development": {
+        "AP": 0.16676248915311231,
+        "AP50": 0.3128787127169172,
+        "AP75": 0.15433364597200935,
+        "AP_small": 0.07559103843328308,
+        "AP_medium": 0.1888124487093426,
+        "AP_large": 0.253391345787492,
+        "AP_by_class": {
+          "person": 0.2848816093165451,
+          "bicycle": 0.04522049117743904,
+          "car": 0.19093412777803245,
+          "motorcycle": 0.1350857076833233,
+          "bus": 0.24227957131668262,
+          "truck": 0.10217342764665131
+        }
+      },
+      "exposure": {
+        "draws": 4800,
+        "draw_sequence_sha256": "ea1db54e2be43dd68ac1329fd8fa57e93848b2cae7022d0ddb2e5ef509f429df",
+        "small_image_draws": 2741,
+        "unique_images": 2058,
+        "coverage": 0.8575,
+        "repeat_fraction": 0.57125,
+        "instances_by_class_and_size": [
+          [
+            10141,
+            6849,
+            3935
+          ],
+          [
+            636,
+            498,
+            147
+          ],
+          [
+            3474,
+            1741,
+            417
+          ],
+          [
+            343,
+            613,
+            427
+          ],
+          [
+            142,
+            282,
+            516
+          ],
+          [
+            380,
+            656,
+            396
+          ]
+        ],
+        "class_cooccurrence": [
+          [
+            4245,
+            429,
+            1123,
+            464,
+            512,
+            594
+          ],
+          [
+            429,
+            496,
+            242,
+            98,
+            128,
+            134
+          ],
+          [
+            1123,
+            242,
+            1464,
+            234,
+            409,
+            552
+          ],
+          [
+            464,
+            98,
+            234,
+            556,
+            72,
+            157
+          ],
+          [
+            512,
+            128,
+            409,
+            72,
+            637,
+            185
+          ],
+          [
+            594,
+            134,
+            552,
+            157,
+            185,
+            805
+          ]
+        ]
+      },
+      "checkpoint_sha256": "66cf1f145186d3cb05566ac0565c1e8641ef75bda6f4c10cdfbff9158e5515c8",
+      "onnx_sha256": "7d78dd8fe69ec9ca301458bb8231ee82de9abd4e6a0b165e6db647d5fc155a3b",
+      "initial_state_sha256": "a4ea354113ffb2298c33a73f4d95ba83ae1199a5a82c6819a39b23a8b8305f6a",
+      "audit": [
+        {
+          "event": "start",
+          "updates": 0,
+          "epoch": 0,
+          "optimizer_step": 0,
+          "loader_seed": 2026
+        },
+        {
+          "event": "epoch",
+          "updates": 150,
+          "epoch": 1,
+          "dev_ap": 0.14635,
+          "selected_ap": null,
+          "elapsed_seconds": 58.716,
+          "learning_rate": 0.00033589153616405006,
+          "peak_allocated_mib": 3800.7
+        },
+        {
+          "event": "planned_interruption",
+          "updates": 150,
+          "checkpoint_sha256": "d6c2ad839eacfa774014c5c82ffeae0d9e98e4abd6199b0b13a9adf93d23532d"
+        },
+        {
+          "event": "resume",
+          "updates": 150,
+          "epoch": 1,
+          "optimizer_step": 150,
+          "loader_seed": 1002029
+        },
+        {
+          "event": "epoch",
+          "updates": 300,
+          "epoch": 2,
+          "dev_ap": 0.16246,
+          "selected_ap": 0.16246,
+          "elapsed_seconds": 57.048,
+          "learning_rate": 2.5e-05,
+          "peak_allocated_mib": 3828.4
+        },
+        {
+          "event": "complete",
+          "updates": 300,
+          "dev_ap": 0.16246,
+          "checkpoint_sha256": "66cf1f145186d3cb05566ac0565c1e8641ef75bda6f4c10cdfbff9158e5515c8",
+          "onnx_sha256": "7d78dd8fe69ec9ca301458bb8231ee82de9abd4e6a0b165e6db647d5fc155a3b"
+        }
+      ]
+    }
+  }
+}

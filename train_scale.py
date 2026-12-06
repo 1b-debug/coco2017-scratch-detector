@@ -51,6 +51,8 @@ def main():
                         help='Offset the stock training loader seed for sample order and augmentation workers')
     parser.add_argument('--initial-weights', type=Path, help='Initialize a fresh optimizer from a local checkpoint')
     parser.add_argument('--select-final', action='store_true', help='Export the checkpoint at the fixed final step')
+    parser.add_argument('--sampling', choices=('uniform', 'small'), help='Draw with replacement from the fixed small split')
+    parser.add_argument('--sampling-pool', type=Path, default=ROOT / 'results/sampling/pool.json')
     args = parser.parse_args()
     recipe = json.loads(args.config.read_text(encoding='utf-8'))
     plan = recipe['optimization']
@@ -74,6 +76,10 @@ def main():
     close_mosaic_epochs = min(epochs - 1, close_mosaic_updates // batches)
     if args.interrupt_after_epoch is not None and not 0 < args.interrupt_after_epoch < epochs:
         parser.error('The interruption must be after a non-final epoch')
+    if args.sampling and (args.run != 'small' or args.loader_seed_offset or plan['mosaic'] or close_mosaic_epochs
+                          or not args.initial_weights or not args.select_final or args.workers < 1):
+        parser.error('Planned sampling requires the small split, local initial weights, fixed final selection, '
+                     'at least one dedicated worker, and Mosaic disabled')
 
     name = args.name or f'scale-{args.run}'
     if Path(name).name != name or name in ('.', '..'):
@@ -123,7 +129,25 @@ def main():
     if args.loader_seed_offset:
         inputs['loader_seed_offset'] = args.loader_seed_offset
 
+    steps_path = run / 'steps.jsonl'
     trainer_class = None
+    if args.sampling:
+        import numpy as np
+        from sampling import draw_plan, exposure, load_pool, read_ids, resume_steps
+        from sampling_loader import sampling_trainer
+
+        settings = recipe['sampling']
+        pool = load_pool(args.sampling_pool, data)
+        if len(pool['image_ids']) != run_spec['images'] or sha256(args.initial_weights) != recipe['source_checkpoint_sha256']:
+            raise ValueError('The sampling experiment requires the fixed pool and source checkpoint')
+        draws = draw_plan(pool, args.sampling, settings['small_image_weight'], settings['maximum_weight'],
+                          seed, epochs, batch * batches)
+        stats = exposure(pool, draws)
+        inputs['sampling'] = {
+            'strategy': args.sampling, 'pool_sha256': sha256(args.sampling_pool),
+            'workers': args.workers, 'numpy': np.__version__, 'draw_sequence_sha256': stats['draw_sequence_sha256'],
+            'code_sha256': {name: sha256(ROOT / name) for name in ('sampling.py', 'sampling_loader.py', 'train_scale.py')},
+        }
     if args.loader_seed_offset:
         from ultralytics.models.yolo.detect import DetectionTrainer
 
@@ -161,6 +185,15 @@ def main():
         completed_epochs = 0
 
     updates = completed_epochs * batches
+    if args.sampling:
+        if args.resume:
+            resume_steps(steps_path, updates)
+        else:
+            run.mkdir(parents=True, exist_ok=True)
+            np.save(run / 'draws.npy', np.asarray(pool['image_ids'], dtype='<i8')[draws], allow_pickle=False)
+            (run / 'exposure.json').write_text(json.dumps(stats, indent=2) + '\n', encoding='utf-8')
+        trainer_class = sampling_trainer(pool, draws, seed, completed_epochs, batch, run,
+                                         set(read_ids(data / 'dev.txt')))
     last_recorded = updates
     start_time = time.perf_counter()
     validate = False
@@ -211,6 +244,16 @@ def main():
         for group in trainer.optimizer.param_groups:
             group['lr'] = rate
 
+    def record_batch(trainer):
+        row = {'update': updates, 'epoch': trainer.epoch + 1, 'image_ids': trainer.batch_image_ids,
+               'lr': trainer.optimizer.param_groups[0]['lr'],
+               'loss_items': trainer.loss_items.detach().cpu().tolist()}
+        with steps_path.open('a', encoding='utf-8') as stream:
+            stream.write(json.dumps(row, separators=(',', ':'), allow_nan=False) + '\n')
+
+    def set_sampling_epoch(trainer):
+        trainer.train_loader.sampler.set_epoch(trainer.epoch)
+
     def set_validation(trainer):
         nonlocal validate
         validate = updates % cadence == 0
@@ -241,12 +284,16 @@ def main():
 
     model.add_callback('on_train_start', setup)
     model.add_callback('on_train_batch_start', set_batch_rate)
+    if args.sampling:
+        model.add_callback('on_train_epoch_start', set_sampling_epoch)
+        model.add_callback('on_train_batch_end', record_batch)
     model.add_callback('on_train_epoch_end', set_validation)
     model.add_callback('on_model_save', save)
     try:
         if args.resume:
             model.train(trainer=trainer_class, resume=True, device=args.device, workers=args.workers)
         else:
+            augmentation = dict(mixup=0.0, cutmix=0.0, copy_paste=0.0) if args.sampling else {}
             model.train(
                 trainer=trainer_class, data=str(data_yaml), project=str(run.parent), name=name, exist_ok=True,
                 pretrained=bool(args.initial_weights), seed=seed, deterministic=True, device=args.device, amp=False,
@@ -254,7 +301,7 @@ def main():
                 optimizer=plan['optimizer'], lr0=plan['learning_rate'], lrf=plan['final_lr_fraction'],
                 weight_decay=plan['weight_decay'], warmup_epochs=0, mosaic=plan['mosaic'],
                 close_mosaic=close_mosaic_epochs,
-                patience=0, plots=False, save=True, val=False,
+                patience=0, plots=False, save=True, val=False, **augmentation,
             )
     except PlannedInterruption:
         record('planned_interruption', checkpoint_sha256=sha256(resumable))
