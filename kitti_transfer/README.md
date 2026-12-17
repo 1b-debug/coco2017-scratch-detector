@@ -27,6 +27,12 @@ After freezing the study, replace pilot with evaluation and use a fresh destinat
 
 ## Development checks / 开发实测
 
+用同一批参考张量和导出文件复算，行人 AP50 为 8.587 点，汽车无有效真值。两种后端在两个阈值的计数和 AP 均一致。The following check replays both backends on 12 pilot frames with exact AP and count equality. Only four pedestrian instances qualify, so this tests implementation consistency.
+
+```sh
+python -m kitti_transfer.metric_parity ../../experiments/coco-v1/coco-v1-tiny-12000-s17/final.onnx ../../data/kitti/training ../../experiments/transfer-pilot/reference02
+```
+
 序列 0000 前 12 帧只有 4 个符合本协议的行人真值实例，没有合格汽车真值。汽车 AP 返回空值，三组仍列出误报。两次试跑及第二次的离线复算均保留这些计数。样本过少，不能据此排列模型优劣。开发运行的 12 帧累计推理耗时分别为 TinyDet 0.201 秒、自训 YOLO11n 0.344 秒、官方 YOLO11n 0.302 秒。未预热，排除文件读取，不能与正式 COCO 计时合并。
 
 The parity utility is tied to the exact audited local pilot checkpoint because it reads a full training checkpoint. Run the first command in the training environment with CPU PyTorch and the second in the CPU ONNX environment with SciPy. Only use the original audited checkpoint. The output folder stores private image tensors.
