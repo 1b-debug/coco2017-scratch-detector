@@ -136,7 +136,8 @@ def collect(args):
             predictions.append(path)
             labels[label] = run
             print('Verified', label, flush=True)
-        prefix = lambda run: [row['torch_seed'] for row in run['worker_seeds'] if row['start_epoch'] == 0]
+        def prefix(run):
+            return [row['torch_seed'] for row in run['worker_seeds'] if row['start_epoch'] == 0]
         a, b = entries['uniform'], entries['small']
         if prefix(a) != prefix(b) or a['exposure']['draws'] != b['exposure']['draws']:
             raise ValueError('The paired runs must use the same worker seed and sample budget')

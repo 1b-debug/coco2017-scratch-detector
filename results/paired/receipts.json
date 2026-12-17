@@ -1,0 +1,4781 @@
+{
+  "freeze": "5bbc821112aa5e327ee0ce70c7f0aaec641304f7",
+  "files": {
+    "train_paired.py": "12013b0578130bcf6de1b7894213e6313eb511e820c4858872194d49473467c5",
+    "training_pool.py": "ca0e2e464543abf5652f78a0aa71504ac5e813cf656dc311e9683c0325dc9037",
+    "train_scale.py": "2d2b7af120270bf03f2b35d3d3d2e7b712f194bb2f217bb7a79e408b976b4af0",
+    "boxes.py": "4a2d7071ef63900f236e62b12c1e31d2945a1e5e87e0880bbe988224ae02deba",
+    "loss.py": "360aadd1406e250482aff9f4c951a812dcd2065faadce06b5423e59dca1eca46",
+    "model.py": "880bb12c4fb857db1a00e968efc2c70b364d4f42035afae29ad584ef5aabda9a",
+    "__init__.py": "e963810c48397466416af52531e5379c404abd045eb23cead2e2771822ea5667"
+  },
+  "pool": "39d87e5332f2a27e965d2f2e60ccc71b129039dd84a6c73c03496e97ffc6744a",
+  "spec": {
+    "size": 384,
+    "steps": 3000,
+    "batch": 16,
+    "warmup": 150,
+    "lr": 0.001,
+    "final_fraction": 0.05,
+    "decay": 0.0005,
+    "save": 250,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "arms": [
+      [
+        "tiny",
+        2400
+      ],
+      [
+        "tiny",
+        12000
+      ],
+      [
+        "yolo",
+        12000
+      ],
+      [
+        "small",
+        12000
+      ],
+      [
+        "light",
+        12000
+      ],
+      [
+        "joint",
+        12000
+      ]
+    ]
+  },
+  "training": {
+    "tiny-2400-s17": {
+      "final": "8a6e3b8db2c579eccb5abb3c3a1e2be6d184f9ba4d0fcc26a722bb310a7afb63",
+      "onnx": "66fff7ff83fad637d5c22f8ebe8c6d208db8a2e22aed33b7ebce1884a57a73e5",
+      "steps": 3000,
+      "ended": "2026-12-17T00:52:46.323298+00:00",
+      "peak": 573145088,
+      "unique": 2400,
+      "draws": "7fb726e5c4e21cfa1b3123750f7540f4979b0ec7b157ddf50067ed04803f7d50",
+      "dirty": [],
+      "initial": "3b30b2527e5e6b80960c3e88d59839f1802fdf613fbcae9e09a5bfe0d22dd85b",
+      "params": 972369,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "a7e2197c0b12063d93dcbdd1a2193fba1f76a88d881b2d384aa0a5510b698e40",
+      "started": "2026-12-17T00:47:03.367207+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797468426542201100.jsonl": "846d189850154cad7bbde6f4d28579203d36ae4b63c686dafa854cd4411ad3d7"
+      },
+      "checkpoint": "7160f45edc29aeadfdec1957d003444650ede8ca6cf550cd2319e92e95c3e708",
+      "wall_s": 342.956091,
+      "batch_times_ms": [
+        104.91499999989173,
+        146.43577999995614
+      ],
+      "aug_hash": "3564681d3524a4c275107896572fcb7d88cf93223fec93565d34706595c3630a",
+      "batch_hash": "1bc197684f7b1564045d742ef7b1c0193cb43f9fbeb66c4ac4e5ed0bf59dd086",
+      "first_sample": 1263,
+      "first_aug": 874556554,
+      "first_batch": "8579512e9c1db4607c6d413a6cc872a6a975ac8f75c994bbdb63821c079161f8",
+      "loss_end": 3.292959213256836
+    },
+    "tiny-12000-s17": {
+      "final": "a19d69e88e044f58739ff30e28da444f2803f667796436157aca0aa3f3a74214",
+      "onnx": "078d1ce028ff06607a1c5e7c73cd0d41b873dbd34886a248e7fda078071ec295",
+      "steps": 3000,
+      "ended": "2026-12-17T00:58:20.198425+00:00",
+      "peak": 573128192,
+      "unique": 12000,
+      "draws": "ec143ce54773b1caf8d6cfe358c541f9b06e875905c2fa0bf622470b336be098",
+      "dirty": [],
+      "initial": "3b30b2527e5e6b80960c3e88d59839f1802fdf613fbcae9e09a5bfe0d22dd85b",
+      "params": 972369,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "5ea5d910cb9086694e1614a2911ec3eabf7f9f781ffdb82109fb1c5508b3df12",
+      "started": "2026-12-17T00:53:00.284829+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797468784420469800.jsonl": "76cae401fe4c9dce5736a398b110db6793f082666520fd27d7246598c7d09d64"
+      },
+      "checkpoint": "a757194f4b8d0462dc39ccfb02c8fdf6a3901136992c038d2e9f6cdc752bc66e",
+      "wall_s": 319.913596,
+      "batch_times_ms": [
+        94.43629999987024,
+        149.91157000008567
+      ],
+      "aug_hash": "3564681d3524a4c275107896572fcb7d88cf93223fec93565d34706595c3630a",
+      "batch_hash": "6f8c66958d8ff12a7bf2ae4ecaac8d119a8c926a24d8e5588aa904d67c7be9e8",
+      "first_sample": 9324,
+      "first_aug": 874556554,
+      "first_batch": "ba7708c8482ae4ac710e47413cc618248f6818ad820d3166efef777f8c7639d1",
+      "loss_end": 4.756118297576904
+    },
+    "yolo-12000-s17": {
+      "final": "cce1c0bafd04d3080665866f01d76197b9dc9a51ed38030e2351fd2cba73b238",
+      "onnx": "91d5373747a3b0e4615861d55218a3fc8dd050ca94e95d8ad0a0b0182dc25c4d",
+      "steps": 3000,
+      "ended": "2026-12-17T01:05:52.958320+00:00",
+      "peak": 1444258304,
+      "unique": 12000,
+      "draws": "ec143ce54773b1caf8d6cfe358c541f9b06e875905c2fa0bf622470b336be098",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "ec24e6077cc996348ebb9b46786ef99eb28a1a3f26f34c42671c8289b6657794",
+      "params": 2591010,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "7bafd0c9217341d8298eee0ca7c73a1fb5c846be10e1e19956fe25f045e40375",
+      "started": "2026-12-17T00:58:35.525548+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797469118884835700.jsonl": "0d608285323897ffc3cf3de95728433b19f04f2e88bd4383b61642c640334e9d"
+      },
+      "checkpoint": "093d781d7866f7e66cf1a4527eeb8408afd078f9a39f5d011170539987fbfc28",
+      "wall_s": 437.432772,
+      "batch_times_ms": [
+        133.5503500001778,
+        190.32467500010168
+      ],
+      "aug_hash": "3564681d3524a4c275107896572fcb7d88cf93223fec93565d34706595c3630a",
+      "batch_hash": "6f8c66958d8ff12a7bf2ae4ecaac8d119a8c926a24d8e5588aa904d67c7be9e8",
+      "first_sample": 9324,
+      "first_aug": 874556554,
+      "first_batch": "ba7708c8482ae4ac710e47413cc618248f6818ad820d3166efef777f8c7639d1",
+      "loss_end": 6.235225200653076
+    },
+    "small-12000-s17": {
+      "final": "5db57ed2ab31d6c063ea307a692e82595c31b48825a79011b86a6df964a56dd3",
+      "onnx": "187631db554c997ac2f26e8522d9669732e78345eebb1b30ec1278c5943957ef",
+      "steps": 3000,
+      "ended": "2026-12-17T01:12:36.380837+00:00",
+      "peak": 1043074560,
+      "unique": 12000,
+      "draws": "ec143ce54773b1caf8d6cfe358c541f9b06e875905c2fa0bf622470b336be098",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "e417a2f61bc65d25c9fba332e560b0f5606b90feb9c4ca33c88f974ff93a6212",
+      "params": 1086236,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "f0837e665beddd4e62521668bc799d73a7bfabdd8f56eb7e5f1535a329a8824f",
+      "started": "2026-12-17T01:06:06.954934+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797469569639938800.jsonl": "c27b4d30c52b02714fce6944c8eabe67f9f44ba6c27d58303c8e16de56b85f47"
+      },
+      "checkpoint": "68bac41a1fe8fd64a808378249ef979f5a34254963292fcb4735eabe50194370",
+      "wall_s": 389.425903,
+      "batch_times_ms": [
+        125.81409999984317,
+        139.54512499997236
+      ],
+      "aug_hash": "3564681d3524a4c275107896572fcb7d88cf93223fec93565d34706595c3630a",
+      "batch_hash": "6f8c66958d8ff12a7bf2ae4ecaac8d119a8c926a24d8e5588aa904d67c7be9e8",
+      "first_sample": 9324,
+      "first_aug": 874556554,
+      "first_batch": "ba7708c8482ae4ac710e47413cc618248f6818ad820d3166efef777f8c7639d1",
+      "loss_end": 4.764201641082764
+    },
+    "light-12000-s17": {
+      "final": "6ad9a966212bdd4f510581727ddf0241ebc85d6147d0c781e44343e9db75c885",
+      "onnx": "54738a2cda4489ccd78f534cd1fdd1408df46dff4dcc792df236f30f4ab5b4f5",
+      "steps": 3000,
+      "ended": "2026-12-17T01:17:40.751961+00:00",
+      "peak": 782866944,
+      "unique": 12000,
+      "draws": "ec143ce54773b1caf8d6cfe358c541f9b06e875905c2fa0bf622470b336be098",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "f0d3e66f15a9b9b4a89812ed5d756094c4386b0769e70af99bf57c9fc1117fbb",
+      "params": 172625,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "f4b25022b055dc5eb533d6d077d74d7dabbc9ca1fa08dc105507543e47a1c3f9",
+      "started": "2026-12-17T01:12:50.308630+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797469973219959000.jsonl": "ff80d4647c5cace7a39660ce071f2b0909657492e2c125e01b81d0c758efb949"
+      },
+      "checkpoint": "14a3caa9e64070e7c5090247a9d8231929598580ecbaf42042d41037dc67af30",
+      "wall_s": 290.443331,
+      "batch_times_ms": [
+        92.3381000000063,
+        107.31544000002486
+      ],
+      "aug_hash": "3564681d3524a4c275107896572fcb7d88cf93223fec93565d34706595c3630a",
+      "batch_hash": "6f8c66958d8ff12a7bf2ae4ecaac8d119a8c926a24d8e5588aa904d67c7be9e8",
+      "first_sample": 9324,
+      "first_aug": 874556554,
+      "first_batch": "ba7708c8482ae4ac710e47413cc618248f6818ad820d3166efef777f8c7639d1",
+      "loss_end": 5.7211833000183105
+    },
+    "joint-12000-s17": {
+      "final": "9ac1e982066a3163b90a4efeffdb8b5082f1d4fd6cdd8334e0dc7a33d1ec0808",
+      "onnx": "b61a38e98ec0a0626c8833d49ae25b22122e402a1182a771400153d2e606e566",
+      "steps": 3000,
+      "ended": "2026-12-17T01:24:23.096319+00:00",
+      "peak": 1591851520,
+      "unique": 12000,
+      "draws": "ec143ce54773b1caf8d6cfe358c541f9b06e875905c2fa0bf622470b336be098",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "bb99080068470169650c391a8c2114b0176e0f8a7e0be07d44a4bdb3796b8af9",
+      "params": 190300,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "f469ee1509c9b14b462e8f92830afcd85c79c5d590fe570c547c7e487565cfc5",
+      "started": "2026-12-17T01:17:54.054055+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797470276560497700.jsonl": "3d01c8481ab8cbcb93f6ca77478204243a8ebcdf43e3e15cf6ef3123cd7de6f3"
+      },
+      "checkpoint": "d3a99a1ffd46dbf31545a7fb9915d33df399ca9af4730c063d5191abc410878a",
+      "wall_s": 389.042264,
+      "batch_times_ms": [
+        124.77374999980384,
+        142.66503999992892
+      ],
+      "aug_hash": "3564681d3524a4c275107896572fcb7d88cf93223fec93565d34706595c3630a",
+      "batch_hash": "6f8c66958d8ff12a7bf2ae4ecaac8d119a8c926a24d8e5588aa904d67c7be9e8",
+      "first_sample": 9324,
+      "first_aug": 874556554,
+      "first_batch": "ba7708c8482ae4ac710e47413cc618248f6818ad820d3166efef777f8c7639d1",
+      "loss_end": 5.54131555557251
+    },
+    "tiny-2400-s29": {
+      "final": "282b2dd23282497f582bd49544815e15249d2c4d9482f3bdce7c3cbb546dc30f",
+      "onnx": "ba6d416be9308f34c656ef571fdcb18ec3eb272975b13d9e14fa7551ee552ccf",
+      "steps": 3000,
+      "ended": "2026-12-17T01:29:09.949659+00:00",
+      "peak": 573144064,
+      "unique": 2400,
+      "draws": "eb6e03ac98161841c0b2597581f7a2f6f9f00a3296c40b199e5a096f6b57e539",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "28f3720bb2628ef3077191110bbd733342dc4e9506ec70a6e55e51ac9b3edff6",
+      "params": 972369,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "09fc5a7dc976a9d1ad120fb3a087ba8f298ffedee53f7604d81f22c21395c8c4",
+      "started": "2026-12-17T01:24:36.681121+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797470679416195000.jsonl": "da7e25e5d52191c2d44c76d5dd1768bddfeba8688f8a3287880fe843f3cbf34e"
+      },
+      "checkpoint": "252dc5e042da9673734bb0dea9f67e1bfe1b47fb32ed2e3e67383d13920742b7",
+      "wall_s": 273.268538,
+      "batch_times_ms": [
+        86.696800000027,
+        102.33570499958658
+      ],
+      "aug_hash": "08722c930c91f3df7590ee3e5990cc1a1b6ecf71958ed02607866324fb19de17",
+      "batch_hash": "c11adc2d71335618608f1d34e40eb129737ecbb95b3a3cc07fa6a3abc1b7a06e",
+      "first_sample": 920,
+      "first_aug": 4091991421,
+      "first_batch": "5fe03691e98e773cc96c102126da37e78384268fd2f2c4393da7b824c05734c9",
+      "loss_end": 3.492408275604248
+    },
+    "tiny-12000-s29": {
+      "final": "52c8d3233b135a0db5bfd60a82ddf518207063c2d9efd753fd66c48bf6f4c7a5",
+      "onnx": "c7fd083ce39cf0cdee5e5f396a15c2a0ae8934fe0843f0ed78395b0105f4699d",
+      "steps": 3000,
+      "ended": "2026-12-17T01:34:42.080193+00:00",
+      "peak": 573141504,
+      "unique": 12000,
+      "draws": "9f85b2d915c3461abba1b871aa0cea6a10da36d310fb2e6ba32e305bdf20f953",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "28f3720bb2628ef3077191110bbd733342dc4e9506ec70a6e55e51ac9b3edff6",
+      "params": 972369,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "3440a951971322b18294d30865560c866f45fca5cfd099631333796c4cc2f202",
+      "started": "2026-12-17T01:29:22.144802+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797470964674442500.jsonl": "cbe75fd75752567996951d1704613f1de1b0c9884a313b4b910665d81e9ae42f"
+      },
+      "checkpoint": "409c69d676d63184e50af5ed2f7ff3bd5c7c39a62115857325e33c3d5df2cf8e",
+      "wall_s": 319.935391,
+      "batch_times_ms": [
+        100.73765000015555,
+        140.16033500056434
+      ],
+      "aug_hash": "08722c930c91f3df7590ee3e5990cc1a1b6ecf71958ed02607866324fb19de17",
+      "batch_hash": "42e593dd51015c3433b6cfcd5942ff4b4bf7735b0693da4118a78cdc02bf6e95",
+      "first_sample": 11066,
+      "first_aug": 4091991421,
+      "first_batch": "eea60306cf6c8f8dfa815565c2435cb6e67c8fd9d0193d1ed2865b10e2439eb0",
+      "loss_end": 3.8163838386535645
+    },
+    "yolo-12000-s29": {
+      "final": "a992687830fa08ce022bbdfaae63be187d32fb27f82785c2db1be2035abd3d01",
+      "onnx": "443344065d3f761bab6768c6275c247c6585735f9f876b588985c9ce3a910752",
+      "steps": 3000,
+      "ended": "2026-12-17T01:40:54.837667+00:00",
+      "peak": 1444258816,
+      "unique": 12000,
+      "draws": "9f85b2d915c3461abba1b871aa0cea6a10da36d310fb2e6ba32e305bdf20f953",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "bdadff22b521d7c5c71c98580dcec10bb6755d79a92e02f9ce11ba7dc299ba29",
+      "params": 2591010,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "70ba079f08acdfe8a48f01781c11549e244bd701aeecebb293af75c135799ea0",
+      "started": "2026-12-17T01:34:55.983840+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797471298908879000.jsonl": "d63468cbc719b13d016e8029243f8d2d9539c423e66db937c76a83e911f54390"
+      },
+      "checkpoint": "e13659b505ecb47f8fe217c89438cae5ac9ea4070da29ea35586a1dc05763973",
+      "wall_s": 358.853827,
+      "batch_times_ms": [
+        113.36684999969293,
+        135.3180400003566
+      ],
+      "aug_hash": "08722c930c91f3df7590ee3e5990cc1a1b6ecf71958ed02607866324fb19de17",
+      "batch_hash": "42e593dd51015c3433b6cfcd5942ff4b4bf7735b0693da4118a78cdc02bf6e95",
+      "first_sample": 11066,
+      "first_aug": 4091991421,
+      "first_batch": "eea60306cf6c8f8dfa815565c2435cb6e67c8fd9d0193d1ed2865b10e2439eb0",
+      "loss_end": 5.835279941558838
+    },
+    "small-12000-s29": {
+      "final": "f5a1e0b6c35769888c80e5b818c5798152c7a1c1e19542ae1c9566544be47856",
+      "onnx": "2305268b53ce0dc5c2f99a6334e3cef4d4470953ae85e21774a57783dc1e91ba",
+      "steps": 3000,
+      "ended": "2026-12-17T01:47:34.943504+00:00",
+      "peak": 1043075072,
+      "unique": 12000,
+      "draws": "9f85b2d915c3461abba1b871aa0cea6a10da36d310fb2e6ba32e305bdf20f953",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "db1e918be89a7c1cdd7f57cbecacf7cf06246e24c1a76cc942fb52b683f8deb8",
+      "params": 1086236,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "af12925dc546b479f40013f038dd90c79a40461a817f66db45b6c7074e685b18",
+      "started": "2026-12-17T01:41:08.021122+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797471670850566300.jsonl": "9cf1be96a2e68fe2e3f73eca2bb6d3cd6fd063d09df3924043e97cced8bfd2a4"
+      },
+      "checkpoint": "f707c6e4431914320e7070be1eb35cef38c0a8add7cb469ed22a1b95ea26d183",
+      "wall_s": 386.922382,
+      "batch_times_ms": [
+        121.88664999985122,
+        149.16982000013377
+      ],
+      "aug_hash": "08722c930c91f3df7590ee3e5990cc1a1b6ecf71958ed02607866324fb19de17",
+      "batch_hash": "42e593dd51015c3433b6cfcd5942ff4b4bf7735b0693da4118a78cdc02bf6e95",
+      "first_sample": 11066,
+      "first_aug": 4091991421,
+      "first_batch": "eea60306cf6c8f8dfa815565c2435cb6e67c8fd9d0193d1ed2865b10e2439eb0",
+      "loss_end": 3.847127914428711
+    },
+    "light-12000-s29": {
+      "final": "cd0fa7d75b389920827c7af9ef170ebfa47a0309eb6459f3a285084cae283520",
+      "onnx": "6dc1eebc56ead0afe6f6736e9ea42a03383a199e3212a304a2b02594a5c72b9f",
+      "steps": 3000,
+      "ended": "2026-12-17T01:54:13.988725+00:00",
+      "peak": 782880256,
+      "unique": 12000,
+      "draws": "9f85b2d915c3461abba1b871aa0cea6a10da36d310fb2e6ba32e305bdf20f953",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "60d6430b14ad4d47f9b6bbeebbf62a2639c0a17ab625fbb5d0ae48edecdc5478",
+      "params": 172625,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "0c04a52e23b7ab46f92ea4ee1cc0f38bbee29328bb7b6a6dc7ed091ac0fda6a4",
+      "started": "2026-12-17T01:47:47.831472+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797472070152037700.jsonl": "af133717e2185928da688047441aad826aea4769587bc7e6698aa4c3dd9406a9"
+      },
+      "checkpoint": "30066483b8cc403dc56f45278298a5d97d6ae7f02a2796ecf62d64284f532b9d",
+      "wall_s": 386.157253,
+      "batch_times_ms": [
+        90.16230000042924,
+        111.9211249998443
+      ],
+      "aug_hash": "08722c930c91f3df7590ee3e5990cc1a1b6ecf71958ed02607866324fb19de17",
+      "batch_hash": "42e593dd51015c3433b6cfcd5942ff4b4bf7735b0693da4118a78cdc02bf6e95",
+      "first_sample": 11066,
+      "first_aug": 4091991421,
+      "first_batch": "eea60306cf6c8f8dfa815565c2435cb6e67c8fd9d0193d1ed2865b10e2439eb0",
+      "loss_end": 4.583526134490967
+    },
+    "joint-12000-s29": {
+      "final": "0726df871ecc6f0dffc625df860fd716c83742b8a536edbb5a1f15d1f67ea87c",
+      "onnx": "edb3b3a1a484f98b4fed261ed5111190dc3aca03bee3e1bb92b28b431358fbbb",
+      "steps": 3000,
+      "ended": "2026-12-17T02:04:43.407255+00:00",
+      "peak": 1591855616,
+      "unique": 12000,
+      "draws": "9f85b2d915c3461abba1b871aa0cea6a10da36d310fb2e6ba32e305bdf20f953",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "2a336e29e21dc3942606109b188c513dda37910609c9284bae0c9738495e72be",
+      "params": 190300,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "300524b0a927530a231fb6d46307de3ee4a5cd95178bc3187f5b87bcf993fba9",
+      "started": "2026-12-17T01:54:27.189045+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797472469498283800.jsonl": "6428804a6ced27a2d1cf1ed5f8c8282b6a452f63e5df39bd5264c9c2fd8b22a0"
+      },
+      "checkpoint": "7f84dc2d7fe5fbd5da3aa9639c8a526c7d3653e40a108cf1dbc5b78e0a10cd4d",
+      "wall_s": 616.21821,
+      "batch_times_ms": [
+        119.93265000046449,
+        149.60110999995774
+      ],
+      "aug_hash": "08722c930c91f3df7590ee3e5990cc1a1b6ecf71958ed02607866324fb19de17",
+      "batch_hash": "42e593dd51015c3433b6cfcd5942ff4b4bf7735b0693da4118a78cdc02bf6e95",
+      "first_sample": 11066,
+      "first_aug": 4091991421,
+      "first_batch": "eea60306cf6c8f8dfa815565c2435cb6e67c8fd9d0193d1ed2865b10e2439eb0",
+      "loss_end": 4.721877574920654
+    },
+    "tiny-2400-s43": {
+      "final": "5cb4172c61e3a389423036d4e049d978b16913c799c9c7be7c707447b192d855",
+      "onnx": "8ad20bff769428100fdc0038adfaab626c6d056cf1a2e26337f045b7d13d97ba",
+      "steps": 3000,
+      "ended": "2026-12-17T02:09:52.672933+00:00",
+      "peak": 573141504,
+      "unique": 2400,
+      "draws": "95e86b423507cb4b976672f1da674f924f76be53ff1e399a3a11431efcaae3e4",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "825a7e62da5171a6ad550a9fdf12cca35b91ba9f95b823e20d5965478a844bf7",
+      "params": 972369,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "e92bb105f86f79629233554755fa2766ea9843417c08aab90de628a5bf4ca02d",
+      "started": "2026-12-17T02:04:56.279874+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797473098605376500.jsonl": "d4c529828201cbc71377ae02d3ec822d6263b2e44fb0881692e80e36f37b942d"
+      },
+      "checkpoint": "82a4dd16f7603fa0fea2803c949dad880a59262fbaa3152671ecad01d7a28659",
+      "wall_s": 296.393059,
+      "batch_times_ms": [
+        84.53454999971655,
+        104.68651500032136
+      ],
+      "aug_hash": "e32fceae1199a867d3d674ca365e41a081f630c91dce092e42ba049992acba5e",
+      "batch_hash": "62793055a76949437e603f669660d3ab7d92650f829fd6bf417c550de8d8b39c",
+      "first_sample": 479,
+      "first_aug": 1663587602,
+      "first_batch": "b72c11bb9f60c716f378b646fa788bd3d780c49e032694583e433f4ff1d9f201",
+      "loss_end": 2.949120283126831
+    },
+    "tiny-12000-s43": {
+      "final": "a3fa35f09e96dc75909092cad2b23677b0a3730c1ece058fa11aab7ed4a86fdd",
+      "onnx": "c387c680f7a9e15fa8b0735f3e916b667637b898a32364b17fd5a6479d75664e",
+      "steps": 3000,
+      "ended": "2026-12-17T02:14:40.663417+00:00",
+      "peak": 573121024,
+      "unique": 12000,
+      "draws": "814865f62f71d11b026177c830b896416391d8ea05aebb7834d5dca525db9a4e",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "825a7e62da5171a6ad550a9fdf12cca35b91ba9f95b823e20d5965478a844bf7",
+      "params": 972369,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "2bb5aacc18a248f43f1e7e946b3f927c386c9a1a952d4378cc16902129c44710",
+      "started": "2026-12-17T02:10:04.565086+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797473406888860100.jsonl": "91512b5cd957253911b5ec1e060c1bd707de1d883f363ea33a6a6e43e7c9c01d"
+      },
+      "checkpoint": "0f3d3448112ff74e2f87369990ca6562d724817bd74c98e330f621c26a58f8b4",
+      "wall_s": 276.098331,
+      "batch_times_ms": [
+        86.99484999988272,
+        100.28278500071791
+      ],
+      "aug_hash": "e32fceae1199a867d3d674ca365e41a081f630c91dce092e42ba049992acba5e",
+      "batch_hash": "26cdbbbbfae682393d6c7e77da799c6638e331aa9ba256828a5dd78ee71d9eee",
+      "first_sample": 3868,
+      "first_aug": 1663587602,
+      "first_batch": "4684f9d6344f162f068af882a0d7f252f38e4ef0d98c42843ecd3a45470f2482",
+      "loss_end": 3.355057716369629
+    },
+    "yolo-12000-s43": {
+      "final": "a976b1c47b242f7680c24712dabe96cfc655c0a07d9341ebd9dce2a39209b748",
+      "onnx": "bd307a7a8ca976e11341c852a050978076fc38ac3b3519244ac28deed3dc84e5",
+      "steps": 3000,
+      "ended": "2026-12-17T02:22:03.526225+00:00",
+      "peak": 1444256768,
+      "unique": 12000,
+      "draws": "814865f62f71d11b026177c830b896416391d8ea05aebb7834d5dca525db9a4e",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "39f87c77683216277057c5fcf25d1001e33e5202b88f496b8bedb55fb7ac41a6",
+      "params": 2591010,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "85a11683569c029d0dfff813987a74f80457ae46eeaffb4f5658025355e48bbc",
+      "started": "2026-12-17T02:14:54.652334+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797473697326106800.jsonl": "3c4d10491793c7a31507ec69377ad9585cbb2b9db9845a10856933d1cde3faf0"
+      },
+      "checkpoint": "d117c967ea0b32fe3540ab66c695dbfc2fdc05bec157eb4c67e3cdd2eaa23982",
+      "wall_s": 428.873891,
+      "batch_times_ms": [
+        129.9402999998165,
+        188.30291000049323
+      ],
+      "aug_hash": "e32fceae1199a867d3d674ca365e41a081f630c91dce092e42ba049992acba5e",
+      "batch_hash": "26cdbbbbfae682393d6c7e77da799c6638e331aa9ba256828a5dd78ee71d9eee",
+      "first_sample": 3868,
+      "first_aug": 1663587602,
+      "first_batch": "4684f9d6344f162f068af882a0d7f252f38e4ef0d98c42843ecd3a45470f2482",
+      "loss_end": 4.86967658996582
+    },
+    "small-12000-s43": {
+      "final": "e268f42a93824b84498ff74548d70911c0ce77958397e6035913a7bd94420bfc",
+      "onnx": "d0593351f6b057c5aaae2db0bd02c8ba9ac59f8c1b14977f7446bfc2e4efe218",
+      "steps": 3000,
+      "ended": "2026-12-17T02:29:43.973234+00:00",
+      "peak": 1043084800,
+      "unique": 12000,
+      "draws": "814865f62f71d11b026177c830b896416391d8ea05aebb7834d5dca525db9a4e",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "eaccda354a9fdbebd86e80df26db280ef8178101ddd8873a75528d181626e7fd",
+      "params": 1086236,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "944a67a87a6ed48b96fff32b90c940a2ea607274e33ee4b2e83b74249ea25125",
+      "started": "2026-12-17T02:22:17.868080+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797474140706119500.jsonl": "e017a98c6627ff9174dc6b1b3a25803b5f059b43d53eb77c5f58ef2415461bf3"
+      },
+      "checkpoint": "c868bc05861a69f55f97b58f7b1b9350a19dd5cf22f105107ea362ff4fd470d7",
+      "wall_s": 446.105154,
+      "batch_times_ms": [
+        140.0955500002965,
+        183.82951000003231
+      ],
+      "aug_hash": "e32fceae1199a867d3d674ca365e41a081f630c91dce092e42ba049992acba5e",
+      "batch_hash": "26cdbbbbfae682393d6c7e77da799c6638e331aa9ba256828a5dd78ee71d9eee",
+      "first_sample": 3868,
+      "first_aug": 1663587602,
+      "first_batch": "4684f9d6344f162f068af882a0d7f252f38e4ef0d98c42843ecd3a45470f2482",
+      "loss_end": 3.2443764209747314
+    },
+    "light-12000-s43": {
+      "final": "26e517afa130e48b66242dd5e47b1a784bcd7dde332df8aa702a86881fabbae4",
+      "onnx": "ac9eacd087d82e4b25fb7ba0c577d3574088b3a381319dde7d72139311f20f63",
+      "steps": 3000,
+      "ended": "2026-12-17T02:35:19.308326+00:00",
+      "peak": 782859776,
+      "unique": 12000,
+      "draws": "814865f62f71d11b026177c830b896416391d8ea05aebb7834d5dca525db9a4e",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "2efc71455be1ed80a4faefa048c7fb6f1232805307bff97b9db5c49b56aad33c",
+      "params": 172625,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "94ee27ed1eb0f4bc3dfb3028e99342a8fc0fa5c0f874c419d29a6136d7f224d4",
+      "started": "2026-12-17T02:29:58.400827+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797474601540081800.jsonl": "48b5875b20cb29e60d6727194940847adaca59403aa18409e6e1d94808670e9b"
+      },
+      "checkpoint": "4d7b038fcf368edc8ae191f27cb2ece70740e88bd1c1c2a9195b90acebb2e955",
+      "wall_s": 320.907499,
+      "batch_times_ms": [
+        98.21849999980259,
+        144.62658499960526
+      ],
+      "aug_hash": "e32fceae1199a867d3d674ca365e41a081f630c91dce092e42ba049992acba5e",
+      "batch_hash": "26cdbbbbfae682393d6c7e77da799c6638e331aa9ba256828a5dd78ee71d9eee",
+      "first_sample": 3868,
+      "first_aug": 1663587602,
+      "first_batch": "4684f9d6344f162f068af882a0d7f252f38e4ef0d98c42843ecd3a45470f2482",
+      "loss_end": 4.0261149406433105
+    },
+    "joint-12000-s43": {
+      "final": "2abfb5850165a2dfb79a20b4972e075a96641340beefe7c3cc506f85db81c3ae",
+      "onnx": "564fc511302dd1d7eb11547f2e1ff404d58ea99c4f0fb969b10abe2a96b23676",
+      "steps": 3000,
+      "ended": "2026-12-17T02:44:02.445161+00:00",
+      "peak": 1591853056,
+      "unique": 12000,
+      "draws": "814865f62f71d11b026177c830b896416391d8ea05aebb7834d5dca525db9a4e",
+      "dirty": [
+        "?? Ultralytics/"
+      ],
+      "initial": "55ac6c564189171e912d354618faf315e4f0d77e318d9f2056b82979a32c95e5",
+      "params": 190300,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "key": "3d133b79bda62bc0dcf6482a6124b6553626fd2083bd907ec37531b06dcd6acb",
+      "started": "2026-12-17T02:35:34.057698+00:00",
+      "python": "3.11.7",
+      "pytorch": "2.8.0+cu126",
+      "exposures": 48000,
+      "attempts": {
+        "attempt-1797474936956981400.jsonl": "5671f27335363424636dbcd8dbcb4a179f37fbc1b11469af80ea9df9704287cb"
+      },
+      "checkpoint": "98bb9ebe559a550631e3a9f1e14c382e99f71c681a9835fdd038d47d9271215d",
+      "wall_s": 508.387463,
+      "batch_times_ms": [
+        162.1855499997764,
+        215.53132499975607
+      ],
+      "aug_hash": "e32fceae1199a867d3d674ca365e41a081f630c91dce092e42ba049992acba5e",
+      "batch_hash": "26cdbbbbfae682393d6c7e77da799c6638e331aa9ba256828a5dd78ee71d9eee",
+      "first_sample": 3868,
+      "first_aug": 1663587602,
+      "first_batch": "4684f9d6344f162f068af882a0d7f252f38e4ef0d98c42843ecd3a45470f2482",
+      "loss_end": 3.9409940242767334
+    }
+  },
+  "missing": [],
+  "cases": {
+    "17": {
+      "recovered": {
+        "count": 233,
+        "first": {
+          "prediction": {
+            "score": 0.25091230869293213
+          },
+          "iou": 0.5404110836027988,
+          "truth": {
+            "id": 488352,
+            "image_id": 3255
+          }
+        }
+      },
+      "lost": {
+        "count": 55,
+        "first": {
+          "prediction": {
+            "score": 0.17103862762451172
+          },
+          "iou": 0.5014077275899753,
+          "truth": {
+            "id": 244760,
+            "image_id": 17627
+          }
+        }
+      }
+    },
+    "29": {
+      "recovered": {
+        "count": 237,
+        "first": {
+          "prediction": {
+            "score": 0.3656963109970093
+          },
+          "iou": 0.5900185903976436,
+          "truth": {
+            "id": 504151,
+            "image_id": 3255
+          }
+        }
+      },
+      "lost": {
+        "count": 61,
+        "first": {
+          "prediction": {
+            "score": 0.12244611978530884
+          },
+          "iou": 0.5496210013018904,
+          "truth": {
+            "id": 1712869,
+            "image_id": 9769
+          }
+        }
+      }
+    },
+    "43": {
+      "recovered": {
+        "count": 250,
+        "first": {
+          "prediction": {
+            "score": 0.22513706982135773
+          },
+          "iou": 0.5046323898346157,
+          "truth": {
+            "id": 488352,
+            "image_id": 3255
+          }
+        }
+      },
+      "lost": {
+        "count": 65,
+        "first": {
+          "prediction": {
+            "score": 0.15020163357257843
+          },
+          "iou": 0.5110253475730326,
+          "truth": {
+            "id": 2028889,
+            "image_id": 15335
+          }
+        }
+      }
+    }
+  },
+  "development": {
+    "receipts": {
+      "official": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "f02c60f72684d992f82cec62ce394ffb237dd7590f781b4736a7f0e9715cf23e",
+        "official": true,
+        "size": 384,
+        "decoder": "official",
+        "predictions": "aedde9bdaca394647d61594007bdd6b9a35abee0f07e5bf7fb28ed7db3fb8091",
+        "boxes": 32215,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.24765320000005886,
+        "fps": 41.02016359268246,
+        "latency_ms": [
+          23.912850000044727,
+          28.46269000003189
+        ],
+        "io_ms": [
+          5.344200000024557,
+          7.360020000101029
+        ],
+        "bytes": 10559390,
+        "created": "2026-12-17T08:07:59.043298+00:00",
+        "scores": {
+          "AP": 0.35120400500630466,
+          "AP50": 0.5217551089509993,
+          "AP75": 0.3683298628441805,
+          "AP_small": 0.08827170628001882,
+          "AP_medium": 0.3556782110351441,
+          "AP_large": 0.6924006742996359,
+          "AP_by_class": {
+            "person": 0.41217315775324037,
+            "bicycle": 0.20913755263183245,
+            "car": 0.3047833713548202,
+            "motorcycle": 0.3801597348533368,
+            "bus": 0.5433748115567053,
+            "truck": 0.2575954018878925
+          }
+        },
+        "receipt": "9a2410b59606d8449a48448c77878a818d47773f4d1654a9f74a4a2db7b2e6d8",
+        "timing": "3d807971faaa5f65501db61b1833f1cbe0dc2cc1a880354fa4d7398e8c195a44"
+      },
+      "tiny-2400-s17": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "66fff7ff83fad637d5c22f8ebe8c6d208db8a2e22aed33b7ebce1884a57a73e5",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "9351f349e7dbe3a81e9bd344835d7423ad5df113cedcc5fe649d4d03f74aa9c8",
+        "boxes": 149749,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.1379569000000629,
+        "fps": 56.78990044775439,
+        "latency_ms": [
+          16.59999999998263,
+          22.35276500000509
+        ],
+        "io_ms": [
+          4.220850000024257,
+          6.119614999960276
+        ],
+        "bytes": 3902586,
+        "created": "2026-12-17T08:11:07.099305+00:00",
+        "scores": {
+          "AP": 0.023182758589047447,
+          "AP50": 0.0692486234619513,
+          "AP75": 0.009525279834376794,
+          "AP_small": 0.003992309545589803,
+          "AP_medium": 0.018677252899298516,
+          "AP_large": 0.055595829778232346,
+          "AP_by_class": {
+            "person": 0.04947047051048769,
+            "bicycle": 0.0047297037689066285,
+            "car": 0.008816416431261472,
+            "motorcycle": 0.0356485668763482,
+            "bus": 0.0344064880132789,
+            "truck": 0.006024905934001802
+          }
+        },
+        "receipt": "5c6eea6a187d28911f6bf1806967d4a9a86dbe5c4f8e1e75992d2f6d7bd85d9c",
+        "timing": "3c16b1aae89e1d61d38d94397fe3b2f27f2a76c9a7ed0e792eaa3383c7dfe76c"
+      },
+      "tiny-12000-s17": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "078d1ce028ff06607a1c5e7c73cd0d41b873dbd34886a248e7fda078071ec295",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "135c1a65feaa90aa1a46efe735fadbe50a7a951bbbaba3931d18bc6df158c734",
+        "boxes": 149999,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.15828559999999925,
+        "fps": 59.380974950814924,
+        "latency_ms": [
+          16.206500000066626,
+          19.101344999978664
+        ],
+        "io_ms": [
+          4.038899999954992,
+          5.900420000079975
+        ],
+        "bytes": 3902586,
+        "created": "2026-12-17T08:14:07.582831+00:00",
+        "scores": {
+          "AP": 0.03731853445578199,
+          "AP50": 0.09961362097636775,
+          "AP75": 0.019366660765833182,
+          "AP_small": 0.008588207874583193,
+          "AP_medium": 0.03847378546253244,
+          "AP_large": 0.07451906431212076,
+          "AP_by_class": {
+            "person": 0.09721296655577012,
+            "bicycle": 0.012642749090226413,
+            "car": 0.01971368190422216,
+            "motorcycle": 0.03866692145453844,
+            "bus": 0.048848654364358035,
+            "truck": 0.006826233365576774
+          }
+        },
+        "receipt": "f807dfd641b483b6729a422e61110f5aef719808a0c3eb09e4ba21105719da0c",
+        "timing": "55cd6f0e3070284b4b381cc1bcc837713d0f40006bd2a8359da718cc0ba96982"
+      },
+      "yolo-12000-s17": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "91d5373747a3b0e4615861d55218a3fc8dd050ca94e95d8ad0a0b0182dc25c4d",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "1f9fb6317a1f8df7b4b27c159ff793ac0a46c5c2fee25c5648772af0d7c4a461",
+        "boxes": 111588,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.22339310000006662,
+        "fps": 38.02373088422311,
+        "latency_ms": [
+          24.43604999996296,
+          36.58356499998945
+        ],
+        "io_ms": [
+          4.258400000026086,
+          6.001509999884999
+        ],
+        "bytes": 10424480,
+        "created": "2026-12-17T08:17:02.124282+00:00",
+        "scores": {
+          "AP": 0.046947204674092316,
+          "AP50": 0.10233158888917139,
+          "AP75": 0.035934690677215046,
+          "AP_small": 0.009094625096651878,
+          "AP_medium": 0.05078704721498389,
+          "AP_large": 0.1089336436543324,
+          "AP_by_class": {
+            "person": 0.14281405859515242,
+            "bicycle": 0.0018965919928921361,
+            "car": 0.0374818700658434,
+            "motorcycle": 0.04099080569096493,
+            "bus": 0.054374361889898144,
+            "truck": 0.004125539809802916
+          }
+        },
+        "receipt": "2e12678d72247ad93fdb7e361e90cad77067e9ee30bb09c95150c8c8ff0a1452",
+        "timing": "d8081fb2d1ac4824016bcc3b293b1e4d14199f0a338fc7dcbebad10d44527ce4"
+      },
+      "small-12000-s17": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "187631db554c997ac2f26e8522d9669732e78345eebb1b30ec1278c5943957ef",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "79c2536c4134724ea9fa439706d6254291aeda5ccd22675d62642e2d480cb61d",
+        "boxes": 150000,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.17681260000017573,
+        "fps": 20.2842223614569,
+        "latency_ms": [
+          43.81379999995261,
+          104.0180350000014
+        ],
+        "io_ms": [
+          5.609300000060102,
+          7.816005000165656
+        ],
+        "bytes": 4360459,
+        "created": "2026-12-17T08:20:50.117723+00:00",
+        "scores": {
+          "AP": 0.03694851997324284,
+          "AP50": 0.1001281626638579,
+          "AP75": 0.01946673838956884,
+          "AP_small": 0.00932879880960833,
+          "AP_medium": 0.05614017979016677,
+          "AP_large": 0.07026915576363223,
+          "AP_by_class": {
+            "person": 0.11101859448793207,
+            "bicycle": 0.006975002778710014,
+            "car": 0.02972509984158287,
+            "motorcycle": 0.03781249705328051,
+            "bus": 0.03232439209649709,
+            "truck": 0.003835533581454491
+          }
+        },
+        "receipt": "641fa5e82676246bbff4155e7add117a452c4fcdeb0b10951d011baa3de54fb1",
+        "timing": "5817b86c567d89d28664456198187e4178c78b8291dbc3d9670424eee09974b8"
+      },
+      "light-12000-s17": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "54738a2cda4489ccd78f534cd1fdd1408df46dff4dcc792df236f30f4ab5b4f5",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "824da08fdec22418c9f252f7a54bad98d34dff0e83fcb9a5c6079da23b2aea72",
+        "boxes": 150000,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.2935778000000937,
+        "fps": 21.530862588190363,
+        "latency_ms": [
+          22.52659999999196,
+          122.34625999994931
+        ],
+        "io_ms": [
+          7.044249999921703,
+          82.21727000003501
+        ],
+        "bytes": 714927,
+        "created": "2026-12-17T08:27:23.449407+00:00",
+        "scores": {
+          "AP": 0.014029570048593896,
+          "AP50": 0.046656200793361795,
+          "AP75": 0.004408444189556662,
+          "AP_small": 0.002169363260898303,
+          "AP_medium": 0.011950459704247459,
+          "AP_large": 0.03436510122214998,
+          "AP_by_class": {
+            "person": 0.043845277273702646,
+            "bicycle": 0.0019801980198019802,
+            "car": 0.0039289431385059,
+            "motorcycle": 0.022959898987000658,
+            "bus": 0.011463102872552181,
+            "truck": 0.0
+          }
+        },
+        "receipt": "0d0dd0c4a34f564541f34e77d506965ad52925513c7fe5d34fa3eaef0a346406",
+        "timing": "1d44883d7331907c5e0be41d9adef7aed4152945e197f807aecd72ddc5201851"
+      },
+      "joint-12000-s17": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "b61a38e98ec0a0626c8833d49ae25b22122e402a1182a771400153d2e606e566",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "1633e3b04fbfe52e38284d346984acc1a17ad2516668a4eb76a6b869be06280d",
+        "boxes": 150000,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.3541256000003159,
+        "fps": 15.211786554661348,
+        "latency_ms": [
+          43.94375000015316,
+          158.55413999986442
+        ],
+        "io_ms": [
+          6.951149999849804,
+          60.09000499991542
+        ],
+        "bytes": 789633,
+        "created": "2026-12-17T08:31:41.626064+00:00",
+        "scores": {
+          "AP": 0.015455420384803598,
+          "AP50": 0.04702886727464301,
+          "AP75": 0.005870747225348574,
+          "AP_small": 0.0012840121959485742,
+          "AP_medium": 0.01680129148085647,
+          "AP_large": 0.033875230114012445,
+          "AP_by_class": {
+            "person": 0.04798047345702008,
+            "bicycle": 0.0013201320132013201,
+            "car": 0.005457392097080038,
+            "motorcycle": 0.02150398219298874,
+            "bus": 0.016470542548531406,
+            "truck": 0.0
+          }
+        },
+        "receipt": "bd3e206d88686b609914df64612c14e9563dd5cb448e7370bfd0edb64ddc7389",
+        "timing": "9c530d66b58acc0eb7d77b610ba664655654baa11842e2065a1141b65535dbba"
+      },
+      "tiny-2400-s29": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "ba6d416be9308f34c656ef571fdcb18ec3eb272975b13d9e14fa7551ee552ccf",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "59cd0a6514e7da6b9101380e30b5d58837352968b9198c58691a2eab59b87527",
+        "boxes": 149651,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.15100170000005164,
+        "fps": 8.983060298245729,
+        "latency_ms": [
+          113.45264999999927,
+          153.19085500002518
+        ],
+        "io_ms": [
+          16.498200000114593,
+          25.026479999837644
+        ],
+        "bytes": 3902586,
+        "created": "2026-12-17T08:38:55.850902+00:00",
+        "scores": {
+          "AP": 0.024962638405438383,
+          "AP50": 0.07702082132329756,
+          "AP75": 0.0067991336305080596,
+          "AP_small": 0.005468147696927217,
+          "AP_medium": 0.02463818014530559,
+          "AP_large": 0.05417192519983277,
+          "AP_by_class": {
+            "person": 0.05072325212012932,
+            "bicycle": 0.003480276852518037,
+            "car": 0.008730657884434926,
+            "motorcycle": 0.04483048017442307,
+            "bus": 0.03205033615256291,
+            "truck": 0.009960827248562044
+          }
+        },
+        "receipt": "b8aa64c6d1f8e6487ef4d65f81ef400aa7ef925a8807b4cd193a0bd55a4b738d",
+        "timing": "eba11cde294b6cf551147361f178cec22e486cf6b468b2d35df315747169889a"
+      },
+      "tiny-12000-s29": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "c7fd083ce39cf0cdee5e5f396a15c2a0ae8934fe0843f0ed78395b0105f4699d",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "c89004ab8723a8c5140d192160dfd003b84fc462067bc68be0bad26410d48e08",
+        "boxes": 150000,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.2119466999999986,
+        "fps": 45.747308683539565,
+        "latency_ms": [
+          21.123450000004595,
+          24.34507999998913
+        ],
+        "io_ms": [
+          5.592599999971526,
+          7.904179999997036
+        ],
+        "bytes": 3902586,
+        "created": "2026-12-17T08:48:47.946666+00:00",
+        "scores": {
+          "AP": 0.03855907666761501,
+          "AP50": 0.10832720351773166,
+          "AP75": 0.018862270486977036,
+          "AP_small": 0.00791971549866111,
+          "AP_medium": 0.044379507112426414,
+          "AP_large": 0.078835490343426,
+          "AP_by_class": {
+            "person": 0.10053360774298968,
+            "bicycle": 0.00858573184403382,
+            "car": 0.021459594893506434,
+            "motorcycle": 0.05387963835836721,
+            "bus": 0.03583557760976758,
+            "truck": 0.011060309557025331
+          }
+        },
+        "receipt": "17d99a7bfad3bb4e907eaf059b032f6c5b36fad2574316f475aca96687bf4669",
+        "timing": "2ec9d1b88c0bd2ec05bea1ee4a097a7ddee614a1b089de8c2309a83bb57203a5"
+      },
+      "yolo-12000-s29": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "443344065d3f761bab6768c6275c247c6585735f9f876b588985c9ce3a910752",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "a7750eb0babf036e3b68d1dee3ae91ace0a9f236e6d3baf5617697ba334e1126",
+        "boxes": 110686,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.31224780000002283,
+        "fps": 29.854738426455153,
+        "latency_ms": [
+          33.00194999997075,
+          38.98936499998057
+        ],
+        "io_ms": [
+          5.643550000002051,
+          8.094080000091708
+        ],
+        "bytes": 10424480,
+        "created": "2026-12-17T08:52:41.119344+00:00",
+        "scores": {
+          "AP": 0.04657040936056596,
+          "AP50": 0.10609296237445182,
+          "AP75": 0.03352306441376136,
+          "AP_small": 0.008850145028362275,
+          "AP_medium": 0.055395446668423894,
+          "AP_large": 0.10339047054486146,
+          "AP_by_class": {
+            "person": 0.1398696495424612,
+            "bicycle": 0.0036416195075379917,
+            "car": 0.0369373091981671,
+            "motorcycle": 0.04767402977474828,
+            "bus": 0.04404718997766086,
+            "truck": 0.007252658162820338
+          }
+        },
+        "receipt": "b941d6b7fe34e3c131c769f175091eeae33a0a429f333617c25883a09c5e1889",
+        "timing": "03f8b6daeaa1319ff90c25d33c967502fceb823c3b7663c30338b371d0a5b3d3"
+      },
+      "small-12000-s29": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "2305268b53ce0dc5c2f99a6334e3cef4d4470953ae85e21774a57783dc1e91ba",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "bf03877b1e200ee8abff15ab40e0fee67761519dfb56502368095c33fd6f2373",
+        "boxes": 149996,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.2104180000000042,
+        "fps": 23.547979651399217,
+        "latency_ms": [
+          38.255700000036086,
+          80.28962499998326
+        ],
+        "io_ms": [
+          5.084150000016052,
+          7.21109500005923
+        ],
+        "bytes": 4360459,
+        "created": "2026-12-17T08:56:47.907500+00:00",
+        "scores": {
+          "AP": 0.04088518854897183,
+          "AP50": 0.1055267612536604,
+          "AP75": 0.023592292126145224,
+          "AP_small": 0.009786043724835599,
+          "AP_medium": 0.05119574769559563,
+          "AP_large": 0.08028351237671078,
+          "AP_by_class": {
+            "person": 0.10800860707961416,
+            "bicycle": 0.0014730283948381554,
+            "car": 0.03123968538896753,
+            "motorcycle": 0.055260279256419985,
+            "bus": 0.040366322245827306,
+            "truck": 0.008963208928163843
+          }
+        },
+        "receipt": "6fe4d2b40e63f37339ecf4de2fa23c234944c4cd898046fd3c345d2afb9c166f",
+        "timing": "10395280fcc54a93be60e215505b80ccff42d0059727349ec4ead1ab253b5231"
+      },
+      "light-12000-s29": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "6dc1eebc56ead0afe6f6736e9ea42a03383a199e3212a304a2b02594a5c72b9f",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "3abaf150e25d50761d12f399e054d610f960bb5c3be70c04e82e8e62ef5591cb",
+        "boxes": 150000,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.14877389999992374,
+        "fps": 63.871547267031204,
+        "latency_ms": [
+          15.519700000027115,
+          17.342379999990953
+        ],
+        "io_ms": [
+          5.299350000086633,
+          7.2152800001276765
+        ],
+        "bytes": 714927,
+        "created": "2026-12-17T09:01:56.627446+00:00",
+        "scores": {
+          "AP": 0.016325043036634495,
+          "AP50": 0.051846949517531965,
+          "AP75": 0.005940851545224617,
+          "AP_small": 0.002373116484537552,
+          "AP_medium": 0.013743668476345922,
+          "AP_large": 0.038680974419746446,
+          "AP_by_class": {
+            "person": 0.04814971817700902,
+            "bicycle": 0.0,
+            "car": 0.00604027397460133,
+            "motorcycle": 0.016474669236828273,
+            "bus": 0.027285596831368334,
+            "truck": 0.0
+          }
+        },
+        "receipt": "f7925ed52e6aa3f99c00b3331f47e688cc3b48fbcb16b3c4e1012b00ece91e4b",
+        "timing": "1accfd3afa9a7676298c2c4a184ff7dc81dd02c4794dce83333b137db039b528"
+      },
+      "joint-12000-s29": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "edb3b3a1a484f98b4fed261ed5111190dc3aca03bee3e1bb92b28b431358fbbb",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "f4a65b98084c0a48b7168b3c147bcbde794482b174ab0019413f8133d7782a82",
+        "boxes": 150000,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.2054533000000447,
+        "fps": 8.592178097265192,
+        "latency_ms": [
+          103.18749999987631,
+          238.21755499988035
+        ],
+        "io_ms": [
+          13.000949999991462,
+          19.339915000045945
+        ],
+        "bytes": 789633,
+        "created": "2026-12-17T09:10:36.163126+00:00",
+        "scores": {
+          "AP": 0.017120950646739262,
+          "AP50": 0.05218321465456301,
+          "AP75": 0.00804990546390684,
+          "AP_small": 0.0014142069416900201,
+          "AP_medium": 0.01666074730106833,
+          "AP_large": 0.03840261029969031,
+          "AP_by_class": {
+            "person": 0.046161167245527074,
+            "bicycle": 0.0,
+            "car": 0.00567534092906639,
+            "motorcycle": 0.02983200994182938,
+            "bus": 0.02105718576401274,
+            "truck": 0.0
+          }
+        },
+        "receipt": "571a65ca2ed06049af7a4ef0e019b91574cd11156fbadf2ee40fa2a28754cd95",
+        "timing": "a22af83aa25e82301ed698684f08865755b0227b25dbfa86af1d29f72daa6071"
+      },
+      "tiny-2400-s43": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "8ad20bff769428100fdc0038adfaab626c6d056cf1a2e26337f045b7d13d97ba",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "d73035ebe975c546ef0a4b949e46ec149429381a8a33aa11842874674991785f",
+        "boxes": 149884,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.15551249999998618,
+        "fps": 13.86493563352077,
+        "latency_ms": [
+          72.0718999998553,
+          93.74976500021147
+        ],
+        "io_ms": [
+          13.0235500002982,
+          18.322285000158434
+        ],
+        "bytes": 3902586,
+        "created": "2026-12-17T09:23:56.000760+00:00",
+        "scores": {
+          "AP": 0.023026256044765887,
+          "AP50": 0.07012927405809265,
+          "AP75": 0.008456453975062327,
+          "AP_small": 0.007738894080374992,
+          "AP_medium": 0.020767911765517524,
+          "AP_large": 0.049899491623226586,
+          "AP_by_class": {
+            "person": 0.053903791474171174,
+            "bicycle": 0.002657778496616243,
+            "car": 0.017355304095119595,
+            "motorcycle": 0.03348255211398108,
+            "bus": 0.02419653817515719,
+            "truck": 0.006561571913550048
+          }
+        },
+        "receipt": "185d5191da2da5c9c40a5ad7082888193345d28204da9bc0b950f946bfc4d927",
+        "timing": "440d54325cb28ad7ccae4ddf5d383fb9ba9bc96b864915238c142f1b33699855"
+      },
+      "tiny-12000-s43": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "c387c680f7a9e15fa8b0735f3e916b667637b898a32364b17fd5a6479d75664e",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "9e43b01cacbf9294466e5d76ffb37975673a9548b697317c582d6e8d79c5374c",
+        "boxes": 149993,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.14722930000016277,
+        "fps": 27.94678237321147,
+        "latency_ms": [
+          36.28969999999754,
+          47.450000000276304
+        ],
+        "io_ms": [
+          7.149300000037329,
+          10.198944999820013
+        ],
+        "bytes": 3902586,
+        "created": "2026-12-17T09:31:46.027365+00:00",
+        "scores": {
+          "AP": 0.038511295530441636,
+          "AP50": 0.10610348297558579,
+          "AP75": 0.016710776494616372,
+          "AP_small": 0.011054857533281925,
+          "AP_medium": 0.0482548418405443,
+          "AP_large": 0.07131377351098171,
+          "AP_by_class": {
+            "person": 0.09753931068755473,
+            "bicycle": 0.01429439214247326,
+            "car": 0.02817596946118348,
+            "motorcycle": 0.043572569549406984,
+            "bus": 0.0370839868396349,
+            "truck": 0.010401544502396448
+          }
+        },
+        "receipt": "8d016fab44f7e18056d6dabf626f6e0080818d844f0d8d8dc196b84f5f571e07",
+        "timing": "07a939662b858cac3570c5769af48f203b4842df308ea90e31d75d4e41d541ac"
+      },
+      "yolo-12000-s43": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "bd307a7a8ca976e11341c852a050978076fc38ac3b3519244ac28deed3dc84e5",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "14eeb698b18a1137a76d2a01d62a9dacc1e9e6ae4c5d41597f7f4cf9a58d684d",
+        "boxes": 111588,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.22996820000025764,
+        "fps": 17.802100859390055,
+        "latency_ms": [
+          56.94375000007312,
+          69.98737000030813
+        ],
+        "io_ms": [
+          7.170450000103301,
+          9.836844999995263
+        ],
+        "bytes": 10424480,
+        "created": "2026-12-17T09:37:40.676868+00:00",
+        "scores": {
+          "AP": 0.050170863076128884,
+          "AP50": 0.11324147744913024,
+          "AP75": 0.03844965967207112,
+          "AP_small": 0.00880895548319352,
+          "AP_medium": 0.05302343189944002,
+          "AP_large": 0.1117748296654961,
+          "AP_by_class": {
+            "person": 0.1470283256383742,
+            "bicycle": 0.0011536943981519418,
+            "car": 0.03485034425270943,
+            "motorcycle": 0.05680190074509422,
+            "bus": 0.05809676589577443,
+            "truck": 0.0030941475266690753
+          }
+        },
+        "receipt": "e15d488a40c43d4232afa58c219de566a3f143345ee937a65188feec7181d5d1",
+        "timing": "78102b5304e5c9eaf230961e420f7276db3dab0e6df489f974290025b4d28b95"
+      },
+      "small-12000-s43": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "d0593351f6b057c5aaae2db0bd02c8ba9ac59f8c1b14977f7446bfc2e4efe218",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "b9492573d1442596fb2c32cfd39271ba3719ac750a43afbd4910a3e1d0a7b677",
+        "boxes": 150000,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.18585029999985636,
+        "fps": 11.687001047303161,
+        "latency_ms": [
+          76.58954999988055,
+          169.43120500000074
+        ],
+        "io_ms": [
+          7.566600000018298,
+          10.236014999941286
+        ],
+        "bytes": 4360459,
+        "created": "2026-12-17T09:45:07.675471+00:00",
+        "scores": {
+          "AP": 0.040283018553169014,
+          "AP50": 0.10554937446299334,
+          "AP75": 0.02188792352947755,
+          "AP_small": 0.009444317097136539,
+          "AP_medium": 0.06098081593362145,
+          "AP_large": 0.07484962439127305,
+          "AP_by_class": {
+            "person": 0.10599484649072348,
+            "bicycle": 0.007619602871798332,
+            "car": 0.02898828808927544,
+            "motorcycle": 0.05216397966806927,
+            "bus": 0.041489414568759646,
+            "truck": 0.005441979630387932
+          }
+        },
+        "receipt": "57015078d7349be5e1e609feb6fbc9733e19d2c06c1bb3c9dbd1b765f2a15900",
+        "timing": "f19e9e3e41c4ed861c4557e540e51caefaa3c334231291a0c9e5b0c656790c52"
+      },
+      "light-12000-s43": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "ac9eacd087d82e4b25fb7ba0c577d3574088b3a381319dde7d72139311f20f63",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "04d0c11959d4a535c6b1d3ba526d998a86db54f55fa41a7b5b4b5baa8277349d",
+        "boxes": 150000,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.1642959000000701,
+        "fps": 36.93606969126672,
+        "latency_ms": [
+          26.29609999985405,
+          36.73424000012346
+        ],
+        "io_ms": [
+          8.7646499996481,
+          12.734914999555256
+        ],
+        "bytes": 714927,
+        "created": "2026-12-17T09:54:46.067049+00:00",
+        "scores": {
+          "AP": 0.013537831384864779,
+          "AP50": 0.043053879007835916,
+          "AP75": 0.004202326695190706,
+          "AP_small": 0.0018350993777398684,
+          "AP_medium": 0.009243369103596218,
+          "AP_large": 0.033207852112697056,
+          "AP_by_class": {
+            "person": 0.03857037541850689,
+            "bicycle": 0.0,
+            "car": 0.003915930161684214,
+            "motorcycle": 0.020550215947030253,
+            "bus": 0.018190466781967316,
+            "truck": 0.0
+          }
+        },
+        "receipt": "d1e7208c7b841e79a5b6b63f2ce47f2ba81393543c4ec6919cbb501f6aeb95fc",
+        "timing": "1344cc48cc66db7ab2efa5de9075fc042ef3b970175b4e79427174053d74e863"
+      },
+      "joint-12000-s43": {
+        "split": "development",
+        "images": 500,
+        "ids": "1ee3daaecc2e39fcb25306730ddf562c9e725de3a9a436a85d3e70b36f56d933",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "564fc511302dd1d7eb11547f2e1ff404d58ea99c4f0fb969b10abe2a96b23676",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "96e9dc4b1854eeda48d714cbf675719cecdfbba1ef897fafea2d8cf0e7b40c14",
+        "boxes": 149999,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.2145226000002367,
+        "fps": 17.526836847207232,
+        "latency_ms": [
+          48.33515000018451,
+          138.17447500000523
+        ],
+        "io_ms": [
+          8.622550000382034,
+          13.29949000050874
+        ],
+        "bytes": 789633,
+        "created": "2026-12-17T09:59:59.925813+00:00",
+        "scores": {
+          "AP": 0.013788972294632516,
+          "AP50": 0.04126378049934713,
+          "AP75": 0.006822878763788422,
+          "AP_small": 0.0012708272879061258,
+          "AP_medium": 0.016243921880033176,
+          "AP_large": 0.03332884302237685,
+          "AP_by_class": {
+            "person": 0.045769889297716006,
+            "bicycle": 0.0,
+            "car": 0.0036029803132712405,
+            "motorcycle": 0.02737152658933909,
+            "bus": 0.005989437567468759,
+            "truck": 0.0
+          }
+        },
+        "receipt": "b5c379f8c1c0fb7e3ff21216530c3ce69f1e24b0b6e907040ea6f9b2d5e0c00c",
+        "timing": "c040a08b5c238c2a516170cef4416841829e768eda7b15aa5bf78176ccb1a99f"
+      }
+    }
+  },
+  "evaluation": {
+    "receipts": {
+      "official": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "f02c60f72684d992f82cec62ce394ffb237dd7590f781b4736a7f0e9715cf23e",
+        "official": true,
+        "size": 384,
+        "decoder": "official",
+        "predictions": "4de2a624e6daccf47479b54e64ff4993ceff51d2d8af490c6fd4eae00ae6f418",
+        "boxes": 137587,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.2551968999999872,
+        "fps": 35.758997345557994,
+        "latency_ms": [
+          27.504950000036388,
+          35.028114999994386
+        ],
+        "io_ms": [
+          5.208849999974063,
+          7.595140000006495
+        ],
+        "bytes": 10559390,
+        "created": "2026-12-17T08:10:36.380432+00:00",
+        "scores": {
+          "AP": 0.3383294964898937,
+          "AP50": 0.5040781877376969,
+          "AP75": 0.34633036968028447,
+          "AP_small": 0.06703403845611647,
+          "AP_medium": 0.31333430057259004,
+          "AP_large": 0.6419778036787886,
+          "AP_by_class": {
+            "person": 0.44597273400511106,
+            "bicycle": 0.19561822599608392,
+            "car": 0.2607177201445387,
+            "motorcycle": 0.3553662445090796,
+            "bus": 0.5609244692525229,
+            "truck": 0.21137758503202572
+          }
+        },
+        "receipt": "832dead27c57983572c452233d8f31e188006a8b5541da1363806328dcd9bc10",
+        "timing": "9c658ff26522b1923e6f2a92105e3a03694594288e13e4e48dbe75cffa688087"
+      },
+      "tiny-2400-s17": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "66fff7ff83fad637d5c22f8ebe8c6d208db8a2e22aed33b7ebce1884a57a73e5",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "d8576e8eec0619de333781fd6a06126a497f0860a92b3f4999b10bde6e7711d7",
+        "boxes": 1346916,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.16772129999992558,
+        "fps": 56.02032039771347,
+        "latency_ms": [
+          17.12774999998601,
+          21.972305000014103
+        ],
+        "io_ms": [
+          4.025950000084322,
+          6.141744999979438
+        ],
+        "bytes": 3902586,
+        "created": "2026-12-17T08:13:09.121182+00:00",
+        "scores": {
+          "AP": 0.015406383216124996,
+          "AP50": 0.046706163573488155,
+          "AP75": 0.0066670445600379375,
+          "AP_small": 0.003384576016647741,
+          "AP_medium": 0.012500890063326548,
+          "AP_large": 0.02890552140202627,
+          "AP_by_class": {
+            "person": 0.039763773701216185,
+            "bicycle": 0.000335047107513375,
+            "car": 0.01105574467285632,
+            "motorcycle": 0.013374345858748683,
+            "bus": 0.02375509139012782,
+            "truck": 0.004154296566287602
+          }
+        },
+        "receipt": "6ec1320a17e06e725bfdce351f0e21ab65bb9f93b3956dabe1a99b726e17f180",
+        "timing": "c8038416ef255f7ee6d57b16b4bc4e654a5a1e0aeff4bb59d2d5248205569c51"
+      },
+      "tiny-12000-s17": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "078d1ce028ff06607a1c5e7c73cd0d41b873dbd34886a248e7fda078071ec295",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "87d5e5213936e63643ac5333bbd4cb40afca380845079dbd71585ce6b7702808",
+        "boxes": 1349832,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.15330239999980222,
+        "fps": 60.96957806383745,
+        "latency_ms": [
+          15.538949999950091,
+          20.569724999961636
+        ],
+        "io_ms": [
+          3.973899999891728,
+          6.004580000012538
+        ],
+        "bytes": 3902586,
+        "created": "2026-12-17T08:16:02.545135+00:00",
+        "scores": {
+          "AP": 0.028235508512770825,
+          "AP50": 0.07979468831632056,
+          "AP75": 0.01168955032244053,
+          "AP_small": 0.010475151145050333,
+          "AP_medium": 0.02839273083728988,
+          "AP_large": 0.047204379439347195,
+          "AP_by_class": {
+            "person": 0.08367372656556597,
+            "bicycle": 0.005950758282673646,
+            "car": 0.020243377932320374,
+            "motorcycle": 0.01858281879838748,
+            "bus": 0.037458010004493746,
+            "truck": 0.003504359493183738
+          }
+        },
+        "receipt": "e6ad29afb9f45407d0ed9a5209be1067f4a0624c99dc186e15e0f4b2fd576bb8",
+        "timing": "7593611d9dc889fb0fcf559720dd830a199ca8de774601fa32d5b741394b1c3a"
+      },
+      "yolo-12000-s17": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "91d5373747a3b0e4615861d55218a3fc8dd050ca94e95d8ad0a0b0182dc25c4d",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "91d1ca195debd3ae0e67084b62bcf8797eb2d8c8b92b64f89cdf44e2fe3b0991",
+        "boxes": 874741,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.22357689999989816,
+        "fps": 40.09431812342909,
+        "latency_ms": [
+          23.62845000004654,
+          34.29469000005838
+        ],
+        "io_ms": [
+          4.131049999955394,
+          6.257634999872153
+        ],
+        "bytes": 10424480,
+        "created": "2026-12-17T08:19:31.576883+00:00",
+        "scores": {
+          "AP": 0.03783598449714545,
+          "AP50": 0.08483899388724303,
+          "AP75": 0.028583033750878152,
+          "AP_small": 0.007232741602814353,
+          "AP_medium": 0.03654943484314778,
+          "AP_large": 0.06992330809084307,
+          "AP_by_class": {
+            "person": 0.12417126067706276,
+            "bicycle": 0.00023269901674664222,
+            "car": 0.020904553304876557,
+            "motorcycle": 0.012258670956956558,
+            "bus": 0.06294543671457979,
+            "truck": 0.006503286312650416
+          }
+        },
+        "receipt": "5a753cfcb3f66ec7e3fddada9f515babe1a1dd188a2de3f727b0939c617da240",
+        "timing": "d58cd889ef2cd7d01a474523a0fb4f49e9ab09536e2d5deb88ced3941c587738"
+      },
+      "small-12000-s17": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "187631db554c997ac2f26e8522d9669732e78345eebb1b30ec1278c5943957ef",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "a767560ef11bb5cae71182bea7ef835927392d563bae5ee970209ccd0fd746c6",
+        "boxes": 1349985,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.19900600000005397,
+        "fps": 19.191837546696974,
+        "latency_ms": [
+          46.1451499999157,
+          108.07351500010327
+        ],
+        "io_ms": [
+          5.63844999999219,
+          8.25248000008969
+        ],
+        "bytes": 4360459,
+        "created": "2026-12-17T08:25:40.710723+00:00",
+        "scores": {
+          "AP": 0.029125328613511085,
+          "AP50": 0.08003375068617936,
+          "AP75": 0.014139279324711753,
+          "AP_small": 0.006524665983560839,
+          "AP_medium": 0.04598506151872508,
+          "AP_large": 0.04481234432809854,
+          "AP_by_class": {
+            "person": 0.09137520994560273,
+            "bicycle": 0.004208696445915661,
+            "car": 0.028620877371369105,
+            "motorcycle": 0.017057301975138765,
+            "bus": 0.027399682162687445,
+            "truck": 0.00609020378035277
+          }
+        },
+        "receipt": "f5b5e17249f5af8aa99b2bba52116e000bce5cdf4c9059748ef5c08b4e403d0b",
+        "timing": "cff5c14a8cd0f4393fbbb6a6715ac68398023630ef6ab7baa4b9cef354af4775"
+      },
+      "light-12000-s17": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "54738a2cda4489ccd78f534cd1fdd1408df46dff4dcc792df236f30f4ab5b4f5",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "c736cc514879b32c8cfbf244c123c0e791624920ce687804cfbd622de7929386",
+        "boxes": 1349888,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.24747359999992113,
+        "fps": 54.76333262161941,
+        "latency_ms": [
+          17.403000000058455,
+          21.901699999921224
+        ],
+        "io_ms": [
+          6.025600000043596,
+          9.092120000013892
+        ],
+        "bytes": 714927,
+        "created": "2026-12-17T08:29:49.619843+00:00",
+        "scores": {
+          "AP": 0.008876709905483112,
+          "AP50": 0.02850474157314414,
+          "AP75": 0.0026995448684809862,
+          "AP_small": 0.0023551776839581835,
+          "AP_medium": 0.008996020258088128,
+          "AP_large": 0.017852699056395006,
+          "AP_by_class": {
+            "person": 0.03720208334272915,
+            "bicycle": 0.00037718057520037715,
+            "car": 0.00685109288299168,
+            "motorcycle": 0.004102523033820597,
+            "bus": 0.004727379598156877,
+            "truck": 0.0
+          }
+        },
+        "receipt": "960e300e8a4921e32f452e9f0fcaa7301ba5be9bf4f7ee45e825fc7eb7aa1a8d",
+        "timing": "a8610cfba7ea1ce86015aed6e47910ad7f98b05be11f702d6a44808e686496c8"
+      },
+      "joint-12000-s17": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "b61a38e98ec0a0626c8833d49ae25b22122e402a1182a771400153d2e606e566",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "ac908ac59c5d3c32e48fc949ab5993cb48a5483cfbefd9476e099a44e05cca94",
+        "boxes": 1349981,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.33614799999986644,
+        "fps": 25.734975664141746,
+        "latency_ms": [
+          31.868349999967904,
+          94.33618500002014
+        ],
+        "io_ms": [
+          5.923700000039389,
+          8.766375000072912
+        ],
+        "bytes": 789633,
+        "created": "2026-12-17T08:35:40.061725+00:00",
+        "scores": {
+          "AP": 0.010924983506852127,
+          "AP50": 0.033550110855798766,
+          "AP75": 0.004593857138991962,
+          "AP_small": 0.001599139434566108,
+          "AP_medium": 0.01272118760874284,
+          "AP_large": 0.01944296235247882,
+          "AP_by_class": {
+            "person": 0.04040757874816758,
+            "bicycle": 0.0,
+            "car": 0.00666249086237477,
+            "motorcycle": 0.003586345322469726,
+            "bus": 0.014893486108100682,
+            "truck": 0.0
+          }
+        },
+        "receipt": "6c4e0bf6b804bc157776a4db07d84589c0ea1238a857d4787bfd4050970af7cf",
+        "timing": "bb243cbe1b290c5051121becb89461d426d7832edbb5dfe93a3dea06c69ad3be"
+      },
+      "tiny-2400-s29": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "ba6d416be9308f34c656ef571fdcb18ec3eb272975b13d9e14fa7551ee552ccf",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "5844b02eaba793b63e18ff3a185b7c870046c88aa28c28a9e7aab0e4512ef17d",
+        "boxes": 1346363,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.19392609999999877,
+        "fps": 40.906027456694524,
+        "latency_ms": [
+          22.854150000000573,
+          33.47561499999898
+        ],
+        "io_ms": [
+          5.732399999985205,
+          8.959614999987766
+        ],
+        "bytes": 3902586,
+        "created": "2026-12-17T08:47:28.672570+00:00",
+        "scores": {
+          "AP": 0.020331695578913823,
+          "AP50": 0.059602864150003834,
+          "AP75": 0.00919260932935656,
+          "AP_small": 0.0041750721017973225,
+          "AP_medium": 0.018373511082232865,
+          "AP_large": 0.03414190842709493,
+          "AP_by_class": {
+            "person": 0.046383109410729643,
+            "bicycle": 0.00037177549564391076,
+            "car": 0.013319233587112326,
+            "motorcycle": 0.011787629595929428,
+            "bus": 0.04150430016285416,
+            "truck": 0.00862412522121349
+          }
+        },
+        "receipt": "29ea76ab55bd0cc54e919d28d2c4a4887e1109b0e7863034f548d09fa8048aa9",
+        "timing": "39609c85a5419b64b1fce1fc6b1f7929526753e473316eb2c5741f87dee85359"
+      },
+      "tiny-12000-s29": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "c7fd083ce39cf0cdee5e5f396a15c2a0ae8934fe0843f0ed78395b0105f4699d",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "8a8a1bd22647d5ceedabf4135383feadf764521aa458de9f5a7f5c551abd39c2",
+        "boxes": 1349820,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.1933911999999509,
+        "fps": 45.121423736616315,
+        "latency_ms": [
+          21.639949999979535,
+          24.778490000056763
+        ],
+        "io_ms": [
+          5.578149999962534,
+          8.214584999953445
+        ],
+        "bytes": 3902586,
+        "created": "2026-12-17T08:51:23.598588+00:00",
+        "scores": {
+          "AP": 0.02741637178459499,
+          "AP50": 0.07456776049838378,
+          "AP75": 0.014463256853982299,
+          "AP_small": 0.006976475035010383,
+          "AP_medium": 0.028573601043093273,
+          "AP_large": 0.04665869065067391,
+          "AP_by_class": {
+            "person": 0.08255117470535181,
+            "bicycle": 0.0007021058124589262,
+            "car": 0.022788518076135827,
+            "motorcycle": 0.018155150555253186,
+            "bus": 0.03866527449036933,
+            "truck": 0.0016360070680008752
+          }
+        },
+        "receipt": "5d99972f01cd5a6f5f7c8d02834fa1a789d6cc43346d203cb3913eba7f49b764",
+        "timing": "4602c36b5f3598e1da307b118d07fbe7259856aa23ca465401f0c10baeab054b"
+      },
+      "yolo-12000-s29": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "443344065d3f761bab6768c6275c247c6585735f9f876b588985c9ce3a910752",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "969f6ca93abb2a63495144215dea155e1f3ba33c1b28ca044942518d971691c5",
+        "boxes": 860787,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.316950899999938,
+        "fps": 33.195841346862146,
+        "latency_ms": [
+          29.783899999983987,
+          36.61739000000921
+        ],
+        "io_ms": [
+          5.359200000043529,
+          7.753405000028125
+        ],
+        "bytes": 10424480,
+        "created": "2026-12-17T08:55:42.329065+00:00",
+        "scores": {
+          "AP": 0.03931384754894336,
+          "AP50": 0.08575840487050451,
+          "AP75": 0.03088864073059306,
+          "AP_small": 0.006994556304257926,
+          "AP_medium": 0.040727433537473004,
+          "AP_large": 0.07136046057441936,
+          "AP_by_class": {
+            "person": 0.1290449944711709,
+            "bicycle": 0.00044715479628863026,
+            "car": 0.022434919809601852,
+            "motorcycle": 0.0199155901133136,
+            "bus": 0.06156245743582574,
+            "truck": 0.00247796866745944
+          }
+        },
+        "receipt": "25ff0efd726f0d465c6eab874d4b5602d5619370b6ec0551a53e5dc4d97baa74",
+        "timing": "fb4f56542e536dec565656fe60d6717263da6c58b28e14d668cd7a04545007dd"
+      },
+      "small-12000-s29": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "2305268b53ce0dc5c2f99a6334e3cef4d4470953ae85e21774a57783dc1e91ba",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "e480f569b7e7fab133191538dc1174e3360620cc2d5e93fec14ec5d5e5d1af56",
+        "boxes": 1349890,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.17934679999996206,
+        "fps": 22.340072192777132,
+        "latency_ms": [
+          40.14295000007451,
+          85.90699000006343
+        ],
+        "io_ms": [
+          5.510650000019268,
+          8.131359999981669
+        ],
+        "bytes": 4360459,
+        "created": "2026-12-17T09:00:59.466896+00:00",
+        "scores": {
+          "AP": 0.029288392307607408,
+          "AP50": 0.07958449328918565,
+          "AP75": 0.01454487286837504,
+          "AP_small": 0.009075736731614145,
+          "AP_medium": 0.03644973769035509,
+          "AP_large": 0.0472492084946597,
+          "AP_by_class": {
+            "person": 0.08851984284384183,
+            "bicycle": 0.0031244851997479623,
+            "car": 0.029161376314655357,
+            "motorcycle": 0.01690879068257768,
+            "bus": 0.03512491135992752,
+            "truck": 0.002890947444894091
+          }
+        },
+        "receipt": "05f23f71d92574b9140db65f26a51d3e21d242ee28636b8c2e45569c0785a8e9",
+        "timing": "a578811ac6a0e6aefb6509ef63ac4ca3b30e1e6e2fc1bff8094a2b0465a10bf3"
+      },
+      "light-12000-s29": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "6dc1eebc56ead0afe6f6736e9ea42a03383a199e3212a304a2b02594a5c72b9f",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "a00ce9a2e0468221c09f48b116c6f7dd31d1544eb0dc4d9331a2fc9ca72eb34b",
+        "boxes": 1349961,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.17666189999999915,
+        "fps": 17.819369555552086,
+        "latency_ms": [
+          54.36374999999316,
+          73.09559499993841
+        ],
+        "io_ms": [
+          12.447399999928166,
+          18.082359999846176
+        ],
+        "bytes": 714927,
+        "created": "2026-12-17T09:07:58.150711+00:00",
+        "scores": {
+          "AP": 0.010226778644138351,
+          "AP50": 0.03181910885031533,
+          "AP75": 0.004088300283303305,
+          "AP_small": 0.0022292672945822796,
+          "AP_medium": 0.00907157076841384,
+          "AP_large": 0.020739146135913673,
+          "AP_by_class": {
+            "person": 0.03873925640357736,
+            "bicycle": 0.0,
+            "car": 0.004783142071257413,
+            "motorcycle": 0.0032399555353620265,
+            "bus": 0.014598317854633298,
+            "truck": 0.0
+          }
+        },
+        "receipt": "8e2d26c922b634de712a5e369e8c0bfe8132972c11971e2544aa539b61290900",
+        "timing": "b412de23cd2d3940e2dec13940867dde68117fd2012b2c734cdc85a5ddb9a012"
+      },
+      "joint-12000-s29": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "edb3b3a1a484f98b4fed261ed5111190dc3aca03bee3e1bb92b28b431358fbbb",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "c489555d7eeae5c85bae51264f61cab6c6994d0e020901e29ffc08d5d6bf7b0e",
+        "boxes": 1349987,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.1926191000000017,
+        "fps": 8.66125071204547,
+        "latency_ms": [
+          102.46230000007017,
+          239.69310499995802
+        ],
+        "io_ms": [
+          13.279049999937342,
+          20.245194999824893
+        ],
+        "bytes": 789633,
+        "created": "2026-12-17T09:21:38.099605+00:00",
+        "scores": {
+          "AP": 0.00968203147257272,
+          "AP50": 0.02933148457916061,
+          "AP75": 0.0036082481486953344,
+          "AP_small": 0.0019631723308681463,
+          "AP_medium": 0.01185082323036287,
+          "AP_large": 0.018217322934603382,
+          "AP_by_class": {
+            "person": 0.03648082912659909,
+            "bicycle": 0.0,
+            "car": 0.004384394985076684,
+            "motorcycle": 0.0032173971358176495,
+            "bus": 0.014009567587942893,
+            "truck": 0.0
+          }
+        },
+        "receipt": "06c31b5691ac985c4500062abf357226c003b6eb2e1108852a43f465c3f18653",
+        "timing": "1f7ccf14459e295c842d892ce548ba1012bc680a16b13336b4cd710a1b6e07e8"
+      },
+      "tiny-2400-s43": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "8ad20bff769428100fdc0038adfaab626c6d056cf1a2e26337f045b7d13d97ba",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "d3c0cfa025cfb95897248e9744c0394a2d73f1b81573c616547cae7734985041",
+        "boxes": 1347864,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.15249119999998584,
+        "fps": 17.225641205556006,
+        "latency_ms": [
+          63.007549999838375,
+          93.12908999997944
+        ],
+        "io_ms": [
+          9.834949999913078,
+          17.289230000051248
+        ],
+        "bytes": 3902586,
+        "created": "2026-12-17T09:29:56.290815+00:00",
+        "scores": {
+          "AP": 0.016787085064427793,
+          "AP50": 0.05161269752442598,
+          "AP75": 0.006191182919620834,
+          "AP_small": 0.0034094471426007293,
+          "AP_medium": 0.014449656303654043,
+          "AP_large": 0.033448966780073974,
+          "AP_by_class": {
+            "person": 0.042873716691328015,
+            "bicycle": 0.0004458419650076292,
+            "car": 0.010819464670673563,
+            "motorcycle": 0.019185441164739667,
+            "bus": 0.025311654798962874,
+            "truck": 0.0020863910958550357
+          }
+        },
+        "receipt": "a3d4ef2ff6d060e3fcdfb3b350cd0a9f492c623b20c1cd714c90aed93a23b761",
+        "timing": "82c7a2a96770b35388e436b57a99806664152f8b3d8360d129c9f25bd3635c17"
+      },
+      "tiny-12000-s43": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "c387c680f7a9e15fa8b0735f3e916b667637b898a32364b17fd5a6479d75664e",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "a40ad4a7cf722fbfee06361e6acf99eaa3f074dbc14554181320e8f3e375f377",
+        "boxes": 1349809,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.15367330000026413,
+        "fps": 26.83362623647629,
+        "latency_ms": [
+          36.047499999995125,
+          43.229059999725905
+        ],
+        "io_ms": [
+          7.24844999990637,
+          10.301020000088101
+        ],
+        "bytes": 3902586,
+        "created": "2026-12-17T09:35:47.515067+00:00",
+        "scores": {
+          "AP": 0.0292565254636139,
+          "AP50": 0.07945158626171038,
+          "AP75": 0.013324128997849079,
+          "AP_small": 0.009206001481356675,
+          "AP_medium": 0.028841572074871213,
+          "AP_large": 0.04783633408986876,
+          "AP_by_class": {
+            "person": 0.08429194946068816,
+            "bicycle": 0.0015293028254782703,
+            "car": 0.02218687064959605,
+            "motorcycle": 0.01829275257424632,
+            "bus": 0.047774742042984375,
+            "truck": 0.0014635352286902045
+          }
+        },
+        "receipt": "13fdf01930a3ac24618b427873b266395450acce8de44ca7be08ee8a642e68f7",
+        "timing": "34c9be26e7ea988c0c1ec1856ac3294262933a344035798abdc9fa7ca4d24724"
+      },
+      "yolo-12000-s43": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "bd307a7a8ca976e11341c852a050978076fc38ac3b3519244ac28deed3dc84e5",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "a27ef1c519103c1c4b94b98b4bb57dd97fdee7b756d98376920b1eafb1d58b3b",
+        "boxes": 872803,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.2423438000000715,
+        "fps": 17.290344924580776,
+        "latency_ms": [
+          56.35549999988143,
+          70.09410500008926
+        ],
+        "io_ms": [
+          7.242949999863413,
+          10.141414999634435
+        ],
+        "bytes": 10424480,
+        "created": "2026-12-17T09:43:05.872522+00:00",
+        "scores": {
+          "AP": 0.04196536428153274,
+          "AP50": 0.09362796987914965,
+          "AP75": 0.032113584892888826,
+          "AP_small": 0.00911618617669075,
+          "AP_medium": 0.04421656261013894,
+          "AP_large": 0.0765264639129088,
+          "AP_by_class": {
+            "person": 0.13266729898146087,
+            "bicycle": 0.00027320329626599716,
+            "car": 0.021972196136956085,
+            "motorcycle": 0.024234480908864958,
+            "bus": 0.07098943253010032,
+            "truck": 0.0016555738355481977
+          }
+        },
+        "receipt": "930a9d2c963dbb476c6b964e7f0afed96ba2a2432f2c4526cf12ef97e747812b",
+        "timing": "174bb1912ea8289ab79c5fabb1d2e705fa0fd4b88cffc495e6e4ca772f337776"
+      },
+      "small-12000-s43": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "d0593351f6b057c5aaae2db0bd02c8ba9ac59f8c1b14977f7446bfc2e4efe218",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "b2fbaa45b6b64c295337a0c054b13e5894614e09cc0b6e15f039239de8e326c8",
+        "boxes": 1349982,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.17718749999994543,
+        "fps": 11.224604156309296,
+        "latency_ms": [
+          77.82120000001669,
+          171.42274499947234
+        ],
+        "io_ms": [
+          7.92249999994965,
+          12.249389999578856
+        ],
+        "bytes": 4360459,
+        "created": "2026-12-17T09:53:07.130867+00:00",
+        "scores": {
+          "AP": 0.03020928945087188,
+          "AP50": 0.08353026617259716,
+          "AP75": 0.012987222464415561,
+          "AP_small": 0.00870738759929801,
+          "AP_medium": 0.04005668266575578,
+          "AP_large": 0.04547007556152253,
+          "AP_by_class": {
+            "person": 0.08990320708151373,
+            "bicycle": 0.00033821662257823453,
+            "car": 0.033906434250562806,
+            "motorcycle": 0.019134651842850882,
+            "bus": 0.035661738185250313,
+            "truck": 0.002311488722475297
+          }
+        },
+        "receipt": "4cbe7c49050fbec52a79f7ffd8c2542a4cb2ac19c014a1e8412627b18b1c6f70",
+        "timing": "03d22d502296b5c14629c7be54ff3ce60c2bc27ef3d05641a0cecf69d97e4c86"
+      },
+      "light-12000-s43": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "ac9eacd087d82e4b25fb7ba0c577d3574088b3a381319dde7d72139311f20f63",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "bc86568c8a1bd0fb93cf957552736e7377bab2c1a206f77932ed32277c6fcbbc",
+        "boxes": 1349955,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.172770600000149,
+        "fps": 35.99009322297109,
+        "latency_ms": [
+          26.357100000495848,
+          34.78566500043598
+        ],
+        "io_ms": [
+          7.764999999835709,
+          11.637019999625409
+        ],
+        "bytes": 714927,
+        "created": "2026-12-17T09:58:07.516147+00:00",
+        "scores": {
+          "AP": 0.008038593641597366,
+          "AP50": 0.02604286788802351,
+          "AP75": 0.002510299742993991,
+          "AP_small": 0.0015326670459208558,
+          "AP_medium": 0.009199254090353355,
+          "AP_large": 0.01674564253180115,
+          "AP_by_class": {
+            "person": 0.03388893443010048,
+            "bicycle": 0.00019801980198019803,
+            "car": 0.0023313231479861487,
+            "motorcycle": 0.0032169608989548112,
+            "bus": 0.008596323570562553,
+            "truck": 0.0
+          }
+        },
+        "receipt": "516b55fa533537168ba0501df5c0c022814cbf6f0eeed1705f816358d935defc",
+        "timing": "a1ddfc7fc0535b5d6c155c8de4c2917bb1389cc84c3568687006267de83ea998"
+      },
+      "joint-12000-s43": {
+        "split": "evaluation",
+        "images": 4500,
+        "ids": "78623e7bfde0b2348336779da8c2f35bd153ec9f531159e90b602d42fd0a6f9e",
+        "labels": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+        "weights": "564fc511302dd1d7eb11547f2e1ff404d58ea99c4f0fb969b10abe2a96b23676",
+        "official": false,
+        "size": 384,
+        "decoder": "ranked-prefix-v1",
+        "predictions": "011194b8513585303c2f963fa98d738fc285316989e5ccaf9e83278c5a14fee8",
+        "boxes": 1349977,
+        "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+        "ort": "1.24.4",
+        "threads": 4,
+        "warmup": 12,
+        "cold_s": 0.1835641999996369,
+        "fps": 16.49479545547273,
+        "latency_ms": [
+          49.400100000184466,
+          140.68239499965787
+        ],
+        "io_ms": [
+          7.692150000366382,
+          11.36952499941799
+        ],
+        "bytes": 789633,
+        "created": "2026-12-17T10:05:50.806412+00:00",
+        "scores": {
+          "AP": 0.00887929343758395,
+          "AP50": 0.028158106003044206,
+          "AP75": 0.0031291008542728726,
+          "AP_small": 0.00224562268198111,
+          "AP_medium": 0.012269051761133135,
+          "AP_large": 0.017296136415113215,
+          "AP_by_class": {
+            "person": 0.03552789573760241,
+            "bicycle": 0.0,
+            "car": 0.0048819994603713415,
+            "motorcycle": 0.005752560350130374,
+            "bus": 0.004143008047696613,
+            "truck": 0.0029702970297029695
+          }
+        },
+        "receipt": "d51993af02ffd7bb507aba1c7f13988f4ffcdd3e135f32df9201f9a43871a083",
+        "timing": "0681463ffe5f4daa94c4c0ead24641c822584e8e5ec9d7594811e28eb1322538"
+      }
+    }
+  },
+  "transfer": [
+    {
+      "model": "official",
+      "seq": "0010",
+      "group": 3,
+      "frames": 294,
+      "predictions": "647a8006a3e6e4c82454a3ded79162fdcb6057bd7d976c473869df01dfa88d70",
+      "inference_s": 9.450813499999413,
+      "scores": {
+        "Car": {
+          "gt": 461,
+          "invalid": 0,
+          "50": {
+            "ap": 83.21230318715807,
+            "tp": 440,
+            "fp": 6375,
+            "fn": 21,
+            "ignored": 1432
+          },
+          "75": {
+            "ap": 68.31234984482806,
+            "tp": 372,
+            "fp": 6435,
+            "fn": 89,
+            "ignored": 1440
+          }
+        },
+        "Pedestrian": {
+          "gt": 29,
+          "invalid": 0,
+          "50": {
+            "ap": 10.077325835533236,
+            "tp": 11,
+            "fp": 2118,
+            "fn": 18,
+            "ignored": 78
+          },
+          "75": {
+            "ap": 0.17219113215669393,
+            "tp": 1,
+            "fp": 2128,
+            "fn": 28,
+            "ignored": 78
+          }
+        }
+      }
+    },
+    {
+      "model": "official",
+      "seq": "0011",
+      "group": 4,
+      "frames": 373,
+      "predictions": "ea68ad27d07445044a0f0f5f4553220919afb881a297f02f8d5bccf5ccedac71",
+      "inference_s": 12.605186200000844,
+      "scores": {
+        "Car": {
+          "gt": 2164,
+          "invalid": 0,
+          "50": {
+            "ap": 61.43654351572082,
+            "tp": 1767,
+            "fp": 22255,
+            "fn": 397,
+            "ignored": 2738
+          },
+          "75": {
+            "ap": 31.640134986501256,
+            "tp": 920,
+            "fp": 23023,
+            "fn": 1244,
+            "ignored": 2817
+          }
+        },
+        "Pedestrian": {
+          "gt": 195,
+          "invalid": 5,
+          "50": {
+            "ap": 3.6143685584831062,
+            "tp": 61,
+            "fp": 6310,
+            "fn": 134,
+            "ignored": 243
+          },
+          "75": {
+            "ap": 0.7584981582999387,
+            "tp": 16,
+            "fp": 6355,
+            "fn": 179,
+            "ignored": 243
+          }
+        }
+      }
+    },
+    {
+      "model": "official",
+      "seq": "0012",
+      "group": 4,
+      "frames": 78,
+      "predictions": "14c1ae2a11fd7c5726d5d128bb79c1ebcee3dcd04fa8b2827b4c438db390d5d4",
+      "inference_s": 2.662443899999289,
+      "scores": {
+        "Car": {
+          "gt": 110,
+          "invalid": 0,
+          "50": {
+            "ap": 30.660813465983743,
+            "tp": 92,
+            "fp": 2937,
+            "fn": 18,
+            "ignored": 551
+          },
+          "75": {
+            "ap": 4.408017578845531,
+            "tp": 15,
+            "fp": 2999,
+            "fn": 95,
+            "ignored": 566
+          }
+        },
+        "Pedestrian": {
+          "gt": 64,
+          "invalid": 0,
+          "50": {
+            "ap": 0.1384616360418873,
+            "tp": 5,
+            "fp": 1302,
+            "fn": 59,
+            "ignored": 43
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 1307,
+            "fn": 64,
+            "ignored": 43
+          }
+        }
+      }
+    },
+    {
+      "model": "official",
+      "seq": "0013",
+      "group": 5,
+      "frames": 340,
+      "predictions": "b4869a5cd30204cafe3f3f7aeba6878c4dfcec6d675749a6c719f4629773c002",
+      "inference_s": 11.69011279999836,
+      "scores": {
+        "Car": {
+          "gt": 22,
+          "invalid": 0,
+          "50": {
+            "ap": 0.013019053384628405,
+            "tp": 2,
+            "fp": 4738,
+            "fn": 20,
+            "ignored": 2785
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 4740,
+            "fn": 22,
+            "ignored": 2785
+          }
+        },
+        "Pedestrian": {
+          "gt": 900,
+          "invalid": 6,
+          "50": {
+            "ap": 56.91696569819455,
+            "tp": 779,
+            "fp": 18305,
+            "fn": 121,
+            "ignored": 6148
+          },
+          "75": {
+            "ap": 19.53662563808228,
+            "tp": 347,
+            "fp": 18645,
+            "fn": 553,
+            "ignored": 6240
+          }
+        }
+      }
+    },
+    {
+      "model": "official",
+      "seq": "0018",
+      "group": 6,
+      "frames": 339,
+      "predictions": "fa4cd55e11339632dd502062b6ea0857c5292db5cf9d4ae11107e3b9c00dee81",
+      "inference_s": 11.220840100000942,
+      "scores": {
+        "Car": {
+          "gt": 1153,
+          "invalid": 0,
+          "50": {
+            "ap": 81.76101409326935,
+            "tp": 1022,
+            "fp": 10721,
+            "fn": 131,
+            "ignored": 3187
+          },
+          "75": {
+            "ap": 51.282576185343245,
+            "tp": 667,
+            "fp": 10855,
+            "fn": 486,
+            "ignored": 3408
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 0,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 2428,
+            "fn": 0,
+            "ignored": 114
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 2428,
+            "fn": 0,
+            "ignored": 114
+          }
+        }
+      }
+    },
+    {
+      "model": "official",
+      "seq": "0019",
+      "group": 6,
+      "frames": 1059,
+      "predictions": "e4b0cc873db92094cf87ef23f704f182a0afe8a0118814e702f3e18006924f3d",
+      "inference_s": 36.96938179999688,
+      "scores": {
+        "Car": {
+          "gt": 795,
+          "invalid": 0,
+          "50": {
+            "ap": 58.98853183538739,
+            "tp": 656,
+            "fp": 19071,
+            "fn": 139,
+            "ignored": 6042
+          },
+          "75": {
+            "ap": 26.75795439303726,
+            "tp": 365,
+            "fp": 19265,
+            "fn": 430,
+            "ignored": 6139
+          }
+        },
+        "Pedestrian": {
+          "gt": 5874,
+          "invalid": 7,
+          "50": {
+            "ap": 50.6767800472914,
+            "tp": 4518,
+            "fp": 60741,
+            "fn": 1356,
+            "ignored": 18643
+          },
+          "75": {
+            "ap": 5.762612673723229,
+            "tp": 1256,
+            "fp": 63247,
+            "fn": 4618,
+            "ignored": 19399
+          }
+        }
+      }
+    },
+    {
+      "model": "official",
+      "seq": "0020",
+      "group": 7,
+      "frames": 837,
+      "predictions": "6418ec6103e0c80ce98bac37e028eb30526fd65457f6f19b8cd0d41699f99511",
+      "inference_s": 29.059966899999154,
+      "scores": {
+        "Car": {
+          "gt": 3972,
+          "invalid": 0,
+          "50": {
+            "ap": 67.44955302771073,
+            "tp": 3313,
+            "fp": 26900,
+            "fn": 659,
+            "ignored": 8056
+          },
+          "75": {
+            "ap": 35.08756475924757,
+            "tp": 1770,
+            "fp": 27917,
+            "fn": 2202,
+            "ignored": 8582
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 63,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 3614,
+            "fn": 0,
+            "ignored": 227
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 3614,
+            "fn": 0,
+            "ignored": 227
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-17",
+      "seq": "0010",
+      "group": 3,
+      "frames": 294,
+      "predictions": "f1bbb7522db3e610fd2c416f85e08937ffae351ef3848adf308782edc5669009",
+      "inference_s": 6.681907599998112,
+      "scores": {
+        "Car": {
+          "gt": 461,
+          "invalid": 0,
+          "50": {
+            "ap": 19.113987748653212,
+            "tp": 391,
+            "fp": 27396,
+            "fn": 70,
+            "ignored": 178
+          },
+          "75": {
+            "ap": 0.5725197678109653,
+            "tp": 91,
+            "fp": 27696,
+            "fn": 370,
+            "ignored": 178
+          }
+        },
+        "Pedestrian": {
+          "gt": 29,
+          "invalid": 0,
+          "50": {
+            "ap": 0.015594938773709642,
+            "tp": 4,
+            "fp": 59198,
+            "fn": 25,
+            "ignored": 117
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 59202,
+            "fn": 29,
+            "ignored": 117
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-17",
+      "seq": "0011",
+      "group": 4,
+      "frames": 373,
+      "predictions": "40a349b9eae7086e776b6e69f2fc2018df15b22807383ce0d1995fd306a999ca",
+      "inference_s": 8.397165400000631,
+      "scores": {
+        "Car": {
+          "gt": 2164,
+          "invalid": 0,
+          "50": {
+            "ap": 10.295017951203178,
+            "tp": 1405,
+            "fp": 37160,
+            "fn": 759,
+            "ignored": 1018
+          },
+          "75": {
+            "ap": 0.35731774668853733,
+            "tp": 280,
+            "fp": 38249,
+            "fn": 1884,
+            "ignored": 1054
+          }
+        },
+        "Pedestrian": {
+          "gt": 195,
+          "invalid": 0,
+          "50": {
+            "ap": 0.02793698663971829,
+            "tp": 26,
+            "fp": 68250,
+            "fn": 169,
+            "ignored": 122
+          },
+          "75": {
+            "ap": 0.00023534561680555978,
+            "tp": 1,
+            "fp": 68275,
+            "fn": 194,
+            "ignored": 122
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-17",
+      "seq": "0012",
+      "group": 4,
+      "frames": 78,
+      "predictions": "f1dd9cc4558dd91f3f49639c3d462edd42a492a06d4321cc22234bf7a1cd2bf1",
+      "inference_s": 1.8052366000001712,
+      "scores": {
+        "Car": {
+          "gt": 110,
+          "invalid": 0,
+          "50": {
+            "ap": 7.049836460512052,
+            "tp": 30,
+            "fp": 6725,
+            "fn": 80,
+            "ignored": 112
+          },
+          "75": {
+            "ap": 0.013493422653094032,
+            "tp": 3,
+            "fp": 6752,
+            "fn": 107,
+            "ignored": 112
+          }
+        },
+        "Pedestrian": {
+          "gt": 64,
+          "invalid": 0,
+          "50": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 15931,
+            "fn": 64,
+            "ignored": 22
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 15931,
+            "fn": 64,
+            "ignored": 22
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-17",
+      "seq": "0013",
+      "group": 5,
+      "frames": 340,
+      "predictions": "609f9d2e7275b46865a7be4ab80813426950a54e08aff5dadca17b6292b6ea6a",
+      "inference_s": 7.8481234999985645,
+      "scores": {
+        "Car": {
+          "gt": 22,
+          "invalid": 0,
+          "50": {
+            "ap": 0.10832177063663088,
+            "tp": 5,
+            "fp": 8967,
+            "fn": 17,
+            "ignored": 1529
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 8972,
+            "fn": 22,
+            "ignored": 1529
+          }
+        },
+        "Pedestrian": {
+          "gt": 900,
+          "invalid": 0,
+          "50": {
+            "ap": 19.573994033434012,
+            "tp": 586,
+            "fp": 80732,
+            "fn": 314,
+            "ignored": 7560
+          },
+          "75": {
+            "ap": 1.0445079240314907,
+            "tp": 116,
+            "fp": 81128,
+            "fn": 784,
+            "ignored": 7634
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-17",
+      "seq": "0018",
+      "group": 6,
+      "frames": 339,
+      "predictions": "4ee1cd02f40f7a961908a182201ba2556fd539f1bde9dc5077c86e326001cb4f",
+      "inference_s": 12.456414799997901,
+      "scores": {
+        "Car": {
+          "gt": 1153,
+          "invalid": 0,
+          "50": {
+            "ap": 24.78897897129401,
+            "tp": 832,
+            "fp": 36126,
+            "fn": 321,
+            "ignored": 2169
+          },
+          "75": {
+            "ap": 5.852839557490898,
+            "tp": 274,
+            "fp": 36457,
+            "fn": 879,
+            "ignored": 2396
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 0,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 59814,
+            "fn": 0,
+            "ignored": 927
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 59814,
+            "fn": 0,
+            "ignored": 927
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-17",
+      "seq": "0019",
+      "group": 6,
+      "frames": 1059,
+      "predictions": "53c9e8ac8e46a386a378995c294ef40544fe09fccca4abaaf02546188ca5e40e",
+      "inference_s": 28.23951269999884,
+      "scores": {
+        "Car": {
+          "gt": 795,
+          "invalid": 0,
+          "50": {
+            "ap": 13.584366807523699,
+            "tp": 497,
+            "fp": 38833,
+            "fn": 298,
+            "ignored": 6179
+          },
+          "75": {
+            "ap": 2.1835265873755927,
+            "tp": 130,
+            "fp": 39130,
+            "fn": 665,
+            "ignored": 6249
+          }
+        },
+        "Pedestrian": {
+          "gt": 5874,
+          "invalid": 0,
+          "50": {
+            "ap": 23.692662627095533,
+            "tp": 3901,
+            "fp": 227664,
+            "fn": 1973,
+            "ignored": 25933
+          },
+          "75": {
+            "ap": 1.1348183057452823,
+            "tp": 762,
+            "fp": 230250,
+            "fn": 5112,
+            "ignored": 26486
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-17",
+      "seq": "0020",
+      "group": 7,
+      "frames": 837,
+      "predictions": "7dd446f63f5338ec87a348a6659502cefefac7b876946e48ed390626bdaf7055",
+      "inference_s": 20.102624900000365,
+      "scores": {
+        "Car": {
+          "gt": 3972,
+          "invalid": 0,
+          "50": {
+            "ap": 13.928423188095287,
+            "tp": 2611,
+            "fp": 91060,
+            "fn": 1361,
+            "ignored": 6032
+          },
+          "75": {
+            "ap": 0.5828546776192531,
+            "tp": 615,
+            "fp": 92830,
+            "fn": 3357,
+            "ignored": 6258
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 2229,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 135143,
+            "fn": 0,
+            "ignored": 3421
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 135143,
+            "fn": 0,
+            "ignored": 3421
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-17",
+      "seq": "0010",
+      "group": 3,
+      "frames": 294,
+      "predictions": "87ca02e0ce8316fbb798338cf0f02a5c8444d9ae01319e47e88f4765b49741b0",
+      "inference_s": 10.45891060000099,
+      "scores": {
+        "Car": {
+          "gt": 461,
+          "invalid": 0,
+          "50": {
+            "ap": 17.90073849435591,
+            "tp": 335,
+            "fp": 24414,
+            "fn": 126,
+            "ignored": 79
+          },
+          "75": {
+            "ap": 2.7899303836720604,
+            "tp": 127,
+            "fp": 24622,
+            "fn": 334,
+            "ignored": 79
+          }
+        },
+        "Pedestrian": {
+          "gt": 29,
+          "invalid": 0,
+          "50": {
+            "ap": 0.002617001788284555,
+            "tp": 3,
+            "fp": 43818,
+            "fn": 26,
+            "ignored": 17
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 43821,
+            "fn": 29,
+            "ignored": 17
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-17",
+      "seq": "0011",
+      "group": 4,
+      "frames": 373,
+      "predictions": "a4f75265c5559d3d773de66a1296119509e6b4dcac424ab2886080dba4d864fe",
+      "inference_s": 12.481298099999094,
+      "scores": {
+        "Car": {
+          "gt": 2164,
+          "invalid": 0,
+          "50": {
+            "ap": 11.5771893937379,
+            "tp": 1189,
+            "fp": 38050,
+            "fn": 975,
+            "ignored": 926
+          },
+          "75": {
+            "ap": 1.5895777398163182,
+            "tp": 267,
+            "fp": 38934,
+            "fn": 1897,
+            "ignored": 964
+          }
+        },
+        "Pedestrian": {
+          "gt": 195,
+          "invalid": 0,
+          "50": {
+            "ap": 0.06233846983487492,
+            "tp": 20,
+            "fp": 57242,
+            "fn": 175,
+            "ignored": 83
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 57262,
+            "fn": 195,
+            "ignored": 83
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-17",
+      "seq": "0012",
+      "group": 4,
+      "frames": 78,
+      "predictions": "e34a9fbdeb868a910d9a1c0a0d9ed371e700c7afd5658540c131234fc9572587",
+      "inference_s": 2.4881487000000106,
+      "scores": {
+        "Car": {
+          "gt": 110,
+          "invalid": 0,
+          "50": {
+            "ap": 0.1572793944609987,
+            "tp": 15,
+            "fp": 4639,
+            "fn": 95,
+            "ignored": 0
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 4654,
+            "fn": 110,
+            "ignored": 0
+          }
+        },
+        "Pedestrian": {
+          "gt": 64,
+          "invalid": 0,
+          "50": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 14144,
+            "fn": 64,
+            "ignored": 50
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 14144,
+            "fn": 64,
+            "ignored": 50
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-17",
+      "seq": "0013",
+      "group": 5,
+      "frames": 340,
+      "predictions": "ac9b2a2482542abcf5f96f71d6f20c62ebd407e32550066091c324731a490480",
+      "inference_s": 10.821440599999505,
+      "scores": {
+        "Car": {
+          "gt": 22,
+          "invalid": 0,
+          "50": {
+            "ap": 0.5745916787476869,
+            "tp": 8,
+            "fp": 18041,
+            "fn": 14,
+            "ignored": 1995
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 18049,
+            "fn": 22,
+            "ignored": 1995
+          }
+        },
+        "Pedestrian": {
+          "gt": 900,
+          "invalid": 0,
+          "50": {
+            "ap": 20.730641158470494,
+            "tp": 583,
+            "fp": 64847,
+            "fn": 317,
+            "ignored": 6939
+          },
+          "75": {
+            "ap": 2.292097145542939,
+            "tp": 148,
+            "fp": 65211,
+            "fn": 752,
+            "ignored": 7010
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-17",
+      "seq": "0018",
+      "group": 6,
+      "frames": 339,
+      "predictions": "45295e4e0225a3e10a9366029deab9048eac8ec06cedb02f309db22ca806d9e0",
+      "inference_s": 10.300568499999144,
+      "scores": {
+        "Car": {
+          "gt": 1153,
+          "invalid": 0,
+          "50": {
+            "ap": 25.61032180632904,
+            "tp": 656,
+            "fp": 32710,
+            "fn": 497,
+            "ignored": 1628
+          },
+          "75": {
+            "ap": 6.589630764027864,
+            "tp": 287,
+            "fp": 32997,
+            "fn": 866,
+            "ignored": 1710
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 0,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 29410,
+            "fn": 0,
+            "ignored": 739
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 29410,
+            "fn": 0,
+            "ignored": 739
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-17",
+      "seq": "0019",
+      "group": 6,
+      "frames": 1059,
+      "predictions": "c91996b68c6658c03c4e4cc14e92aa0980cfa6c54b1b6c39123f42a3a739bd85",
+      "inference_s": 54.71123620000617,
+      "scores": {
+        "Car": {
+          "gt": 795,
+          "invalid": 0,
+          "50": {
+            "ap": 9.214559250843296,
+            "tp": 486,
+            "fp": 56904,
+            "fn": 309,
+            "ignored": 7319
+          },
+          "75": {
+            "ap": 2.3537308084237436,
+            "tp": 177,
+            "fp": 57145,
+            "fn": 618,
+            "ignored": 7387
+          }
+        },
+        "Pedestrian": {
+          "gt": 5874,
+          "invalid": 0,
+          "50": {
+            "ap": 29.496829493260663,
+            "tp": 4133,
+            "fp": 192132,
+            "fn": 1741,
+            "ignored": 22650
+          },
+          "75": {
+            "ap": 1.8105077803297065,
+            "tp": 963,
+            "fp": 194700,
+            "fn": 4911,
+            "ignored": 23252
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-17",
+      "seq": "0020",
+      "group": 7,
+      "frames": 837,
+      "predictions": "f2afbf4581535728e9a43b9b07e91594333f7c80101755eac9ada615f96c1ca9",
+      "inference_s": 28.370407999992494,
+      "scores": {
+        "Car": {
+          "gt": 3972,
+          "invalid": 0,
+          "50": {
+            "ap": 15.641950638920552,
+            "tp": 2067,
+            "fp": 48616,
+            "fn": 1905,
+            "ignored": 4214
+          },
+          "75": {
+            "ap": 1.482604496451903,
+            "tp": 573,
+            "fp": 49920,
+            "fn": 3399,
+            "ignored": 4404
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 0,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 62068,
+            "fn": 0,
+            "ignored": 1320
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 62068,
+            "fn": 0,
+            "ignored": 1320
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-29",
+      "seq": "0010",
+      "group": 3,
+      "frames": 294,
+      "predictions": "38a3d1d3385ed650a6ed9e34950531eec733431bb401e2785bfa1460d57f747c",
+      "inference_s": 6.628065300003527,
+      "scores": {
+        "Car": {
+          "gt": 461,
+          "invalid": 0,
+          "50": {
+            "ap": 21.64336828139617,
+            "tp": 406,
+            "fp": 19397,
+            "fn": 55,
+            "ignored": 160
+          },
+          "75": {
+            "ap": 1.022246006677568,
+            "tp": 75,
+            "fp": 19726,
+            "fn": 386,
+            "ignored": 162
+          }
+        },
+        "Pedestrian": {
+          "gt": 29,
+          "invalid": 0,
+          "50": {
+            "ap": 0.012438338615298824,
+            "tp": 4,
+            "fp": 67419,
+            "fn": 25,
+            "ignored": 81
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 67423,
+            "fn": 29,
+            "ignored": 81
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-29",
+      "seq": "0011",
+      "group": 4,
+      "frames": 373,
+      "predictions": "34c5cc22cd2fcd8141f9fa9cbe0777434d7ad943b2c08b3c76da147cbbf7611b",
+      "inference_s": 8.265796200005298,
+      "scores": {
+        "Car": {
+          "gt": 2164,
+          "invalid": 0,
+          "50": {
+            "ap": 9.801299359158994,
+            "tp": 1253,
+            "fp": 23927,
+            "fn": 911,
+            "ignored": 887
+          },
+          "75": {
+            "ap": 0.8147840752134856,
+            "tp": 263,
+            "fp": 24881,
+            "fn": 1901,
+            "ignored": 923
+          }
+        },
+        "Pedestrian": {
+          "gt": 195,
+          "invalid": 0,
+          "50": {
+            "ap": 0.23930332096823353,
+            "tp": 34,
+            "fp": 82737,
+            "fn": 161,
+            "ignored": 129
+          },
+          "75": {
+            "ap": 0.0003620106069107825,
+            "tp": 1,
+            "fp": 82770,
+            "fn": 194,
+            "ignored": 129
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-29",
+      "seq": "0012",
+      "group": 4,
+      "frames": 78,
+      "predictions": "c89cefd19a02d494fb2f2643568f70b48b8800c69ae164e98f70f11dfb18105e",
+      "inference_s": 1.6969226000014714,
+      "scores": {
+        "Car": {
+          "gt": 110,
+          "invalid": 0,
+          "50": {
+            "ap": 0.8495523815619332,
+            "tp": 33,
+            "fp": 2504,
+            "fn": 77,
+            "ignored": 137
+          },
+          "75": {
+            "ap": 0.0699430718321453,
+            "tp": 8,
+            "fp": 2529,
+            "fn": 102,
+            "ignored": 137
+          }
+        },
+        "Pedestrian": {
+          "gt": 64,
+          "invalid": 0,
+          "50": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 20538,
+            "fn": 64,
+            "ignored": 17
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 20538,
+            "fn": 64,
+            "ignored": 17
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-29",
+      "seq": "0013",
+      "group": 5,
+      "frames": 340,
+      "predictions": "31a667ba38e362db25c06cbacb74c648190b519926452668e9fb0ecaf4f70407",
+      "inference_s": 7.696828499995718,
+      "scores": {
+        "Car": {
+          "gt": 22,
+          "invalid": 0,
+          "50": {
+            "ap": 0.012755876814675332,
+            "tp": 3,
+            "fp": 8265,
+            "fn": 19,
+            "ignored": 1284
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 8268,
+            "fn": 22,
+            "ignored": 1284
+          }
+        },
+        "Pedestrian": {
+          "gt": 900,
+          "invalid": 0,
+          "50": {
+            "ap": 21.302288974735557,
+            "tp": 578,
+            "fp": 81004,
+            "fn": 322,
+            "ignored": 8263
+          },
+          "75": {
+            "ap": 1.1976765816130412,
+            "tp": 117,
+            "fp": 81394,
+            "fn": 783,
+            "ignored": 8334
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-29",
+      "seq": "0018",
+      "group": 6,
+      "frames": 339,
+      "predictions": "1bfd73689efbfd58f52f1fbfa95f9421832512caa8379041fe528e383cd568c5",
+      "inference_s": 7.654638199995134,
+      "scores": {
+        "Car": {
+          "gt": 1153,
+          "invalid": 0,
+          "50": {
+            "ap": 24.75965833419206,
+            "tp": 901,
+            "fp": 34091,
+            "fn": 252,
+            "ignored": 2176
+          },
+          "75": {
+            "ap": 4.563563348441447,
+            "tp": 269,
+            "fp": 34468,
+            "fn": 884,
+            "ignored": 2431
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 0,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 61444,
+            "fn": 0,
+            "ignored": 474
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 61444,
+            "fn": 0,
+            "ignored": 474
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-29",
+      "seq": "0019",
+      "group": 6,
+      "frames": 1059,
+      "predictions": "2918e3786f6ffa2654dc4a28ef4ff97c6e091128ca62b5f72568401eb0b38753",
+      "inference_s": 23.63961769999969,
+      "scores": {
+        "Car": {
+          "gt": 795,
+          "invalid": 0,
+          "50": {
+            "ap": 11.753181153617659,
+            "tp": 373,
+            "fp": 33515,
+            "fn": 422,
+            "ignored": 5411
+          },
+          "75": {
+            "ap": 1.1362088145200901,
+            "tp": 87,
+            "fp": 33767,
+            "fn": 708,
+            "ignored": 5445
+          }
+        },
+        "Pedestrian": {
+          "gt": 5874,
+          "invalid": 0,
+          "50": {
+            "ap": 24.21623483943193,
+            "tp": 3975,
+            "fp": 235099,
+            "fn": 1899,
+            "ignored": 27203
+          },
+          "75": {
+            "ap": 1.5679660562049096,
+            "tp": 757,
+            "fp": 237772,
+            "fn": 5117,
+            "ignored": 27748
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-29",
+      "seq": "0020",
+      "group": 7,
+      "frames": 837,
+      "predictions": "954efb8a6a2fbc913816d2d24bc233cba10bf83afb91aea82ef562d77a1cbcab",
+      "inference_s": 18.509560899999997,
+      "scores": {
+        "Car": {
+          "gt": 3972,
+          "invalid": 0,
+          "50": {
+            "ap": 15.344503037540811,
+            "tp": 2607,
+            "fp": 86227,
+            "fn": 1365,
+            "ignored": 6145
+          },
+          "75": {
+            "ap": 0.6571032764776752,
+            "tp": 609,
+            "fp": 88035,
+            "fn": 3363,
+            "ignored": 6335
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 1883,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 140718,
+            "fn": 0,
+            "ignored": 3032
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 140718,
+            "fn": 0,
+            "ignored": 3032
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-29",
+      "seq": "0010",
+      "group": 3,
+      "frames": 294,
+      "predictions": "7a3e20d917714797852256128d5d569acb56bc760ef51794f36ee48b80b305ee",
+      "inference_s": 44.727712799997335,
+      "scores": {
+        "Car": {
+          "gt": 461,
+          "invalid": 0,
+          "50": {
+            "ap": 26.181018708012072,
+            "tp": 385,
+            "fp": 19694,
+            "fn": 76,
+            "ignored": 175
+          },
+          "75": {
+            "ap": 2.4223615200264126,
+            "tp": 149,
+            "fp": 19929,
+            "fn": 312,
+            "ignored": 176
+          }
+        },
+        "Pedestrian": {
+          "gt": 29,
+          "invalid": 0,
+          "50": {
+            "ap": 0.0014743646095611261,
+            "tp": 2,
+            "fp": 30426,
+            "fn": 27,
+            "ignored": 41
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 30428,
+            "fn": 29,
+            "ignored": 41
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-29",
+      "seq": "0011",
+      "group": 4,
+      "frames": 373,
+      "predictions": "4b1f67bb1af2b950525d8e5e114ad42a64e2f4fd7a278525e9101f55666d9c59",
+      "inference_s": 64.48442040000373,
+      "scores": {
+        "Car": {
+          "gt": 2164,
+          "invalid": 0,
+          "50": {
+            "ap": 16.21839471654787,
+            "tp": 1243,
+            "fp": 37902,
+            "fn": 921,
+            "ignored": 942
+          },
+          "75": {
+            "ap": 1.2141993914285842,
+            "tp": 292,
+            "fp": 38812,
+            "fn": 1872,
+            "ignored": 983
+          }
+        },
+        "Pedestrian": {
+          "gt": 195,
+          "invalid": 0,
+          "50": {
+            "ap": 0.22779073804540506,
+            "tp": 34,
+            "fp": 49800,
+            "fn": 161,
+            "ignored": 80
+          },
+          "75": {
+            "ap": 0.0003236939958809939,
+            "tp": 2,
+            "fp": 49832,
+            "fn": 193,
+            "ignored": 80
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-29",
+      "seq": "0012",
+      "group": 4,
+      "frames": 78,
+      "predictions": "98ead5392ef190d6586811cabfe383fd48b81e34579e63626a70948bc218db7a",
+      "inference_s": 16.19641950000141,
+      "scores": {
+        "Car": {
+          "gt": 110,
+          "invalid": 0,
+          "50": {
+            "ap": 1.3665564436684243,
+            "tp": 20,
+            "fp": 4036,
+            "fn": 90,
+            "ignored": 34
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 4050,
+            "fn": 110,
+            "ignored": 40
+          }
+        },
+        "Pedestrian": {
+          "gt": 64,
+          "invalid": 0,
+          "50": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 14663,
+            "fn": 64,
+            "ignored": 79
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 14663,
+            "fn": 64,
+            "ignored": 79
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-29",
+      "seq": "0013",
+      "group": 5,
+      "frames": 340,
+      "predictions": "d7f755c89a0a809ba7186134eb915d0679a95c54bd099b5173cb7ca3afe76aca",
+      "inference_s": 63.498367299997426,
+      "scores": {
+        "Car": {
+          "gt": 22,
+          "invalid": 0,
+          "50": {
+            "ap": 0.16523482721236757,
+            "tp": 8,
+            "fp": 19683,
+            "fn": 14,
+            "ignored": 2286
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 19691,
+            "fn": 22,
+            "ignored": 2286
+          }
+        },
+        "Pedestrian": {
+          "gt": 900,
+          "invalid": 0,
+          "50": {
+            "ap": 23.348331721984636,
+            "tp": 626,
+            "fp": 52373,
+            "fn": 274,
+            "ignored": 6626
+          },
+          "75": {
+            "ap": 2.591130287508472,
+            "tp": 148,
+            "fp": 52770,
+            "fn": 752,
+            "ignored": 6707
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-29",
+      "seq": "0018",
+      "group": 6,
+      "frames": 339,
+      "predictions": "55031c60bc52cfbc1080cd572f70c7f73ca361c971fa3839f42d936cbf63449e",
+      "inference_s": 12.76522829999999,
+      "scores": {
+        "Car": {
+          "gt": 1153,
+          "invalid": 0,
+          "50": {
+            "ap": 25.362051429695743,
+            "tp": 656,
+            "fp": 23655,
+            "fn": 497,
+            "ignored": 1545
+          },
+          "75": {
+            "ap": 4.950262898013104,
+            "tp": 231,
+            "fp": 23995,
+            "fn": 922,
+            "ignored": 1630
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 0,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 18182,
+            "fn": 0,
+            "ignored": 610
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 18182,
+            "fn": 0,
+            "ignored": 610
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-29",
+      "seq": "0019",
+      "group": 6,
+      "frames": 1059,
+      "predictions": "1cc8e2f6bbe9412c0e0ea021bec5a4bdadc1419036abefcd0140d837835b20f1",
+      "inference_s": 38.33342859999968,
+      "scores": {
+        "Car": {
+          "gt": 795,
+          "invalid": 0,
+          "50": {
+            "ap": 12.382734109348299,
+            "tp": 463,
+            "fp": 53652,
+            "fn": 332,
+            "ignored": 7309
+          },
+          "75": {
+            "ap": 2.339461573921319,
+            "tp": 156,
+            "fp": 53879,
+            "fn": 639,
+            "ignored": 7389
+          }
+        },
+        "Pedestrian": {
+          "gt": 5874,
+          "invalid": 0,
+          "50": {
+            "ap": 31.7858053438526,
+            "tp": 4154,
+            "fp": 167238,
+            "fn": 1720,
+            "ignored": 24188
+          },
+          "75": {
+            "ap": 3.0373255296020853,
+            "tp": 1066,
+            "fp": 169676,
+            "fn": 4808,
+            "ignored": 24838
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-29",
+      "seq": "0020",
+      "group": 7,
+      "frames": 837,
+      "predictions": "302d72e569865256d20b3706273f82e5f70e814a63c70a120120a37c11373e59",
+      "inference_s": 25.22614700000088,
+      "scores": {
+        "Car": {
+          "gt": 3972,
+          "invalid": 0,
+          "50": {
+            "ap": 16.528236006401414,
+            "tp": 2223,
+            "fp": 52899,
+            "fn": 1749,
+            "ignored": 4211
+          },
+          "75": {
+            "ap": 1.8586745062955392,
+            "tp": 659,
+            "fp": 54252,
+            "fn": 3313,
+            "ignored": 4422
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 0,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 35611,
+            "fn": 0,
+            "ignored": 1013
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 35611,
+            "fn": 0,
+            "ignored": 1013
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-43",
+      "seq": "0010",
+      "group": 3,
+      "frames": 294,
+      "predictions": "7940e0407eb3bc02a185dc0db3dec71c7e44a8eb9dce799950e29a6c8c0c0ee2",
+      "inference_s": 6.387707300000102,
+      "scores": {
+        "Car": {
+          "gt": 461,
+          "invalid": 0,
+          "50": {
+            "ap": 21.887602105561793,
+            "tp": 427,
+            "fp": 26645,
+            "fn": 34,
+            "ignored": 304
+          },
+          "75": {
+            "ap": 0.9532071783523663,
+            "tp": 95,
+            "fp": 26977,
+            "fn": 366,
+            "ignored": 304
+          }
+        },
+        "Pedestrian": {
+          "gt": 29,
+          "invalid": 0,
+          "50": {
+            "ap": 0.0028252506779340354,
+            "tp": 4,
+            "fp": 59764,
+            "fn": 25,
+            "ignored": 196
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 59768,
+            "fn": 29,
+            "ignored": 196
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-43",
+      "seq": "0011",
+      "group": 4,
+      "frames": 373,
+      "predictions": "4098ed93a08d7fc9046b67c7fb843704be07775d8934150300bf754c1339509c",
+      "inference_s": 7.964423700000111,
+      "scores": {
+        "Car": {
+          "gt": 2164,
+          "invalid": 0,
+          "50": {
+            "ap": 12.853977917584993,
+            "tp": 1467,
+            "fp": 38342,
+            "fn": 697,
+            "ignored": 1224
+          },
+          "75": {
+            "ap": 0.5399787530550504,
+            "tp": 299,
+            "fp": 39462,
+            "fn": 1865,
+            "ignored": 1272
+          }
+        },
+        "Pedestrian": {
+          "gt": 195,
+          "invalid": 0,
+          "50": {
+            "ap": 0.08855237479287684,
+            "tp": 33,
+            "fp": 66191,
+            "fn": 162,
+            "ignored": 212
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 66224,
+            "fn": 195,
+            "ignored": 212
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-43",
+      "seq": "0012",
+      "group": 4,
+      "frames": 78,
+      "predictions": "130e786b2d8448bba6c2f69b345795c4ff772ec3b931dc9652ba31e755927dca",
+      "inference_s": 1.5569004000005862,
+      "scores": {
+        "Car": {
+          "gt": 110,
+          "invalid": 0,
+          "50": {
+            "ap": 2.0542160963162814,
+            "tp": 23,
+            "fp": 3392,
+            "fn": 87,
+            "ignored": 136
+          },
+          "75": {
+            "ap": 0.27865994146584466,
+            "tp": 6,
+            "fp": 3403,
+            "fn": 104,
+            "ignored": 142
+          }
+        },
+        "Pedestrian": {
+          "gt": 64,
+          "invalid": 0,
+          "50": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 19420,
+            "fn": 64,
+            "ignored": 184
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 19420,
+            "fn": 64,
+            "ignored": 184
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-43",
+      "seq": "0013",
+      "group": 5,
+      "frames": 340,
+      "predictions": "b4d1b802eec76878f9940f6efdb5d3735ecd2b963b9b1c5afb50ac6140b70544",
+      "inference_s": 7.000560499999381,
+      "scores": {
+        "Car": {
+          "gt": 22,
+          "invalid": 0,
+          "50": {
+            "ap": 0.1952317808228595,
+            "tp": 8,
+            "fp": 13928,
+            "fn": 14,
+            "ignored": 2127
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 13936,
+            "fn": 22,
+            "ignored": 2127
+          }
+        },
+        "Pedestrian": {
+          "gt": 900,
+          "invalid": 0,
+          "50": {
+            "ap": 23.415163783250627,
+            "tp": 596,
+            "fp": 72431,
+            "fn": 304,
+            "ignored": 8341
+          },
+          "75": {
+            "ap": 1.6241749496581752,
+            "tp": 134,
+            "fp": 72817,
+            "fn": 766,
+            "ignored": 8417
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-43",
+      "seq": "0018",
+      "group": 6,
+      "frames": 339,
+      "predictions": "6f1312ced5838c8497733d2dade616f5d6ed7e4705008c6adf5b52fc7ec5c2b7",
+      "inference_s": 7.306109999999933,
+      "scores": {
+        "Car": {
+          "gt": 1153,
+          "invalid": 0,
+          "50": {
+            "ap": 28.171371357926073,
+            "tp": 943,
+            "fp": 40902,
+            "fn": 210,
+            "ignored": 2611
+          },
+          "75": {
+            "ap": 4.08828157706338,
+            "tp": 256,
+            "fp": 41298,
+            "fn": 897,
+            "ignored": 2902
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 0,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 53725,
+            "fn": 0,
+            "ignored": 256
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 53725,
+            "fn": 0,
+            "ignored": 256
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-43",
+      "seq": "0019",
+      "group": 6,
+      "frames": 1059,
+      "predictions": "4d6d103ed4fda88535c29de9dede423a6965413f2b6075a9276f12cc54944f03",
+      "inference_s": 22.92041509999916,
+      "scores": {
+        "Car": {
+          "gt": 795,
+          "invalid": 0,
+          "50": {
+            "ap": 12.962043254179372,
+            "tp": 522,
+            "fp": 46654,
+            "fn": 273,
+            "ignored": 8681
+          },
+          "75": {
+            "ap": 0.6286336129484671,
+            "tp": 135,
+            "fp": 46974,
+            "fn": 660,
+            "ignored": 8748
+          }
+        },
+        "Pedestrian": {
+          "gt": 5874,
+          "invalid": 0,
+          "50": {
+            "ap": 25.654732019810965,
+            "tp": 3985,
+            "fp": 213618,
+            "fn": 1889,
+            "ignored": 25228
+          },
+          "75": {
+            "ap": 1.2126459474124953,
+            "tp": 736,
+            "fp": 216271,
+            "fn": 5138,
+            "ignored": 25824
+          }
+        }
+      }
+    },
+    {
+      "model": "tiny-43",
+      "seq": "0020",
+      "group": 7,
+      "frames": 837,
+      "predictions": "8a38c39c9bfbae2de9f70ad1b7e400d37cb6bbe39e431bd67088733dba309195",
+      "inference_s": 18.39867069999866,
+      "scores": {
+        "Car": {
+          "gt": 3972,
+          "invalid": 0,
+          "50": {
+            "ap": 17.625891142962743,
+            "tp": 2815,
+            "fp": 91134,
+            "fn": 1157,
+            "ignored": 6889
+          },
+          "75": {
+            "ap": 0.9957625575240263,
+            "tp": 604,
+            "fp": 93005,
+            "fn": 3368,
+            "ignored": 7229
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 0,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 134283,
+            "fn": 0,
+            "ignored": 2179
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 134283,
+            "fn": 0,
+            "ignored": 2179
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-43",
+      "seq": "0010",
+      "group": 3,
+      "frames": 294,
+      "predictions": "1e8e9a8e2497deca2f81e3788300741a3f57578147013bb5dbcb00ebccaa816d",
+      "inference_s": 9.142602499999555,
+      "scores": {
+        "Car": {
+          "gt": 461,
+          "invalid": 0,
+          "50": {
+            "ap": 17.2562600455502,
+            "tp": 344,
+            "fp": 23417,
+            "fn": 117,
+            "ignored": 108
+          },
+          "75": {
+            "ap": 0.9238771530277174,
+            "tp": 71,
+            "fp": 23690,
+            "fn": 390,
+            "ignored": 108
+          }
+        },
+        "Pedestrian": {
+          "gt": 29,
+          "invalid": 0,
+          "50": {
+            "ap": 0.012004433637490113,
+            "tp": 5,
+            "fp": 43705,
+            "fn": 24,
+            "ignored": 43
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 43710,
+            "fn": 29,
+            "ignored": 43
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-43",
+      "seq": "0011",
+      "group": 4,
+      "frames": 373,
+      "predictions": "6d1c3339347c67e539ed7368866ab4952ef61624e9d79aeb6a63d5b4899cef59",
+      "inference_s": 11.92463179999936,
+      "scores": {
+        "Car": {
+          "gt": 2164,
+          "invalid": 0,
+          "50": {
+            "ap": 17.028507074495394,
+            "tp": 1195,
+            "fp": 34372,
+            "fn": 969,
+            "ignored": 980
+          },
+          "75": {
+            "ap": 2.318766343709621,
+            "tp": 329,
+            "fp": 35199,
+            "fn": 1835,
+            "ignored": 1019
+          }
+        },
+        "Pedestrian": {
+          "gt": 195,
+          "invalid": 0,
+          "50": {
+            "ap": 0.027555726996937088,
+            "tp": 33,
+            "fp": 60690,
+            "fn": 162,
+            "ignored": 60
+          },
+          "75": {
+            "ap": 0.0006138245566652139,
+            "tp": 1,
+            "fp": 60722,
+            "fn": 194,
+            "ignored": 60
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-43",
+      "seq": "0012",
+      "group": 4,
+      "frames": 78,
+      "predictions": "82ff7ba17bb494daa9e4d3e79fa49871aeb620599ec333c152bc72ab9facd600",
+      "inference_s": 2.4129530000001296,
+      "scores": {
+        "Car": {
+          "gt": 110,
+          "invalid": 0,
+          "50": {
+            "ap": 0.028698522026115655,
+            "tp": 4,
+            "fp": 3565,
+            "fn": 106,
+            "ignored": 1
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 3569,
+            "fn": 110,
+            "ignored": 1
+          }
+        },
+        "Pedestrian": {
+          "gt": 64,
+          "invalid": 0,
+          "50": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 13973,
+            "fn": 64,
+            "ignored": 51
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 13973,
+            "fn": 64,
+            "ignored": 51
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-43",
+      "seq": "0013",
+      "group": 5,
+      "frames": 340,
+      "predictions": "0d232cec83784bdd564437f7b9a74a727c0dadee6a287f0b0d38c30dc569a167",
+      "inference_s": 11.041440799998895,
+      "scores": {
+        "Car": {
+          "gt": 22,
+          "invalid": 0,
+          "50": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 18484,
+            "fn": 22,
+            "ignored": 2123
+          },
+          "75": {
+            "ap": 0.0,
+            "tp": 0,
+            "fp": 18484,
+            "fn": 22,
+            "ignored": 2123
+          }
+        },
+        "Pedestrian": {
+          "gt": 900,
+          "invalid": 0,
+          "50": {
+            "ap": 21.211349517710463,
+            "tp": 607,
+            "fp": 63513,
+            "fn": 293,
+            "ignored": 6279
+          },
+          "75": {
+            "ap": 3.1397541169529086,
+            "tp": 166,
+            "fp": 63879,
+            "fn": 734,
+            "ignored": 6354
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-43",
+      "seq": "0018",
+      "group": 6,
+      "frames": 339,
+      "predictions": "e9236d6b6bec97d924401f2636b294dc6d3502500ad8dcde30e1891bc90d89ae",
+      "inference_s": 10.304283900001678,
+      "scores": {
+        "Car": {
+          "gt": 1153,
+          "invalid": 0,
+          "50": {
+            "ap": 23.571155106293524,
+            "tp": 669,
+            "fp": 22586,
+            "fn": 484,
+            "ignored": 1772
+          },
+          "75": {
+            "ap": 4.0242573398314345,
+            "tp": 271,
+            "fp": 22883,
+            "fn": 882,
+            "ignored": 1873
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 0,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 28566,
+            "fn": 0,
+            "ignored": 564
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 28566,
+            "fn": 0,
+            "ignored": 564
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-43",
+      "seq": "0019",
+      "group": 6,
+      "frames": 1059,
+      "predictions": "ca79e2f0a9ce714a8a4d1e757e2f845e45b6fc25b86a78426d24828a560b6712",
+      "inference_s": 34.10502230000077,
+      "scores": {
+        "Car": {
+          "gt": 795,
+          "invalid": 0,
+          "50": {
+            "ap": 9.660310411781216,
+            "tp": 463,
+            "fp": 52363,
+            "fn": 332,
+            "ignored": 5726
+          },
+          "75": {
+            "ap": 1.7979517143052188,
+            "tp": 125,
+            "fp": 52652,
+            "fn": 670,
+            "ignored": 5775
+          }
+        },
+        "Pedestrian": {
+          "gt": 5874,
+          "invalid": 0,
+          "50": {
+            "ap": 33.85839943232129,
+            "tp": 4193,
+            "fp": 193352,
+            "fn": 1681,
+            "ignored": 24695
+          },
+          "75": {
+            "ap": 3.2190070113036513,
+            "tp": 1090,
+            "fp": 195834,
+            "fn": 4784,
+            "ignored": 25316
+          }
+        }
+      }
+    },
+    {
+      "model": "yolo-43",
+      "seq": "0020",
+      "group": 7,
+      "frames": 837,
+      "predictions": "4409b1a8170ed180b70513e24141987d0a1b1e20caa022f55ea9f34d5ce72d49",
+      "inference_s": 24.803856600000813,
+      "scores": {
+        "Car": {
+          "gt": 3972,
+          "invalid": 0,
+          "50": {
+            "ap": 16.090590733750606,
+            "tp": 1965,
+            "fp": 50705,
+            "fn": 2007,
+            "ignored": 3687
+          },
+          "75": {
+            "ap": 1.6024075690853339,
+            "tp": 633,
+            "fp": 51904,
+            "fn": 3339,
+            "ignored": 3820
+          }
+        },
+        "Pedestrian": {
+          "gt": 0,
+          "invalid": 0,
+          "50": {
+            "ap": null,
+            "tp": 0,
+            "fp": 63678,
+            "fn": 0,
+            "ignored": 1450
+          },
+          "75": {
+            "ap": null,
+            "tp": 0,
+            "fp": 63678,
+            "fn": 0,
+            "ignored": 1450
+          }
+        }
+      }
+    }
+  ]
+}

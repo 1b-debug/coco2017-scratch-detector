@@ -1,5 +1,11 @@
 # COCO → KITTI Tracking · road-user detection
 
+[Full results / 全量结果](../results/paired/tables.md) · [Counts, hashes / 计数与摘要](../results/paired/receipts.json)
+
+七段正式序列共 3,320 帧。汽车宏平均 AP50 的三组配对差为 +1.170、−2.006、+1.731，均值 +0.298。重采样 5 个地理组，95% 区间 [−0.481, +1.242]。两个方向均未达到预注册胜出条件。0018、0020 没有合格行人，表中保留误报计数。预训练模型的汽车 AP50 为 54.789，单列。
+
+For the 12-frame pilot, reuse the private PyTorch references produced below. Run `python -m kitti_transfer.metric_parity ../../experiments/coco-v1/coco-v1-tiny-12000-s17/final.onnx ../../data/kitti/training ../../experiments/transfer-pilot/new-reference`. Both paths produced identical AP and counts. Pedestrian AP50 was 8.587 with 4 matches and 2,244 false positives. Car AP was undefined with 1,016 false positives. The very low threshold is used for ranking. These pilot counts have no formal inferential role.
+
 [Protocol / 预注册](protocol.md) · [Scoring / 计分](score.py) · [Parity / 双后端核验](parity.py)
 
 此处检验 COCO 六类自训模型迁移到左目图像后的二维 AP。定义见协议。跨域类别只保留汽车和行人。Cyclist 为人车组合，按协议在行人任务中忽略其区域。自训 TinyDet 和 YOLO11n 共用 12,000 图、3,000 更新、384 像素输入，官方预训练模型单列。旗舰的历史六类权重用于双目三维跟踪，两条实验有不同的模型和输入规格。

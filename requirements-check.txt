@@ -1,0 +1,8 @@
+-r requirements-cpu.txt
+pytest==9.2.0
+ruff==0.17.7
+onnx==1.16.2
+protobuf==7.37.0
+flatbuffers==26.12.11
+sympy==1.14.0
+packaging==26.2
