@@ -20,7 +20,13 @@ from training_pool import digest
 
 
 def evaluate_arm(
-    data: Path, weights: Path, output: Path, split: str, official: bool, replay: bool
+    data: Path,
+    weights: Path,
+    output: Path,
+    split: str,
+    official: bool,
+    replay: bool,
+    prefix: bool = False,
 ) -> dict:
     manifest = json.loads((data / "scale/manifest.json").read_bytes())
     labels = data / "annotations/instances_val2017.json"
@@ -47,6 +53,12 @@ def evaluate_arm(
         "official": official,
         "size": 384,
     }
+    detector_class = PairedDetector
+    if prefix:
+        from prefix_inference import PairedDetector as PrefixDetector
+
+        detector_class = PrefixDetector
+        provenance["decoder"] = "official" if official else "ranked-prefix-v1"
     if replay:
         report = json.loads((output / "result.json").read_bytes())
         if (
@@ -59,7 +71,7 @@ def evaluate_arm(
         cv2.setNumThreads(1)
         start = perf_counter()
         detector = (
-            Detector(weights, 384, "cpu") if official else PairedDetector(weights)
+            Detector(weights, 384, "cpu") if official else detector_class(weights)
         )
         categories = {
             i: by_name[name] for i, name in detector.names.items() if name in by_name
@@ -130,4 +142,5 @@ if __name__ == "__main__":
     cli.add_argument("--split", choices=("development", "evaluation"), required=True)
     cli.add_argument("--official", action="store_true")
     cli.add_argument("--replay", action="store_true")
+    cli.add_argument("--prefix", action="store_true")
     print(evaluate_arm(**vars(cli.parse_args()))["scores"])
