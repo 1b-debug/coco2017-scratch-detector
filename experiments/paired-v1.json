@@ -1,0 +1,6 @@
+{
+  "size": 384, "steps": 3000, "batch": 16, "warmup": 150,
+  "lr": 0.001, "final_fraction": 0.05, "decay": 0.0005, "save": 250,
+  "seeds": [17, 29, 43],
+  "arms": [["tiny", 2400], ["tiny", 12000], ["yolo", 12000], ["small", 12000], ["light", 12000], ["joint", 12000]]
+}

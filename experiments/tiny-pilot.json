@@ -1,0 +1,1 @@
+{"size":384,"steps":60,"batch":16,"warmup":10,"lr":0.001,"final_fraction":0.1,"decay":0.0005,"save":30}
