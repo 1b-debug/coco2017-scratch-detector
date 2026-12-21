@@ -1,4 +1,4 @@
-"""Verify recorded replacement draws and compare paired COCO sampling runs."""
+"""核验有放回抽样记录，配对比较不同的 COCO 采样实验。"""
 
 from argparse import ArgumentParser
 from hashlib import sha256 as digest
@@ -197,7 +197,7 @@ def main():
     parser.add_argument('--data', type=Path, default=ROOT / 'data')
     parser.add_argument('--pool', type=Path, default=POOL_PATH)
     parser.add_argument('--output', type=Path, default=ROOT / 'results/sampling')
-    parser.add_argument('--replay-public', action='store_true', help='Recompute published draws, deltas and demo without weights')
+    parser.add_argument('--replay-public', action='store_true', help='无需权重即可复算已公开的抽样记录、差值与演示结果')
     args = parser.parse_args()
     report = replay_public(args) if args.replay_public else collect(args)
     render_cases(report, args.output / 'cases.svg')

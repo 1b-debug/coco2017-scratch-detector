@@ -1,4 +1,4 @@
-"""Build deterministic six-class COCO train/validation subsets for YOLO."""
+"""为 YOLO 构建可复现的六类 COCO 训练与验证子集。"""
 
 from argparse import ArgumentParser
 from collections import Counter, defaultdict

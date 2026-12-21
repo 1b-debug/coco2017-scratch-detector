@@ -1,4 +1,4 @@
-"""Evaluate a COCO-pretrained detector at two input sizes on val2017."""
+"""在 val2017 上用两种输入尺寸评估 COCO 预训练检测器。"""
 
 from argparse import ArgumentParser
 import hashlib
@@ -111,8 +111,8 @@ def main():
     parser.add_argument("--weights", type=Path, default=ROOT / "weights" / "yolo11n.onnx")
     parser.add_argument("--sizes", type=int, nargs=2, default=(640, 960), metavar=("FIRST", "SECOND"))
     parser.add_argument("--device", choices=("auto", "cpu", "dml"), default="auto")
-    parser.add_argument("--limit", type=int, help="Evaluate the first N sorted COCO image IDs")
-    parser.add_argument("--output", type=Path, help="Directory for metrics, predictions and examples")
+    parser.add_argument("--limit", type=int, help="按 COCO 图像编号排序后评估前 N 张")
+    parser.add_argument("--output", type=Path, help="指标、预测与示例的输出目录")
     args = parser.parse_args()
 
     if args.limit is not None and args.limit <= 0:

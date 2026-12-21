@@ -1,4 +1,4 @@
-name: CPU checks
+name: CPU 测试与公开成绩复核
 on: [push, pull_request]
 permissions:
   contents: read

@@ -1,19 +1,21 @@
 # COCO 2017 自训边界框检测
 
-[English](README.en.md) · [复现实验](docs/reproduce.md) · [完整成绩与失败案例](results/paired/tables.md) · [来源与许可](LICENSE.md)
+[版本记录与附件校验](CHANGELOG.md)
+
+[技术报告](docs/report.md) · [演示视频](results/demo.mp4) · [复现实验](docs/reproduce.md) · [完整成绩与失败案例](results/paired/tables.md) · [来源与许可](LICENSE.md)
 
 ## 自建检测器能靠更细的特征图改善小目标 AP 吗？
 
 用 PyTorch 实现 [TinyDet](tinydet/model.py)，从随机权重开始。六组对照均训练三个种子，每组每种子在 384 像素下更新 3,000 步、看过 48,000 张次。下表是既有 4,500 张复评图的六类均值，AP 用百分制点数，时延为三次 CPU 单图中位数的均值。独立的官方预训练 YOLO11n 参考为 **33.833 AP**，先对 80 类解码再保留六类，不参加同预算排序。
 
-|模型 / Model|训练图 / Images|AP|AP small|P50 ms|
+|模型|训练图|AP|小目标 AP|P50 ms|
 |---|---:|---:|---:|---:|
 |TinyDet|2,400|1.751|0.366|34.330|
 |TinyDet|12,000|2.830|0.889|24.409|
 |YOLO11n|12,000|3.971|0.778|36.589|
-|TinyDet + stride 4|12,000|2.954|0.810|54.703|
-|TinyDet + depthwise|12,000|0.905|0.204|32.708|
-|TinyDet + both|12,000|0.983|0.194|61.244|
+|TinyDet + 步长 4|12,000|2.954|0.810|54.703|
+|TinyDet + 深度可分离卷积|12,000|0.905|0.204|32.708|
+|TinyDet + 两项改动|12,000|0.983|0.194|61.244|
 
 扩大训练池后 AP 增加 1.079 点。增加步长 4 检测头后，总 AP 增加 0.124 点，小目标 AP 反而下降 0.078 点，三个配对差值分别为 −0.395、+0.210、−0.050，未达到[预设标准](docs/paired-v1.md)。开发图 3255 的行人得到恢复，图 17627 的汽车又被漏掉。单阈值下增加命中不保证整个精确率与召回率曲线改善。深度可分离卷积把参数从 972,369 降至 172,625，实际时延未达标。并发负载影响时延，不能推断部署时一定更快或更慢。
 
@@ -71,7 +73,7 @@ python predict_one.py tiny-12000-s17.onnx data/val2017/000000003255.jpg --minimu
 
 开发集小目标 AP 两次均提高。4,500 图复评上的结果支持重采样增加曝光和固定门槛下减少漏检，尚不足以支持稳定提高 AP_small。原有划分评估过这些图像。 [训练池统计](results/sampling/pool.json) · [短基线和续跑试验](results/sampling/preflight.json)
 
-Ultralytics 提供 YOLO11n 架构与训练基础，COCOeval 计算指标。项目实现了采样配对、逐批图像 ID 校验、曝光统计和匹配诊断。Codex 协助编写、运行和核对实验。
+Ultralytics 提供 YOLO11n 架构与训练基础，COCOeval 计算指标。项目实现了采样配对、逐批图像 ID 校验、曝光统计和匹配诊断。
 
 ## 历史实验 · 从随机初始化训练
 
@@ -186,6 +188,6 @@ py -3.11 -m venv .venv
 
 ## 实现与来源
 
-项目代码负责 COCO 子集划分、标注转换、训练步数调度、checkpoint 审计、ONNX 推理预处理与解码、案例提取和作图。Ultralytics 提供 YOLO11n 网络与训练基础实现，ONNX Runtime 执行推理，COCO API 计算 AP。Codex 协助编写代码、运行实验、核对结果和整理文档。
+项目代码负责 COCO 子集划分、标注转换、训练步数调度、checkpoint 审计、ONNX 推理预处理与解码、案例提取和作图。Ultralytics 提供 YOLO11n 网络与训练基础实现，ONNX Runtime 执行推理，COCO API 计算 AP。
 
 [COCO 数据集与任务](https://cocodataset.org/#home) · [COCO 评测 API](https://github.com/cocodataset/cocoapi) · [Ultralytics YOLO11](https://docs.ultralytics.com/models/yolo11/)

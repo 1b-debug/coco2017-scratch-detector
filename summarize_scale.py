@@ -1,4 +1,4 @@
-"""Verify paired training and evaluation records, then publish compact experiment artifacts."""
+"""核验配对训练和评估记录，导出精简实验结果。"""
 
 from argparse import ArgumentParser
 import csv

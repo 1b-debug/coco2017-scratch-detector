@@ -1,4 +1,4 @@
-"""Find matched-image examples in the development resolution sweep."""
+"""在开发集的分辨率实验中查找同图对照案例。"""
 
 from argparse import ArgumentParser
 from collections import defaultdict

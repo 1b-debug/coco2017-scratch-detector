@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img">
-<title>Small-object AP change with an extra stride-4 head</title>
+<title>增设步长 4 分支后的小目标 AP 变化</title>
 <rect width="760" height="245" fill="white"/>
 <g font-family="Arial,sans-serif" font-size="17" fill="#16374b">
-<text x="30" y="34" font-size="21" font-weight="bold">Small-object AP · stride 4 added to TinyDet</text>
-<text x="30" y="61">12,000 training images / 4,500 evaluation images / change in AP points</text>
+<text x="30" y="34" font-size="21" font-weight="bold">TinyDet 增设步长 4 分支后的小目标 AP 变化</text>
+<text x="30" y="61">训练 12,000 张，复评 4,500 张，单位为 AP 点</text>
 <path d="M470 78V214" stroke="#8098a4"/>
-<text x="30" y="104">Seed 17</text>
+<text x="30" y="104">种子 17</text>
 <rect x="193.47" y="88" width="276.53" height="20" fill="#ac4c26"/>
 <text x="720" y="104" text-anchor="end">-0.395</text>
-<text x="30" y="150">Seed 29</text>
+<text x="30" y="150">种子 29</text>
 <rect x="470.00" y="134" width="146.95" height="20" fill="#00746c"/>
 <text x="720" y="150" text-anchor="end">+0.210</text>
-<text x="30" y="196">Seed 43</text>
+<text x="30" y="196">种子 43</text>
 <rect x="435.10" y="180" width="34.90" height="20" fill="#ac4c26"/>
 <text x="720" y="196" text-anchor="end">-0.050</text>
 <text x="470" y="234" text-anchor="middle">0</text>

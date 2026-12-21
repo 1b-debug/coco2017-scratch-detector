@@ -1,4 +1,4 @@
-"""Train YOLO11n from its architecture YAML and export the best checkpoint."""
+"""根据架构 YAML 从零训练 YOLO11n，导出最佳检查点。"""
 
 from argparse import ArgumentParser
 import hashlib

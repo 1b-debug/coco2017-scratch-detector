@@ -6,18 +6,18 @@
 
 只用 KITTI Tracking 训练部分左彩色相机。开发只用 0000 前 12 帧试接线。正式评估 0010、0011、0012、0013、0018、0019、0020 共 3,320 帧，在旗舰 M3 复核冻结后一次执行。固定旗舰 configs/split.json 的 SHA-256 为 `1ff7c70a595eb03e31f8612c189a50460af4fd5f222188813a3f27582e403599`。不按评测结果调阈值。任一源摘要不符、输入不完整、非有限数时停止，保留失败尝试。无新训练。
 
-## Frozen endpoints
+## 冻结模型
 
-Use paired-v1 TinyDet and YOLO11n endpoints at update 3,000 on 12,000 COCO train2017 images, seeds 17, 29, 43. No KITTI fine tuning. Keep the official COCO-pretrained YOLO11n ONNX separate and descriptive. The historical six-class 640-pixel YOLO used in the flagship pipeline is outside this comparison. Both COCO validation partitions have prior use. COCO and KITTI have different acquisition processes but no exhaustive external pretraining overlap audit is available. This experiment cannot establish independent generalization for the official weights or independence of Raw drives.
+paired-v1 采用 12,000 张 COCO 训练图，TinyDet 和 YOLO11n 均取第 3,000 步，种子 17、29、43。无 KITTI 微调，官方预训练模型单列，旧跟踪项目 640 像素六类模型不参加。COCO 验证划分已使用。两个数据集采集不同，但未穷尽核验预训练重叠，不能确认官方权重独立泛化或原始车程相互独立。
 
-Use CPU ONNX Runtime, four intra-op threads, batch one, 384-pixel letterbox, score cutoff 0.001, class-aware NMS 0.70 and global cap 300 before filtering. TinyDet uses the verified ranked-prefix decoder. Official decoding uses all 80 categories. Map only car to Car and person to Pedestrian. Other output categories do not vote. KITTI Cyclist combines rider and vehicle, so do not map it to bicycle or score person detections on its annotated region as ordinary pedestrians.
+CPU ONNX Runtime 算子内四线程，批量 1，等比补边至 384，分数下限 0.001，分类别 NMS 0.70，过滤前全局上限 300。TinyDet 用已验证前缀解码，官方模型解码 80 类。仅映射 car→Car、person→Pedestrian。Cyclist 同时含人和车，不映射为自行车，其区域不作普通行人计分。
 
-## Internal 2D AP
+## 内部二维 AP
 
-Sort predictions by decreasing score, with frame and output order breaking ties. Within each frame, greedily match the highest continuous pixel IoU among unused eligible same-class targets at IoU ≥0.50 or ≥0.75. Equal IoUs follow label order. Eligible means truncation 0, occlusion 0–2 and height >25 px. Unmatched predictions are ignored if height ≤25 px, if IoU ≥0.5 with an excluded same-class box, a Van for Car or a Person_sitting or Cyclist for Pedestrian, or if more than half the prediction area intersects any DontCare. Ignored regions have unlimited capacity. Invalid zero-area boxes after clipping are dropped and counted. Otherwise count false positives, including duplicate detections. AP is 100 times mean interpolated precision at 101 recall points from 0 to 1. No eligible GT gives null AP and an explicit FP count. Exclude only these nulls from macro means. This local protocol differs from both the KITTI leaderboard and COCOeval.
+按分数降序，平分按帧与输出顺序。帧内在未用合格同类真值中贪心选连续像素 IoU 最大者，阈值为 0.50 或 0.75，平局按标签顺序。合格条件为截断 0、遮挡 0 至 2、高度超过 25 像素。未匹配预测满足任一条件即忽略，即高不超过 25 像素，与不合格同类或汽车任务的 Van、行人任务的 Person_sitting 或 Cyclist 的 IoU 至少 0.5，或任何 DontCare 覆盖预测面积过半。忽略区域不限次数。裁剪后零面积框剔除并计数。其余含重复检测均计误报。AP 为召回率 0 到 1 共 101 点的插值精度均值乘 100。无合格真值时 AP 为空，另报误报数，宏平均只剔除空值。与 KITTI 榜单及 COCOeval 口径不同。
 
-Each bootstrap replicate samples five geographic groups with replacement and includes every eligible sequence in each sampled group once per occurrence. The within-replicate mean weights each included sequence equally. Draws with no eligible sequence are counted in discarded and excluded from the interval. Empty-sequence false positives remain in the sequence reports.
+每次有放回抽取五个地理组。组每出现一次，纳入组内所有合格序列一次，序列等权。没有合格序列的抽样计入丢弃数，排除在区间之外。空序列保留误报。
 
-## Checks
+## 核对
 
-Before formal use, compare seed 17 TinyDet on development frames 0–11. Check raw outputs within 0.0002 absolute plus 0.0001 relative and decoded classes exactly, scores within 0.0001, padded corners within 0.02 pixels after reordering by same-class geometry if needed. Retain discrepancies and explain any failures before proceeding. Run 49 detector-sequence pairs once, saving per-frame predictions and hashes. Pilot determines the runtime estimate. No raw images or label files are redistributed.
+正式使用前以种子 17 的 TinyDet 核对开发帧 0 至 11。原始输出绝对容差 0.0002 加相对容差 0.0001，类别完全一致，分数容差 0.0001，补边后角点容差 0.02 像素，必要时按同类几何重新对齐。保留差异，失败先解释。按试跑估算耗时，49 个模型与序列组合各运行一次，保存逐帧预测和摘要，不再分发原图或标注。

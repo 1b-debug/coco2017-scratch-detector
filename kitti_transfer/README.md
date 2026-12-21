@@ -1,33 +1,35 @@
-# COCO → KITTI Tracking · road-user detection
+# COCO → KITTI Tracking 道路目标检测
 
-[Full results / 全量结果](../results/paired/tables.md) · [Counts, hashes / 计数与摘要](../results/paired/receipts.json)
+[全量结果](../results/paired/tables.md) · [计数与摘要](../results/paired/receipts.json)
 
 七段正式序列共 3,320 帧。汽车宏平均 AP50 的三组配对差为 +1.170、−2.006、+1.731，均值 +0.298。重采样 5 个地理组，95% 区间 [−0.481, +1.242]。两个方向均未达到预注册胜出条件。0018、0020 没有合格行人，表中保留误报计数。预训练模型的汽车 AP50 为 54.789，单列。
 
-For the 12-frame pilot, reuse the private PyTorch references produced below. Run `python -m kitti_transfer.metric_parity ../../experiments/coco-v1/coco-v1-tiny-12000-s17/final.onnx ../../data/kitti/training ../../experiments/transfer-pilot/new-reference`. Both paths produced identical AP and counts. Pedestrian AP50 was 8.587 with 4 matches and 2,244 false positives. Car AP was undefined with 1,016 false positives. The very low threshold is used for ranking. These pilot counts have no formal inferential role.
+前 12 帧试跑复用下方 PyTorch 参考。行人命中 4 次、误报 2,244 次，汽车误报 1,016 次。低阈值只为排序，试跑不参与正式推断。
 
-[Protocol / 预注册](protocol.md) · [Scoring / 计分](score.py) · [Parity / 双后端核验](parity.py)
+[预注册](protocol.md) · [计分](score.py) · [双后端核验](parity.py)
 
 此处检验 COCO 六类自训模型迁移到左目图像后的二维 AP。定义见协议。跨域类别只保留汽车和行人。Cyclist 为人车组合，按协议在行人任务中忽略其区域。自训 TinyDet 和 YOLO11n 共用 12,000 图、3,000 更新、384 像素输入，官方预训练模型单列。旗舰的历史六类权重用于双目三维跟踪，两条实验有不同的模型和输入规格。
 
-Use Python 3.11 with the CPU runtime of the paired COCO benchmark. Get [KITTI Tracking](https://www.cvlibs.net/datasets/kitti/eval_tracking.php) left colour training images and training labels subject to the dataset's terms. Use the split file from the companion tracking repository and locally produced paired-v1 endpoints. Preserve the exact split file bytes including LF. The official baseline uses the COCO-trained YOLO11n ONNX file identified by the digest in __main__.py. Review Ultralytics license terms before reuse. Raw input, checkpoints and per-frame results remain local.
+使用 Python 3.11 与 COCO 评测 CPU 环境。依条款获取[KITTI 跟踪](https://www.cvlibs.net/datasets/kitti/eval_tracking.php)训练左彩图与标签，使用配套跟踪仓库的划分文件，保留原始 LF 字节。自行生成 paired-v1 模型，官方 YOLO11n ONNX 摘要见 `__main__.py`。复用前核实上游授权，输入、检查点和逐帧结果留在本地。
 
-## Run from the detector repository
+## 在检测仓库根目录执行
 
-Examples assume the five technical repositories live side by side, a shared data and experiments directory sits one level above their parent and an external weights directory contains the official model. Adjust the paths for a standalone checkout.
+历史逐帧复算会校验协议文件本身。若持有原始运行目录，请另行检出 `423217081f32c0f3393dd8d66f80d1ddb69e5ee5` 并遵守 .gitattributes 的换行约定。原协议 SHA-256 为 `b95cb50c45337b75694b55e4c13be75b3eb152146cf60784d8625469d309d63f`。本版中文译文改变了文件摘要，新评测请用新目录。公开汇总复算仍在当前版本运行 `python replay_public.py`。
+
+示例按技术仓库并列、父目录上层存放共享数据与实验目录、官方模型单独存放的结构编写，独立检出时调整路径。
 
 ```text
 python -m pytest -q kitti_transfer
 python -m kitti_transfer pilot ../../data/kitti/training ../robust-multisensor-tracking/configs/split.json ../../experiments/coco-v1 ../../../coco2017/weights/yolo11n.onnx ../../experiments/transfer-pilot/new
 ```
 
-After freezing the study, replace pilot with evaluation and use a fresh destination. The evaluation command processes seven full sequences and seven endpoints. Repeating a command verifies completed pairs, then resumes missing pairs in new attempt files. Only one process may write to a destination. Add `--replay` to recompute from saved predictions and labels without calling the detector. This verifies prediction digests and scores. It does not rerun image preprocessing. Budget 15–35 CPU minutes based on short development checks, including image decoding, compression and evaluation. Reserve 1 GiB of output space above the disk guard. Throughput depends on competing jobs.
+冻结后将 pilot 改成 evaluation 并指定新目录。七个模型各处理七条完整序列。重复命令会核验已完成配对，在新尝试文件中续跑缺项。同一目录只能有一个写入进程。追加 `--replay` 从预测和标签复算，核查预测摘要和评分，不重跑预处理与检测。试跑估算 CPU 需 15 至 35 分钟，含读图、压缩和评估，受并发影响。磁盘余量下限外预留 1 GiB。
 
-`summary.json` lists sequence records under results. Each includes AP50 and AP75 in points, usable targets, matches, misses, false positives, ignored and invalid predictions. The evaluation summary includes paired deltas in seed order 17, 29, 43, empty sequences, discarded bootstrap samples and intervals. A null AP never stands for a zero. The low 0.001 score threshold retains detections for the precision–recall curve, so these FP totals are unsuitable for deployment threshold claims.
+`summary.json` 的 results 按序列列出 AP50、AP75、有效真值、命中、漏检、误报、忽略和无效预测。另含种子 17、29、43 的配对差、空序列、舍弃抽样数和区间。空 AP 不计作零。0.001 分数下限用于精确率与召回率曲线，误报总数不能代表部署阈值表现。
 
-## Development checks / 开发实测
+## 开发实测
 
-用同一批参考张量和导出文件复算，行人 AP50 为 8.587 点，汽车无有效真值。两种后端在两个阈值的计数和 AP 均一致。The following check replays both backends on 12 pilot frames with exact AP and count equality. Only four pedestrian instances qualify, so this tests implementation consistency.
+两后端对 12 帧的行人 AP50 均为 8.587 点，两个阈值下的计数和 AP 均相同。
 
 ```sh
 python -m kitti_transfer.metric_parity ../../experiments/coco-v1/coco-v1-tiny-12000-s17/final.onnx ../../data/kitti/training ../../experiments/transfer-pilot/reference02
@@ -35,11 +37,11 @@ python -m kitti_transfer.metric_parity ../../experiments/coco-v1/coco-v1-tiny-12
 
 序列 0000 前 12 帧只有 4 个符合本协议的行人真值实例，没有合格汽车真值。汽车 AP 返回空值，三组仍列出误报。两次试跑及第二次的离线复算均保留这些计数。样本过少，不能据此排列模型优劣。开发运行的 12 帧累计推理耗时分别为 TinyDet 0.201 秒、自训 YOLO11n 0.344 秒、官方 YOLO11n 0.302 秒。未预热，排除文件读取，不能与正式 COCO 计时合并。
 
-The parity utility is tied to the exact audited local pilot checkpoint because it reads a full training checkpoint. Run the first command in the training environment with CPU PyTorch and the second in the CPU ONNX environment with SciPy. Only use the original audited checkpoint. The output folder stores private image tensors.
+核验工具读取完整训练检查点，只可用已审计的原版文件。第一条命令在训练环境用 CPU PyTorch，第二条在装有 SciPy 的 CPU ONNX 环境。输出目录含非公开图像张量。
 
 ```text
 python -m kitti_transfer.parity torch ../../experiments/coco-v1/coco-v1-tiny-12000-s17 ../../data/kitti/training ../../experiments/transfer-pilot/new-reference
 python -m kitti_transfer.parity onnx ../../experiments/coco-v1/coco-v1-tiny-12000-s17 ../../data/kitti/training ../../experiments/transfer-pilot/new-reference
 ```
 
-Two independent runs yielded identical parity reports. All 12 preprocessed tensors matched exactly. Maximum absolute errors were 1.3352e−5 for raw heads, 6.1036e−5 pixels for corners and 5.3645e−7 for scores. The 3,600 matched predictions agreed on class. Two swapped rank positions, so decoded lists should be compared by assignment with tolerances rather than by byte identity.
+两次独立核验报告一致。12 个预处理张量完全相同。原始检测头、角点像素与分数最大绝对误差依次为 1.3352e−5、6.1036e−5、5.3645e−7。3,600 个匹配预测类别一致，两项排名互换，需按匹配与容差核对。

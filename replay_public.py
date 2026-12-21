@@ -57,9 +57,9 @@ def replay(report: dict) -> str:
     )
     summary = summarize(records, SEEDS)
     rows = [
-        "## KITTI · sequence macro AP / 序列宏平均",
+        "## KITTI · 序列宏平均",
         "",
-        "|Model|Car50|Car75|Pedestrian50|Pedestrian75|",
+        "|模型|Car50|Car75|Pedestrian50|Pedestrian75|",
         "|---|---:|---:|---:|---:|",
     ]
     for model in models:
@@ -73,9 +73,9 @@ def replay(report: dict) -> str:
     rows.extend(
         [
             "",
-            "TinyDet − YOLO11n · 95% geographic group bootstrap / 地理组重采样",
+            "TinyDet − YOLO11n · 95% 地理组重采样",
             "",
-            "|Endpoint|17|29|43|Mean|95%|Discarded|",
+            "|指标|17|29|43|均值|95%|丢弃次数|",
             "|---|---:|---:|---:|---:|---:|---:|",
         ]
     )
@@ -87,9 +87,9 @@ def replay(report: dict) -> str:
     rows.extend(
         [
             "",
-            "### Per sequence / 逐序列",
+            "### 逐序列",
             "",
-            "|Model|Seq|Car50|Car75|Pedestrian50|Pedestrian75|",
+            "|模型|序列|Car50|Car75|Pedestrian50|Pedestrian75|",
             "|---|---|---:|---:|---:|---:|",
         ]
     )
@@ -112,7 +112,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--details",
         type=Path,
-        help="export all per-seed differences and intervals to a new file",
+        help="将各随机种子的差值和区间导出至新文件",
     )
     parser.add_argument(
         "--pack", type=Path, nargs=3, metavar=("FULL", "TRANSFER", "OUT")
@@ -134,7 +134,7 @@ if __name__ == "__main__":
             table == (out / "tables.md").read_text(encoding="utf8"), "table changed"
         )
         print(
-            "Verified 18 training runs, 38 COCO receipts and 49 KITTI sequence summaries."
+            "已核对 18 次训练、38 份 COCO 评分记录和 49 份 KITTI 序列摘要。"
         )
     if args.details:
         with args.details.open("x", encoding="utf8") as f:
