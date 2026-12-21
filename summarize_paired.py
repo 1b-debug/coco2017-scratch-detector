@@ -1,4 +1,4 @@
-"""Verify paired-v1 receipts and aggregate COCOeval outputs. No model execution."""
+"""核验 paired-v1 记录，汇总 COCOeval 结果。全程不运行模型。"""
 
 import argparse
 import hashlib
@@ -422,18 +422,19 @@ def collect(args):
 
 def tables(report):
     missing = len(report["missing"])
-    yield "# COCO 2017 · six road classes / 六类目标检测"
-    yield f"**{38 - missing}/38** completed splits. AP in points. Separate historical validation partitions. 预训练单列。"
+    yield "# COCO 2017 · 六类目标检测"
+    yield f"**{38 - missing}/38** 份划分记录已完成。AP 以点计，两个历史划分分别列出。 预训练单列。"
     if missing:
-        yield "**Incomplete / 未完成** — " + ", ".join(report["missing"])
-    yield "## Training / 随机初始化训练"
-    yield "|Run|Unique|Exposures|Steps|Parameters|Peak MiB|Wall s|"
+        yield "**未完成** — " + ", ".join(report["missing"])
+    yield "## 随机初始化训练"
+    yield "|实验|独立图数|张次|步数|参数|峰值 MiB|耗时秒|"
     yield "|---|---:|---:|---:|---:|---:|---:|"
     for name, r in report["training"].items():
         yield f"|{name}|{r['unique']}|{r['exposures']}|{r['steps']}|{r['params']}|{r['peak'] / 2**20:.1f}|{r['wall_s']:.1f}|"
     for split in ("evaluation", "development"):
         part = report[split]
-        yield f"## {split} · 384 px · CPU"
+        title = '复评集' if split == 'evaluation' else '开发集'
+        yield f'## {title} · 384 px · CPU'
         keys = [
             "AP",
             "AP50",
@@ -448,21 +449,21 @@ def tables(report):
             "cold_s",
             "bytes",
         ]
-        yield "|Run|" + "|".join(keys) + "|"
+        yield "|实验|AP|AP50|AP75|小目标|中目标|大目标|行人|自行车|汽车|摩托车|公交车|卡车|P50 毫秒|P95 毫秒|帧率|冷启动秒|字节|"
         yield "|---|" + "---:|" * len(keys)
         for name, r in part["receipts"].items():
-            label = "Official YOLO11n (COCO pretrained)" if name == "official" else name
+            label = "官方 YOLO11n（COCO 预训练）" if name == "official" else name
             values = metrics(r)
             yield f"|{label}|" + "|".join(f"{values[k]:.3f}" for k in keys) + "|"
         if part["means"]:
-            yield "### Mean and paired differences / 三种子均值与配对差"
-            yield "Descriptive 95% intervals over three paired seeds. 全部指标的原始值与区间见 JSON。"
+            yield "### 三种子均值与配对差"
+            yield "三个配对种子的描述性 95% 区间。 全部指标的原始值与区间见 JSON。"
             keys = ["AP", "AP_small", "P50_ms"]
-            yield "|Group|" + "|".join(keys) + "|"
+            yield "|组别|AP|小目标 AP|P50 毫秒|"
             yield "|---|" + "---:|" * len(keys)
             for name, r in {**part["means"], **part["paired"]}.items():
                 yield (
-                    f"|{name}|"
+                    f"|{name.replace(' minus ', ' − ')}|"
                     + "|".join(
                         f"{r[k]['mean']:.3f} [{r[k]['ci95'][0]:.3f}, {r[k]['ci95'][1]:.3f}]"
                         for k in keys
@@ -471,13 +472,13 @@ def tables(report):
                 )
         if split == "evaluation":
             status = {
-                None: "pending / 待齐",
-                True: "met / 达标",
-                False: "failed / 未达标",
+                None: "待齐",
+                True: "达标",
+                False: "未达标",
             }[part["primary_pass"]]
-            yield f"Primary small-object criterion / 主假设判据 **{status}**"
-    yield "## Small-object examples / 开发集小目标案例"
-    yield "|Seed|Change|Count|First image|Annotation|Score|IoU|"
+            yield f"主假设判据 **{status}**"
+    yield "## 开发集小目标案例"
+    yield "|种子|变化|数量|首图|标注|分数|IoU|"
     yield "|---|---|---:|---:|---:|---:|---:|"
     for seed, rows in report["cases"].items():
         for direction, r in rows.items():
@@ -487,7 +488,8 @@ def tables(report):
                 if not first
                 else f"{first['truth']['image_id']}|{first['truth']['id']}|{first['prediction']['score']:.4f}|{first['iou']:.4f}"
             )
-            yield f"|{seed}|{direction}|{r['count']}|{detail}|"
+            change = '新增命中' if direction == 'recovered' else '新增漏检'
+            yield f"|{seed}|{change}|{r['count']}|{detail}|"
 
 
 def markdown(report):

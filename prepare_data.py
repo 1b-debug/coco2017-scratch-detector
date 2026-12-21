@@ -1,4 +1,4 @@
-"""Download and extract the COCO 2017 validation assets."""
+"""下载并解压 COCO 2017 验证集资源。"""
 
 from argparse import ArgumentParser
 import hashlib
@@ -52,7 +52,7 @@ def fetch(url, archive, fallback_url=None):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data")
-    parser.add_argument("--base-url", default=SOURCE, help="COCO host or mirror root")
+    parser.add_argument("--base-url", default=SOURCE, help="COCO 主站或镜像站根地址")
     args = parser.parse_args()
     args.data.mkdir(parents=True, exist_ok=True)
 

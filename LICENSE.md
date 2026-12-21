@@ -1,15 +1,15 @@
-# Rights, data and contributions · 权利、数据和贡献
+# 权利、数据与实现范围
 
-Reviewed 2026-12-17. 1b-debug retains rights in original material where applicable. This notice supplies attribution and grants no additional license beyond applicable law and GitHub's terms. Confirm permissions before reuse. Third-party terms continue to govern their respective components.
+2026-12-17 核对。本说明不另授许可。
 
 1b-debug 保留原创内容的相关权利。公开展示遵循 GitHub 服务条款，其他用途请事先核实授权。原始图像、标注、上游模型与第三方库各自适用其来源条款。
 
-|来源 / Source|版本与用途 / Use|公开范围 / Distribution|
+|来源|版本与用途|公开范围|
 |---|---|---|
-|[COCO Consortium](https://cocodataset.org/#termsofuse)|2017 train + val, annotations under CC BY 4.0, images subject to individual terms|Split IDs, derived metrics, image and annotation IDs, schematic case diagnostics. Obtain images and annotations from COCO.|
-|[KITTI](https://www.cvlibs.net/datasets/kitti/eval_tracking.php)|Tracking training sequences, CC BY-NC-SA 3.0, Geiger et al.|Sequence IDs and numerical measurements for research. Obtain pixels and labels from the source.|
-|[Ultralytics](https://github.com/ultralytics/ultralytics)|8.4.60, YOLO11n baseline, AGPL-3.0 or commercial terms|No YOLO weights, converted exports, vendor sources or training checkpoints in this release. Obtain the dependency and official weights from upstream under applicable terms.|
-|[PyTorch](https://github.com/pytorch/pytorch) + [torchvision](https://github.com/pytorch/vision)|2.8.0 + 0.23.0, BSD-style|Training and CPU reference checks, installed separately.|
-|[OpenCV](https://github.com/opencv/opencv), [ONNX](https://github.com/onnx/onnx), [ORT](https://github.com/microsoft/onnxruntime), [COCOeval](https://github.com/cocodataset/cocoapi)|OpenCV 5.1.0.95 and ONNX 1.16.2 Apache-2.0, ORT 1.24.4 MIT, pycocotools 2.0.10 BSD-style|Preprocessing, serialization, execution and scoring. Dependencies installed separately.|
+|[COCO Consortium](https://cocodataset.org/#termsofuse)|2017 训练和验证集，标注 CC BY 4.0，图像各有条款|只提供划分编号、衍生指标、图像和标注编号、案例示意及统计视频。原图和标签自行取得。|
+|[KITTI](https://www.cvlibs.net/datasets/kitti/eval_tracking.php)|Geiger 等，跟踪训练序列，CC BY-NC-SA 3.0|仅研究用序列编号与数值，原图和标签自行取得。|
+|[Ultralytics](https://github.com/ultralytics/ultralytics)|8.4.60，YOLO11n 基线，AGPL-3.0 或商业条款|不含其权重、转换导出、上游源码或训练检查点，依上游许可自行取得。|
+|[PyTorch](https://github.com/pytorch/pytorch) 与 [torchvision](https://github.com/pytorch/vision)|2.8.0 与 0.23.0，BSD 类许可|训练与 CPU 核验，另行安装。|
+|[OpenCV](https://opencv.org/)、[ONNX](https://github.com/onnx/onnx)、[ORT](https://github.com/microsoft/onnxruntime)、[COCOeval](https://github.com/cocodataset/cocoapi)|OpenCV 5.1.0.95 和 ONNX 1.16.2 为 Apache-2.0，ORT 1.24.4 为 MIT，pycocotools 2.0.10 为 BSD 类许可|预处理、序列化、推理与计分，另行安装。|
 
-TinyDet's architecture, matching, losses, training, transfer evaluation and reproducibility tooling were implemented for this project with Codex assistance. Codex also executed experiments and drafted documentation. YOLO11n and its native loss come from Ultralytics. The TinyDet family started from random tensors. Its standalone model exports contain learned tensors and network operations. They exclude optimizer state, raw data and YOLO parameters. The training and deployment examples assume research use and do not establish road safety.
+项目代码包括 TinyDet 结构、匹配、损失、训练、迁移评测与复现工具。YOLO11n 和原生损失来自 Ultralytics。TinyDet 随机初始化，独立模型导出含学习张量与网络运算，无优化器、原始数据或 YOLO 参数。示例仅供研究，不能证明道路安全。

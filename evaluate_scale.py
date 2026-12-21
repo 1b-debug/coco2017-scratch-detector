@@ -1,4 +1,4 @@
-"""Evaluate matched six-class detector models on the fixed COCO validation split."""
+"""在固定 COCO 验证集上配对评估六类检测器。"""
 
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
@@ -90,7 +90,7 @@ def main():
     parser.add_argument('--model-root', type=Path, default=ROOT)
     parser.add_argument('--models', nargs='+', choices=MODELS, default=list(MODELS))
     parser.add_argument('--device', choices=('cpu', 'dml'), default='cpu')
-    parser.add_argument('--limit', type=int, help='For a local smoke evaluation with a different output folder')
+    parser.add_argument('--limit', type=int, help='在单独的输出目录中执行本地小规模验证')
     args = parser.parse_args()
     if args.limit is not None and (args.limit < 1 or args.output.resolve() == ROOT / 'results/scale'):
         parser.error('Use a positive --limit and a separate --output directory')

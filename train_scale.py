@@ -1,4 +1,4 @@
-"""Train paired detectors with an equal budget of optimizer updates."""
+"""以相同的优化器更新次数成对训练检测器。"""
 
 from argparse import ArgumentParser
 import hashlib
@@ -44,14 +44,14 @@ def main():
     parser.add_argument('--workers', type=int, default=2)
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--interrupt-after-epoch', type=int)
-    parser.add_argument('--name', help='Use a separate run directory')
-    parser.add_argument('--imgsz', type=int, help='Override training image size')
-    parser.add_argument('--seed', type=int, help='Override the trainer seed')
+    parser.add_argument('--name', help='使用独立的运行目录')
+    parser.add_argument('--imgsz', type=int, help='指定训练图像尺寸')
+    parser.add_argument('--seed', type=int, help='指定训练器随机种子')
     parser.add_argument('--loader-seed-offset', type=int, default=0,
-                        help='Offset the stock training loader seed for sample order and augmentation workers')
-    parser.add_argument('--initial-weights', type=Path, help='Initialize a fresh optimizer from a local checkpoint')
-    parser.add_argument('--select-final', action='store_true', help='Export the checkpoint at the fixed final step')
-    parser.add_argument('--sampling', choices=('uniform', 'small'), help='Draw with replacement from the fixed small split')
+                        help='调整默认数据加载器的种子偏移量，改变样本顺序和增强进程的随机序列')
+    parser.add_argument('--initial-weights', type=Path, help='从本地检查点加载权重并重新初始化优化器')
+    parser.add_argument('--select-final', action='store_true', help='导出固定终止步的模型检查点')
+    parser.add_argument('--sampling', choices=('uniform', 'small'), help='从固定的小规模子集中有放回抽样')
     parser.add_argument('--sampling-pool', type=Path, default=ROOT / 'results/sampling/pool.json')
     args = parser.parse_args()
     recipe = json.loads(args.config.read_text(encoding='utf-8'))

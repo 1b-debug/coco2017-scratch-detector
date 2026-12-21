@@ -1,4 +1,4 @@
-"""Prepare a fixed COCO pool and replay the image draws of a sampling run."""
+"""准备固定的 COCO 样本池，重放一次实验的图像抽样过程。"""
 
 from argparse import ArgumentParser
 from hashlib import sha256

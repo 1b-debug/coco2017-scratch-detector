@@ -1,4 +1,4 @@
-"""Stage nested train2017 subsets and freeze disjoint development/evaluation IDs."""
+"""准备互相包含的 train2017 子集，固定互不重叠的开发集与评估集图像编号。"""
 
 from argparse import ArgumentParser
 from collections import Counter

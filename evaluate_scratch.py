@@ -1,4 +1,4 @@
-"""Evaluate scratch and official checkpoints on the same six COCO categories."""
+"""在相同的六个 COCO 类别上评估从零训练的模型与官方模型。"""
 
 from argparse import ArgumentParser
 import hashlib

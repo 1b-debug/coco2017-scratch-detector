@@ -1,4 +1,4 @@
-"""Measure the same ONNX checkpoint at different input sizes on a fixed split."""
+"""在固定划分上用不同输入尺寸评估同一 ONNX 模型。"""
 
 from argparse import ArgumentParser
 from hashlib import sha256

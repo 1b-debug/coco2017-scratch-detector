@@ -1,4 +1,4 @@
-"""Check that resolution runs used the same inputs and export a matched evaluation report."""
+"""确认各分辨率实验的输入一致，导出配对评估报告。"""
 
 from argparse import ArgumentParser
 from hashlib import sha256 as hash_bytes

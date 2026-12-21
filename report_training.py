@@ -1,4 +1,4 @@
-"""Export training evidence without local paths, images, or model weights."""
+"""导出训练记录，排除本地路径、图像和模型权重。"""
 
 from argparse import ArgumentParser
 import csv
@@ -45,8 +45,8 @@ def main():
         axes[0].plot(epochs, [row[f'train/{loss}'] for row in rows], marker='.', label=loss)
     for key, label in (('metrics/mAP50(B)', 'AP50'), ('metrics/mAP50-95(B)', 'AP50-95')):
         axes[1].plot(epochs, [row[key] * 100 for row in rows], marker='.', label=label)
-    axes[0].set(title='Training losses', xlabel='Epoch', ylabel='Loss')
-    axes[1].set(title='Independent validation subset', xlabel='Epoch', ylabel='AP (0–100)')
+    axes[0].set(title='训练损失', xlabel='轮次', ylabel='损失')
+    axes[1].set(title='独立验证子集', xlabel='轮次', ylabel='AP (0–100)')
     for axis in axes:
         axis.grid(alpha=0.25)
         axis.legend()
