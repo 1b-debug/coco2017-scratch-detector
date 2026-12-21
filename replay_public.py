@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from kitti_transfer.score import summarize
 from summarize_paired import aggregate, markdown, read, require
@@ -133,6 +134,8 @@ if __name__ == "__main__":
         require(
             table == (out / "tables.md").read_text(encoding="utf8"), "table changed"
         )
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8")
         print(
             "已核对 18 次训练、38 份 COCO 评分记录和 49 份 KITTI 序列摘要。"
         )
