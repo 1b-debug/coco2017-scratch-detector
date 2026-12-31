@@ -1,0 +1,90 @@
+[
+  {
+    "model": "nano",
+    "index": 265,
+    "category": 1,
+    "reason": "miss",
+    "counts": [
+      3,
+      7,
+      5
+    ]
+  },
+  {
+    "model": "nano",
+    "index": 261,
+    "category": 1,
+    "reason": "false positive",
+    "counts": [
+      1,
+      8,
+      2
+    ]
+  },
+  {
+    "model": "nano",
+    "index": 186,
+    "category": 62,
+    "reason": "miss",
+    "counts": [
+      2,
+      1,
+      4
+    ]
+  },
+  {
+    "model": "nano",
+    "index": 317,
+    "category": 62,
+    "reason": "false positive",
+    "counts": [
+      4,
+      6,
+      2
+    ]
+  },
+  {
+    "model": "tiny",
+    "index": 265,
+    "category": 1,
+    "reason": "miss",
+    "counts": [
+      2,
+      6,
+      6
+    ]
+  },
+  {
+    "model": "tiny",
+    "index": 261,
+    "category": 1,
+    "reason": "false positive",
+    "counts": [
+      3,
+      10,
+      0
+    ]
+  },
+  {
+    "model": "tiny",
+    "index": 186,
+    "category": 62,
+    "reason": "miss",
+    "counts": [
+      1,
+      1,
+      5
+    ]
+  },
+  {
+    "model": "tiny",
+    "index": 98,
+    "category": 62,
+    "reason": "false positive",
+    "counts": [
+      1,
+      6,
+      0
+    ]
+  }
+]

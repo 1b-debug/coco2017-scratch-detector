@@ -18,3 +18,4 @@ jobs:
       - run: python -m compileall -q tinydet kitti_transfer indoor
       - run: python -m pytest -q tests kitti_transfer indoor
       - run: python replay_public.py
+      - run: python -m indoor.verify results/indoor --bootstrap

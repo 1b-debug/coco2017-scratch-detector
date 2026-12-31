@@ -1,0 +1,352 @@
+{
+  "nano-torch-cpu-32": {
+    "ref": 174,
+    "missed": 0,
+    "extra": 0,
+    "mismatch": [],
+    "minimum_iou": 1.0,
+    "edge_px": 0.0,
+    "confidence": 0.0,
+    "sensitive": false
+  },
+  "nano-torch-cpu-16": {
+    "ref": 174,
+    "missed": 1,
+    "extra": 3,
+    "mismatch": [
+      [
+        28,
+        1,
+        0
+      ],
+      [
+        49,
+        0,
+        1
+      ],
+      [
+        60,
+        0,
+        2
+      ]
+    ],
+    "minimum_iou": 0.9730799467057599,
+    "edge_px": 2.684967041015625,
+    "confidence": 0.024255722761154175,
+    "sensitive": false
+  },
+  "nano-torch-cuda-32": {
+    "ref": 174,
+    "missed": 0,
+    "extra": 0,
+    "mismatch": [],
+    "minimum_iou": 0.9999924809539038,
+    "edge_px": 0.00054931640625,
+    "confidence": 5.0961971282958984e-06,
+    "sensitive": false
+  },
+  "nano-torch-cuda-16": {
+    "ref": 174,
+    "missed": 1,
+    "extra": 3,
+    "mismatch": [
+      [
+        28,
+        1,
+        0
+      ],
+      [
+        49,
+        0,
+        1
+      ],
+      [
+        60,
+        0,
+        2
+      ]
+    ],
+    "minimum_iou": 0.8602553782494224,
+    "edge_px": 4.58636474609375,
+    "confidence": 0.02320408821105957,
+    "sensitive": true
+  },
+  "nano-ort-cpu-32": {
+    "ref": 174,
+    "missed": 0,
+    "extra": 0,
+    "mismatch": [],
+    "minimum_iou": 0.9999922696749696,
+    "edge_px": 0.000457763671875,
+    "confidence": 3.933906555175781e-06,
+    "sensitive": false
+  },
+  "nano-ort-cpu-16": {
+    "ref": 174,
+    "missed": 1,
+    "extra": 2,
+    "mismatch": [
+      [
+        28,
+        1,
+        0
+      ],
+      [
+        49,
+        0,
+        1
+      ],
+      [
+        60,
+        0,
+        1
+      ]
+    ],
+    "minimum_iou": 0.8613494234920981,
+    "edge_px": 4.5384979248046875,
+    "confidence": 0.0444924533367157,
+    "sensitive": true
+  },
+  "nano-ort-cuda-32": {
+    "ref": 174,
+    "missed": 0,
+    "extra": 0,
+    "mismatch": [],
+    "minimum_iou": 0.9999929173973992,
+    "edge_px": 0.00048828125,
+    "confidence": 3.814697265625e-06,
+    "sensitive": false
+  },
+  "nano-ort-cuda-16": {
+    "ref": 174,
+    "missed": 1,
+    "extra": 0,
+    "mismatch": [
+      [
+        28,
+        1,
+        0
+      ]
+    ],
+    "minimum_iou": 0.669439779565038,
+    "edge_px": 8.127792358398438,
+    "confidence": 0.03666183352470398,
+    "sensitive": true
+  },
+  "nano-trt-32": {
+    "ref": 174,
+    "missed": 0,
+    "extra": 0,
+    "mismatch": [],
+    "minimum_iou": 0.999993892333009,
+    "edge_px": 0.000518798828125,
+    "confidence": 3.7848949432373047e-06,
+    "sensitive": false
+  },
+  "nano-trt-16": {
+    "ref": 174,
+    "missed": 1,
+    "extra": 3,
+    "mismatch": [
+      [
+        24,
+        0,
+        1
+      ],
+      [
+        28,
+        1,
+        0
+      ],
+      [
+        49,
+        0,
+        1
+      ],
+      [
+        60,
+        0,
+        1
+      ]
+    ],
+    "minimum_iou": 0.7543179969467777,
+    "edge_px": 19.556640625,
+    "confidence": 0.04018375277519226,
+    "sensitive": true
+  },
+  "tiny-torch-cpu-32": {
+    "ref": 222,
+    "missed": 0,
+    "extra": 0,
+    "mismatch": [],
+    "minimum_iou": 1.0,
+    "edge_px": 0.0,
+    "confidence": 0.0,
+    "sensitive": false
+  },
+  "tiny-torch-cpu-16": {
+    "ref": 222,
+    "missed": 0,
+    "extra": 2,
+    "mismatch": [
+      [
+        30,
+        0,
+        1
+      ],
+      [
+        78,
+        0,
+        1
+      ]
+    ],
+    "minimum_iou": 0.9561919061846942,
+    "edge_px": 3.339385986328125,
+    "confidence": 0.004832476377487183,
+    "sensitive": false
+  },
+  "tiny-torch-cuda-32": {
+    "ref": 222,
+    "missed": 0,
+    "extra": 0,
+    "mismatch": [],
+    "minimum_iou": 0.9999898285343325,
+    "edge_px": 0.001129150390625,
+    "confidence": 2.86102294921875e-06,
+    "sensitive": false
+  },
+  "tiny-torch-cuda-16": {
+    "ref": 222,
+    "missed": 0,
+    "extra": 1,
+    "mismatch": [
+      [
+        78,
+        0,
+        1
+      ]
+    ],
+    "minimum_iou": 0.9560317441735159,
+    "edge_px": 3.339385986328125,
+    "confidence": 0.004315584897994995,
+    "sensitive": false
+  },
+  "tiny-ort-cpu-32": {
+    "ref": 222,
+    "missed": 0,
+    "extra": 0,
+    "mismatch": [],
+    "minimum_iou": 0.9999914312045608,
+    "edge_px": 0.000946044921875,
+    "confidence": 4.470348358154297e-06,
+    "sensitive": false
+  },
+  "tiny-ort-cpu-16": {
+    "ref": 222,
+    "missed": 1,
+    "extra": 3,
+    "mismatch": [
+      [
+        24,
+        1,
+        0
+      ],
+      [
+        30,
+        0,
+        1
+      ],
+      [
+        62,
+        0,
+        1
+      ],
+      [
+        78,
+        0,
+        1
+      ]
+    ],
+    "minimum_iou": 0.9564104570052805,
+    "edge_px": 3.315338134765625,
+    "confidence": 0.005589663982391357,
+    "sensitive": false
+  },
+  "tiny-ort-cuda-32": {
+    "ref": 222,
+    "missed": 0,
+    "extra": 0,
+    "mismatch": [],
+    "minimum_iou": 0.9999828476437236,
+    "edge_px": 0.00140380859375,
+    "confidence": 5.841255187988281e-06,
+    "sensitive": false
+  },
+  "tiny-ort-cuda-16": {
+    "ref": 222,
+    "missed": 0,
+    "extra": 3,
+    "mismatch": [
+      [
+        22,
+        0,
+        1
+      ],
+      [
+        30,
+        0,
+        1
+      ],
+      [
+        78,
+        0,
+        1
+      ]
+    ],
+    "minimum_iou": 0.9756688810992105,
+    "edge_px": 1.43890380859375,
+    "confidence": 0.006137549877166748,
+    "sensitive": false
+  },
+  "tiny-trt-32": {
+    "ref": 222,
+    "missed": 0,
+    "extra": 0,
+    "mismatch": [],
+    "minimum_iou": 0.9999852393151129,
+    "edge_px": 0.000518798828125,
+    "confidence": 4.112720489501953e-06,
+    "sensitive": false
+  },
+  "tiny-trt-16": {
+    "ref": 222,
+    "missed": 0,
+    "extra": 4,
+    "mismatch": [
+      [
+        22,
+        0,
+        1
+      ],
+      [
+        30,
+        0,
+        1
+      ],
+      [
+        78,
+        0,
+        1
+      ],
+      [
+        89,
+        0,
+        1
+      ]
+    ],
+    "minimum_iou": 0.9333351599111709,
+    "edge_px": 8.1822509765625,
+    "confidence": 0.007833689451217651,
+    "sensitive": true
+  }
+}

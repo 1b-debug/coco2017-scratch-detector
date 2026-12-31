@@ -1,0 +1,38 @@
+{
+  "tiny-minus-nano": {
+    "interval": [
+      4.245731031037303,
+      11.003625360020063
+    ],
+    "missing_class_draws": [
+      0,
+      0
+    ],
+    "defined": 2000,
+    "draws": 2000
+  },
+  "nano-transfer": {
+    "interval": [
+      -0.5741909982077595,
+      -0.058626103061425565
+    ],
+    "missing_class_draws": [
+      0,
+      0
+    ],
+    "defined": 2000,
+    "draws": 2000
+  },
+  "tiny-transfer": {
+    "interval": [
+      -0.5306856897295048,
+      0.16861235150375425
+    ],
+    "missing_class_draws": [
+      0,
+      0
+    ],
+    "defined": 2000,
+    "draws": 2000
+  }
+}
