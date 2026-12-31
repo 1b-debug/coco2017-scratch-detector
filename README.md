@@ -1,4 +1,30 @@
-# COCO 2017 自训边界框检测
+# 室内目标检测与 COCO 自训实验
+
+**室内迁移与部署 · v1.2.0**　[交互实验](https://1b-debug.github.io/indoor/) · [中文报告](docs/indoor/study.md) · [研究稿 PDF](docs/indoor/study.pdf) · [复算步骤](docs/indoor/reproduce.md) · [数值记录](results/indoor) · [来源和许可](LICENSE.md)
+
+**历史六类自训 · v1.1.0**　[原版报告](docs/report.md) · [训练预算与复现](docs/reproduce.md) · [原始版本](https://github.com/1b-debug/coco2017-scratch-detector/tree/v1.1.0)。两条路线的数据、类别、初始化和训练预算不同，成绩分开阅读。
+
+## 只调整分类末层，能让模型在室内少犯错吗？
+
+对 331 张留出图中的人和椅子，微调后两款模型在置信度 0.25 下都减少了漏检，也增加了误报。按整个置信度排序计算的平均精度略降。表中变化是三个种子的平均 AP 减去同一模型的原始 AP。区间来自按 14 个来源组配对重抽 2,000 次。
+
+|模型|原始 AP|微调变化，点|变化的 95% 区间|
+|---|---:|---:|---:|
+|YOLOX-Nano|24.69|−0.39|−0.57 至 −0.06|
+|YOLOX-Tiny|33.01|−0.22|−0.53 至 +0.17|
+
+在另一项计时实验里，取同一留出集的 100 张图，比较 20 种单图部署配置。RTX 4060 Laptop 上，Tiny 的 TensorRT FP32 端到端 P95 为 **7.82 ms**。FP16 降至 7.58 ms，但出现额外框和边界偏移。CPU 上 Nano 的 ONNX Runtime FP32 为 46.98 ms，仍有 3 张超过 50 ms。计时从内存中的解码图像开始，无法据此保证实时运行。
+
+使用 Python 3.11 和 NumPy 即可复查统计，无需显卡或下载图像。
+
+```text
+python -m pip install numpy==2.4.6
+python -m indoor.verify results/indoor --bootstrap
+```
+
+预期核对 2,648 条室内记录、6,856 条通用记录和 2,000 条部署记录，并显示 `paired bootstrap OK`。[源码](indoor) · [研究稿源文件](docs/indoor/study.tex) · [研究局限与投稿判断](docs/indoor/submission.md)
+
+## 历史路线 · 从随机权重开始的六类实验
 
 [版本记录与附件校验](CHANGELOG.md)
 

@@ -1,5 +1,13 @@
 # 版本记录
 
+## v1.2.0 · 室内迁移与部署
+
+基于 v1.1.0 的 `6d711895f54af26f95d719deaf2af6ffb76758d2` 新增独立的室内检测入口。保留六类自训与道路数据历史报告，未续训历史模型。
+
+- 两种预训练模型、六次末层迁移、两项留出评测和 20 条单图部署路径。按来源组复算，保留半精度超差及少数类局限。
+- 增加[技术报告](docs/indoor/study.md)、[复现命令](docs/indoor/reproduce.md)、[交互回放](https://1b-debug.github.io/indoor/)与两段无声字幕视频。
+- [发布页](https://github.com/1b-debug/coco2017-scratch-detector/releases/tag/v1.2.0)附源码、数值记录、研究稿、许可说明、视频与 SHA256SUMS。下载到同一目录，可用 `sha256sum -c SHA256SUMS` 或 PowerShell 的 `Get-FileHash -Algorithm SHA256` 逐项核对。
+
 ## v1.1.0 · 六类道路目标检测
 
 基线为 v1.0.0，提交 `423217081f32c0f3393dd8d66f80d1ddb69e5ee5`。

@@ -1,0 +1,23 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,tikz,hyperref}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{teal}{HTML}{006B63}
+\definecolor{quiet}{HTML}{476374}
+\definecolor{rust}{HTML}{A24026}
+\hypersetup{colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\sffamily INDOOR DETECTION\quad / \quad 室内目标检测}
+\fancyhead[R]{\small\color{quiet}末层迁移与端到端时延}
+\fancyfoot[L]{\small\color{quiet}可复核实验记录\quad $\cdot$\quad 2027}
+\fancyfoot[R]{\color{teal}\thepage}
+\ctexset{section={format=\Large\bfseries\color{ink},beforeskip=1.4ex,afterskip=.8ex},
+subsection={format=\large\bfseries\color{teal},beforeskip=1.3ex,afterskip=.6ex}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.52em}
+\renewcommand{\arraystretch}{1.24}
+\newcommand{\kicker}[1]{{\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\lead}[1]{{\large\color{ink}#1}\par}
+\newcommand{\captionline}[1]{{\small\color{quiet}#1\par}}
+\newcommand{\headline}[1]{{\LARGE\bfseries\color{ink}#1\par}}
+\AtBeginDocument{\color{ink}}
