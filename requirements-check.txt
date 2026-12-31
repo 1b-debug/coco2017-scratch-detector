@@ -6,3 +6,6 @@ protobuf==7.37.0
 flatbuffers==26.12.11
 sympy==1.14.0
 packaging==26.2
+safetensors==0.6.2
+loguru==0.7.3
+psutil==7.1.3
